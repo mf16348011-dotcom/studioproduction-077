@@ -2,148 +2,898 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07080D" />
-  <meta name="description" content="Studio Production — Premium Digital Products, Plugins, Scripts and Creative Solutions." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07080D">
+  <meta name="description" content="Studio Production — Creative digital experiences, products and innovative solutions.">
   <title>Studio Production — Creative Digital Studio</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #07080D;
+      --surface: #10121A;
+      --card: #141722;
+      --purple: #8B5CF6;
+      --blue: #3B82F6;
+      --cyan: #00CFEA;
+      --white: #F5F5F7;
+      --muted: #9699AA;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      background: #07080D;
-      color: #F5F5F7;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .ambient {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: .12;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .ambient.one {
+      background: var(--purple);
+      top: -220px;
+      left: -180px;
+    }
+
+    .ambient.two {
+      background: var(--blue);
+      right: -250px;
+      top: 45%;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 20px 0;
+      background: rgba(7,8,13,.72);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.04);
     }
 
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 8%;
     }
 
     .logo {
-      font-size: 22px;
-      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
       letter-spacing: -1px;
     }
 
-    .logo span { color: #8B5CF6; }
-
-    nav a {
-      color: #aaa;
-      text-decoration: none;
-      margin-left: 25px;
-      font-size: 14px;
+    .logo span {
+      color: var(--purple);
     }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #B5B6C2;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-cta {
+      padding: 11px 19px;
+      border: 1px solid rgba(139,92,246,.6);
+      border-radius: 30px;
+      color: white !important;
+      transition: .3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--purple);
+      box-shadow: 0 0 25px rgba(139,92,246,.3);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* HERO */
 
     .hero {
-      min-height: 82vh;
+      min-height: 850px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 80px 10%;
-      background:
-        radial-gradient(ellipse at 80% 40%, #44208044, transparent 45%),
-        radial-gradient(ellipse at 20% 80%, #164c8540, transparent 40%);
+      align-items: center;
+      position: relative;
+      padding: 150px 0 110px;
     }
 
-    .tag {
-      color: #A78BFA;
-      letter-spacing: 4px;
-      font-size: 12px;
+    .hero-content {
+      max-width: 850px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #B7A1FF;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
       margin-bottom: 30px;
     }
 
-    h1 {
-      font-size: clamp(48px, 8vw, 100px);
-      line-height: 1.05;
-      max-width: 950px;
-      letter-spacing: -5px;
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: var(--purple);
     }
 
-    h1 span {
-      background: linear-gradient(90deg, #A78BFA, #3B82F6);
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(55px, 8.5vw, 108px);
+      line-height: .99;
+      letter-spacing: -7px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #A78BFA, #6495FF 55%, #00CFEA);
       -webkit-background-clip: text;
+      background-clip: text;
       color: transparent;
     }
 
-    .description {
-      color: #999;
-      max-width: 520px;
-      line-height: 1.8;
-      margin-top: 28px;
+    .hero-description {
+      max-width: 570px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 38px;
     }
 
-    .button {
-      display: inline-block;
-      margin-top: 35px;
-      padding: 16px 28px;
-      border-radius: 8px;
-      background: linear-gradient(100deg, #7C3AED, #2563EB);
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 24px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, var(--purple), var(--blue));
       color: white;
-      text-decoration: none;
-      font-weight: bold;
-      width: fit-content;
+      box-shadow: 0 8px 30px rgba(110,80,240,.2);
     }
 
-    .works {
-      padding: 70px 10%;
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(110,80,240,.4);
     }
 
-    .works h2 { font-size: 38px; margin-bottom: 20px; }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: #D7D7E0;
+    }
 
-    .works p { color: #999; line-height: 1.7; }
+    .btn-secondary:hover {
+      border-color: var(--purple);
+      transform: translateY(-4px);
+    }
 
-    footer {
-      padding: 35px 10%;
-      border-top: 1px solid #222;
-      color: #777;
+    .hero-orb {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: 4%;
+      top: 24%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110,70,255,.2), rgba(0,207,234,.06) 45%, transparent 70%);
+      filter: blur(15px);
+      animation: float 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero-orb::after {
+      content: "";
+      position: absolute;
+      inset: 45px;
+      border: 1px solid rgba(139,92,246,.15);
+      border-radius: 50%;
+      box-shadow: 0 0 70px rgba(110,80,240,.12), inset 0 0 70px rgba(0,207,234,.08);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-25px) scale(1.05); }
+    }
+
+    /* SECTION COMMON */
+
+    section {
+      padding: 115px 0;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .section-label {
+      color: var(--purple);
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 5vw, 58px);
+      letter-spacing: -2.5px;
+      line-height: 1.1;
+    }
+
+    .section-description {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* WORK */
+
+    .work-section {
+      background: linear-gradient(180deg, transparent, rgba(16,18,26,.65), transparent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      color: #A6A7B5;
+      background: transparent;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(139,92,246,.15);
+      border-color: var(--purple);
+      color: white;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      transition: .4s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(139,92,246,.5);
+      box-shadow: 0 20px 55px rgba(0,0,0,.25);
+    }
+
+    .project-visual {
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(139,92,246,.25), transparent 55%),
+        linear-gradient(135deg, #17142A, #101A2B);
+    }
+
+    .project-card:nth-child(2) .project-visual {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0,207,234,.2), transparent 55%),
+        linear-gradient(135deg, #10212A, #121421);
+    }
+
+    .project-card:nth-child(3) .project-visual {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(59,130,246,.25), transparent 55%),
+        linear-gradient(135deg, #11182E, #171322);
+    }
+
+    .project-card:nth-child(4) .project-visual {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(190,100,255,.2), transparent 55%),
+        linear-gradient(135deg, #21152C, #111522);
+    }
+
+    .visual-symbol {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 6vw, 66px);
+      font-weight: 700;
+      letter-spacing: -4px;
+      color: rgba(255,255,255,.9);
+      text-shadow: 0 0 45px rgba(139,92,246,.65);
+      transition: .5s;
+    }
+
+    .project-card:hover .visual-symbol {
+      transform: scale(1.12);
+    }
+
+    .visual-index {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.55);
+    }
+
+    .project-info {
+      padding: 25px;
+    }
+
+    .project-category {
+      color: #A78BFA;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .project-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #BBA6FF;
+    }
+
+    .project-link span {
+      display: inline-block;
+      transition: .3s;
+    }
+
+    .project-link:hover span {
+      transform: translateX(5px);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+      margin-top: 25px;
+    }
+
+    .about-panel {
+      min-height: 330px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(139,92,246,.2), transparent 50%),
+        #11131D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .about-panel h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 40px;
+      letter-spacing: -2px;
+    }
+
+    .about-panel p {
+      color: var(--muted);
+      margin-top: 12px;
       font-size: 13px;
     }
 
-    @media(max-width: 600px) {
-      nav { padding: 22px 6%; }
-      nav a { margin-left: 10px; font-size: 11px; }
-      .hero { padding: 60px 7%; }
-      h1 { letter-spacing: -2px; }
-      .works { padding: 50px 7%; }
+    /* CONTACT */
+
+    .contact-box {
+      text-align: center;
+      border: 1px solid rgba(139,92,246,.25);
+      border-radius: 18px;
+      padding: 85px 25px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(59,130,246,.13), transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(139,92,246,.16), transparent 60%),
+        #10121A;
+    }
+
+    .contact-box h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 6vw, 68px);
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 0 auto 30px;
+      max-width: 480px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-inner p {
+      color: #777B8B;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      font-size: 12px;
+      color: #A7A8B5;
+    }
+
+    /* REVEAL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .hero {
+        min-height: 720px;
+      }
+
+      .hero-orb {
+        width: 280px;
+        height: 280px;
+        right: -100px;
+        top: 35%;
+        opacity: .6;
+      }
+
+      h1 {
+        letter-spacing: -4px;
+      }
+
+      .section-top {
+        display: block;
+      }
+
+      .section-description {
+        margin-top: 20px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 5%;
+        width: 90%;
+        padding: 25px;
+        background: #12141E;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 680px;
+        padding-top: 140px;
+      }
+
+      h1 {
+        font-size: 57px;
+        letter-spacing: -4px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-visual {
+        min-height: 220px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .contact-box {
+        padding: 65px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
-  <nav>
-    <div class="logo">STUDIO<span>.</span>PRODUCTION</div>
-    <div>
-      <a href="#home">Home</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+  <div class="ambient one"></div>
+  <div class="ambient two"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">STUDIO<span>.</span>PRODUCTION</a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cta" href="#contact">Let's Talk ↗</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="tag">CREATIVE DIGITAL STUDIO</div>
-      <h1>We Create Digital <span>Experiences.</span></h1>
-      <p class="description">
-        From innovative digital products to powerful creative solutions,
-        we transform ideas into meaningful experiences.
-      </p>
-      <a class="button" href="#work">Explore Our Work ↗</a>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="eyebrow">INDEPENDENT CREATIVE STUDIO</div>
+
+          <h1>
+            We Create<br>
+            Digital Experiences<br>
+            <span class="gradient-text">That Matter.</span>
+          </h1>
+
+          <p class="hero-description">
+            We bring ideas to life through creative design, digital products
+            and innovative solutions. Thoughtful creativity meets technology
+            to build experiences that stand out.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Explore Our Work ↗</a>
+            <a href="#about" class="btn btn-secondary">Discover Studio</a>
+          </div>
+        </div>
+
+        <div class="hero-orb"></div>
+      </div>
     </section>
 
-    <section class="works" id="work">
-      <h2>Selected Works.</h2>
-      <p>Discover our digital products, plugins, scripts and creative solutions.</p>
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <div class="section-label">WHAT WE CREATE</div>
+            <h2 class="section-title">Selected <span class="gradient-text">Work.</span></h2>
+          </div>
+
+          <p class="section-description">
+            Explore the creative areas of Studio Production.
+            More project showcases will be added as the portfolio grows.
+          </p>
+        </div>
+
+        <div class="filters reveal">
+          <button class="filter-btn active" data-filter="all">All Areas</button>
+          <button class="filter-btn" data-filter="digital">Digital Products</button>
+          <button class="filter-btn" data-filter="plugins">Plugins & Scripts</button>
+          <button class="filter-btn" data-filter="design">Creative Design</button>
+          <button class="filter-btn" data-filter="motion">Motion Graphics</button>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="digital">
+            <div class="project-visual">
+              <span class="visual-index">01 / DIGITAL</span>
+              <div class="visual-symbol">DIGITAL.</div>
+            </div>
+            <div class="project-info">
+              <div class="project-category">Digital Products</div>
+              <h3>Digital Experiences</h3>
+              <p>Creative digital products and solutions designed to bring useful ideas into the digital world.</p>
+              <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Explore Studio <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="plugins">
+            <div class="project-visual">
+              <span class="visual-index">02 / DEVELOPMENT</span>
+              <div class="visual-symbol">PLUGINS.</div>
+            </div>
+            <div class="project-info">
+              <div class="project-category">Plugins & Scripts</div>
+              <h3>Creative Tools</h3>
+              <p>Tools and workflow-focused solutions built to support creative digital production.</p>
+              <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Explore Studio <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="design">
+            <div class="project-visual">
+              <span class="visual-index">03 / DESIGN</span>
+              <div class="visual-symbol">DESIGN.</div>
+            </div>
+            <div class="project-info">
+              <div class="project-category">Graphic Design</div>
+              <h3>Visual Creativity</h3>
+              <p>Visual concepts and graphic design work created with a focus on clarity and visual impact.</p>
+              <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Explore Studio <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="motion">
+            <div class="project-visual">
+              <span class="visual-index">04 / MOTION</span>
+              <div class="visual-symbol">MOTION.</div>
+            </div>
+            <div class="project-info">
+              <div class="project-category">Motion Graphics</div>
+              <h3>Motion & Animation</h3>
+              <p>Dynamic visual storytelling through movement, animation and creative motion design.</p>
+              <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Explore Studio <span>↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="section-label">ABOUT THE STUDIO</div>
+            <h2 class="section-title">Ideas into <span class="gradient-text">Reality.</span></h2>
+
+            <p class="about-text">
+              Studio Production is a creative digital studio focused on
+              exploring ideas, creating visual experiences and developing
+              digital solutions. We believe great work comes from the
+              combination of creativity, technology and attention to detail.
+            </p>
+          </div>
+
+          <div class="about-panel reveal">
+            <div>
+              <h3>Think.<br><span class="gradient-text">Create.</span><br>Innovate.</h3>
+              <p>CREATIVITY MEETS TECHNOLOGY</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="section-label">HAVE A PROJECT IN MIND?</div>
+          <h2>Let's Create <span class="gradient-text">Together.</span></h2>
+          <p>
+            Have an idea, a creative project or a collaboration in mind?
+            We'd love to hear from you.
+          </p>
+          <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Studio Production ↗</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="contact">
-    © 2026 Studio Production. All rights reserved.
+  <footer>
+    <div class="container footer-inner">
+      <a href="#" class="logo">STUDIO<span>.</span>PRODUCTION</a>
+      <p>© 2026 Studio Production. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    // Project filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.dataset.filter;
+
+        projectCards.forEach(card => {
+          const matches = filter === 'all' || card.dataset.category === filter;
+          card.style.display = matches ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      revealObserver.observe(element);
+    });
+  </script>
 </body>
 </html>
