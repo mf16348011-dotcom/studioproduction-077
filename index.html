@@ -1,970 +1,1398 @@
+html
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth" data-theme="dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7C3AED">
-  <meta name="description" content="Studio Production — Digital experiences, custom After Effects automation, Illustrator scripts, motion graphics, and creative engineering.">
-  <title>Studio Production — Digital Experiences & Creative Engineering</title>
+  <meta name="theme-color" content="#07080D">
+  <meta name="description" content="Studio Production — Independent creative digital studio crafting digital experiences through design, technology, motion, and innovation.">
+  <title>Studio Production — Creativity That Lives Beyond The Screen</title>
 
-  <!-- Google Fonts: Space Grotesk, DM Sans & Fira Code -->
+  <!-- Fonts: Space Grotesk, DM Sans & Fira Code -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
     /* ==========================================================================
-       MIRRORED WHITE & BLACK/DARK DUAL-SYSTEM WITH PURPLE THEME COLOR
+       1. ABSOLUTE BRAND COLOR LOCK & DESIGN TOKENS
        ========================================================================== */
     :root {
-      --accent-purple: #8B5CF6;
-      --accent-purple-glow: rgba(139, 92, 246, 0.45);
-      --accent-neon-pink: #F43F5E;
-      --transition-speed: 0.35s;
-    }
+      --bg-base: #07080D;
+      --bg-secondary: #10121A;
+      --bg-card: #141722;
 
-    /* 1. DEEP BLACK & GLOWING PURPLE DARK MODE */
-    html[data-theme="dark"] {
-      --bg-primary: #06030D;
-      --bg-secondary: #0D071B;
-      --bg-card: rgba(17, 10, 34, 0.88);
-      --bg-card-hover: rgba(26, 16, 52, 0.96);
-      --text-primary: #FFFFFF;
-      --text-secondary: #B3A6CE;
-      --accent-neon-violet: #C084FC;
-      --gradient-purple: linear-gradient(135deg, #7C3AED 0%, #9333EA 50%, #A855F7 100%);
-      --gradient-text: linear-gradient(120deg, #A855F7 0%, #C084FC 50%, #F3E8FF 100%);
-      --text-glow: 0 0 32px rgba(168, 85, 247, 0.4);
-      --border-color: rgba(168, 85, 247, 0.24);
-      --border-glow: rgba(192, 132, 252, 0.7);
-      --header-bg: rgba(6, 3, 13, 0.85);
-      --terminal-bg: rgba(11, 6, 24, 0.96);
-      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(139, 92, 246, 0.16);
-      --card-shadow-hover: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 38px rgba(168, 85, 247, 0.45);
-      --grid-line: rgba(168, 85, 247, 0.055);
-      --spotlight-gradient: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 70%);
-      --badge-bg: rgba(168, 85, 247, 0.16);
-      --badge-border: rgba(192, 132, 252, 0.4);
-      --modal-backdrop: rgba(6, 3, 13, 0.85);
-    }
+      --brand-purple: #8B5CF6;
+      --brand-blue: #3B82F6;
+      --brand-cyan: #00CFEA;
 
-    /* 2. CRISP WHITE & ROYAL PURPLE LIGHT MODE */
-    html[data-theme="light"] {
-      --bg-primary: #FFFFFF;
-      --bg-secondary: #F6F2FF;
-      --bg-card: #FFFFFF;
-      --bg-card-hover: #F8F5FF;
-      --text-primary: #0E071D;
-      --text-secondary: #5B5273;
-      --accent-neon-violet: #7C3AED;
-      --gradient-purple: linear-gradient(135deg, #5B21B6 0%, #7C3AED 50%, #9333EA 100%);
-      --gradient-text: linear-gradient(120deg, #5B21B6 0%, #7C3AED 50%, #A855F7 100%);
-      --text-glow: 0 0 20px rgba(124, 58, 237, 0.14);
-      --border-color: rgba(124, 58, 237, 0.16);
-      --border-glow: rgba(124, 58, 237, 0.55);
-      --header-bg: rgba(255, 255, 255, 0.92);
-      --terminal-bg: #120A2A;
-      --card-shadow: 0 12px 35px rgba(124, 58, 237, 0.08);
-      --card-shadow-hover: 0 22px 50px rgba(124, 58, 237, 0.18), 0 0 30px rgba(139, 92, 246, 0.25);
-      --grid-line: rgba(124, 58, 237, 0.045);
-      --spotlight-gradient: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 65%);
-      --badge-bg: rgba(124, 58, 237, 0.08);
-      --badge-border: rgba(124, 58, 237, 0.28);
-      --modal-backdrop: rgba(14, 7, 29, 0.55);
+      --text-primary: #F5F5F7;
+      --text-secondary: #9699AA;
+
+      --glass-capsule: rgba(7, 8, 13, 0.72);
+      --glass-card: rgba(20, 23, 34, 0.72);
+      --glass-secondary: rgba(16, 18, 26, 0.8);
+
+      --border-subtle: rgba(245, 245, 247, 0.08);
+      --border-glow-cyan: rgba(0, 207, 234, 0.38);
+      --border-glow-blue: rgba(59, 130, 246, 0.38);
+      --border-glow-purple: rgba(139, 92, 246, 0.38);
+
+      --gradient-cyan-blue: linear-gradient(115deg, #00CFEA 0%, #3B82F6 100%);
+      --gradient-tri: linear-gradient(125deg, #00CFEA 0%, #3B82F6 55%, #8B5CF6 100%);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
     }
 
-    body {
-      background-color: var(--bg-primary);
+    html, body {
+      background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
     ::selection {
-      background: var(--accent-purple-glow);
-      color: #FFFFFF;
+      background: rgba(0, 207, 234, 0.25);
+      color: var(--text-primary);
     }
 
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Space Grotesk', sans-serif;
       letter-spacing: -0.03em;
+      color: var(--text-primary);
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
 
-    button:focus-visible, a:focus-visible {
-      outline: 2px solid var(--accent-purple);
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--brand-cyan);
       outline-offset: 2px;
     }
 
-    /* Architectural Ambient Grid */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 52px 52px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Dynamic Torch Spotlight */
-    #cursorSpotlight {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 580px;
-      height: 580px;
-      border-radius: 50%;
-      background: var(--spotlight-gradient);
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 1;
-      filter: blur(25px);
-    }
-
     .container {
-      width: min(1320px, 92%);
-      margin: auto;
+      width: min(1240px, 90%);
+      margin: 0 auto;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
-    /* Floating Animated Cinematic Ambient Spheres (Strictly Purple) */
-    .ambient {
-      position: fixed;
-      width: 620px;
-      height: 620px;
-      border-radius: 50%;
-      filter: blur(170px);
-      pointer-events: none;
-      z-index: 0;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-    .ambient.one { background: #7C3AED; top: -180px; left: -140px; opacity: 0.22; }
-    .ambient.two { background: #9333EA; right: -160px; top: 35%; opacity: 0.16; animation-duration: 22s; }
-    .ambient.three { background: #6D28D9; bottom: -120px; left: 20%; opacity: 0.18; animation-duration: 16s; }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(50px, 35px) scale(1.08); }
-      100% { transform: translate(-40px, -20px) scale(0.95); }
-    }
-
-    .text-gradient {
-      background: var(--gradient-text);
+    .text-gradient-cb {
+      background: var(--gradient-cyan-blue);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       display: inline-block;
-      text-shadow: var(--text-glow);
     }
 
-    /* TOP ANNOUNCEMENT BANNER */
-    .announcement-bar {
-      background: var(--bg-secondary);
-      border-bottom: 1px solid var(--border-color);
-      padding: 9px 16px;
-      font-size: 12.5px;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-      z-index: 101;
-      backdrop-filter: blur(12px);
-    }
-    .announcement-bar strong {
-      color: var(--accent-neon-violet);
-    }
-    .announcement-close {
-      background: none;
-      border: 0;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 16px;
-      position: absolute;
-      right: 20px;
-    }
-
-    /* HEADER & NAVIGATION */
-    header {
-      position: sticky;
+    /* Scroll Hairline */
+    #scrollProgress {
+      position: fixed;
       top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--gradient-tri);
+      z-index: 1000;
+      box-shadow: 0 0 12px rgba(0, 207, 234, 0.45);
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       2. SPACE BACKGROUND & PARTICLE FIELD
+       ========================================================================== */
+    .space-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-base);
+      overflow: hidden;
+    }
+
+    .space-atmosphere {
+      position: absolute;
+      inset: -12%;
+      background:
+        radial-gradient(ellipse 46% 42% at 72% 38%, rgba(0, 207, 234, 0.11) 0%, rgba(59, 130, 246, 0.06) 42%, transparent 74%),
+        radial-gradient(ellipse 52% 48% at 18% 22%, rgba(59, 130, 246, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 48% 55% at 92% 78%, rgba(139, 92, 246, 0.08) 0%, transparent 72%),
+        radial-gradient(ellipse 45% 45% at 6% 85%, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+      animation: atmosphereBreathe 16s ease-in-out infinite alternate;
+      transition: opacity 0.8s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Dynamic scroll-shifted atmospheric glow overlay */
+    .space-scroll-glow {
+      position: absolute;
+      inset: 0;
+      opacity: 0.7;
+      transition: background 0.9s ease;
+      background: radial-gradient(circle 650px at 72% 38%, rgba(0, 207, 234, 0.06), transparent 72%);
+    }
+
+    .space-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, transparent 46%, rgba(7, 8, 13, 0.68) 88%, rgba(7, 8, 13, 0.97) 100%);
+    }
+
+    #particleFieldCanvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes atmosphereBreathe {
+      0% { opacity: 0.86; transform: scale(1) translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: scale(1.03) translate3d(-0.6%, 0.6%, 0); }
+    }
+
+    /* ==========================================================================
+       3. FLOATING CAPSULE NAVIGATION
+       ========================================================================== */
+    .floating-nav-wrap {
+      position: fixed;
+      top: 20px;
+      left: 0;
+      right: 0;
       z-index: 100;
-      padding: 16px 0;
-      background: var(--header-bg);
-      backdrop-filter: blur(24px);
-      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
     }
 
-    nav {
+    .floating-capsule {
+      pointer-events: auto;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
+      gap: 24px;
+      padding: 8px 10px 8px 16px;
+      background: var(--glass-capsule);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 18px 45px rgba(7, 8, 13, 0.74),
+        inset 0 1px 0 rgba(245, 245, 247, 0.06);
+      max-width: 960px;
+      transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .logo {
+    .floating-capsule.scrolled {
+      background: rgba(7, 8, 13, 0.88);
+      border-color: rgba(0, 207, 234, 0.2);
+      box-shadow:
+        0 20px 55px rgba(7, 8, 13, 0.88),
+        0 0 28px rgba(59, 130, 246, 0.09);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 19px;
+      font-size: 14.5px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
     }
 
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--gradient-purple);
-      display: flex;
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0, 207, 234, 0.18), rgba(139, 92, 246, 0.25));
+      border: 1px solid rgba(0, 207, 234, 0.45);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #FFFFFF;
-      box-shadow: 0 0 20px var(--accent-purple-glow);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--brand-cyan);
+      box-shadow: 0 0 16px rgba(0, 207, 234, 0.2);
     }
 
-    .logo span {
-      color: var(--accent-purple);
-    }
+    .brand-logo span.dot { color: var(--brand-cyan); }
 
-    .nav-links {
+    .capsule-links {
       display: flex;
-      gap: 28px;
       align-items: center;
+      gap: 4px;
       list-style: none;
     }
 
-    .nav-links a {
-      color: var(--text-secondary);
-      font-size: 14px;
+    .capsule-links a {
+      display: inline-block;
+      padding: 6px 13px;
+      font-size: 13px;
       font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent-neon-violet);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* THEME SWITCH BUTTON */
-    .theme-toggle-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--accent-neon-violet);
-      padding: 8px 16px;
-      border-radius: 30px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(12px);
-      transition: all 0.3s;
-    }
-    .theme-toggle-btn:hover {
-      border-color: var(--border-glow);
-      box-shadow: 0 0 20px var(--accent-purple-glow);
-      transform: translateY(-1px);
-    }
-
-    .admin-trigger-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      padding: 8px 14px;
-      border-radius: 30px;
-      font-size: 12.5px;
-      cursor: pointer;
+      border-radius: 9999px;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .capsule-links a:hover,
+    .capsule-links a.active {
+      color: var(--text-primary);
+      background: rgba(245, 245, 247, 0.06);
+    }
+
+    .capsule-links a.active {
+      box-shadow: inset 0 0 0 1px rgba(0, 207, 234, 0.24);
+    }
+
+    .capsule-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      backdrop-filter: blur(12px);
-      transition: all 0.2s;
-    }
-    .admin-trigger-btn:hover {
-      border-color: var(--border-glow);
-      color: var(--text-primary);
+      gap: 8px;
     }
 
-    .inbox-badge {
-      background: var(--accent-purple);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 700;
-      border-radius: 10px;
-      padding: 1px 6px;
-      margin-left: 2px;
-    }
-
-    .nav-cta {
+    .capsule-cms-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(20, 23, 34, 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 22px;
-      background: var(--gradient-purple);
-      border: 0;
-      border-radius: 30px;
-      color: #FFFFFF !important;
-      font-size: 13px !important;
-      font-weight: 600 !important;
-      box-shadow: 0 0 25px var(--accent-purple-glow);
-      transition: all 0.3s;
+      justify-content: center;
+      font-size: 11.5px;
+      position: relative;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .capsule-cms-btn:hover {
+      border-color: var(--border-glow-cyan);
+      color: var(--brand-cyan);
     }
 
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 35px rgba(168, 85, 247, 0.6);
-    }
-
-    .menu-toggle {
+    .inbox-count-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: var(--brand-cyan);
+      color: var(--bg-base);
+      font-size: 9px;
+      font-weight: 700;
       display: none;
-      background: none;
-      border: 0;
-      color: var(--text-primary);
-      font-size: 20px;
-      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
     }
 
-    /* BUTTONS */
+    .capsule-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 17px;
+      border-radius: 9999px;
+      background: var(--gradient-cyan-blue);
+      color: var(--bg-base);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 0 22px rgba(0, 207, 234, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .capsule-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(0, 207, 234, 0.48);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(20, 23, 34, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(360px, 90%);
+      background: rgba(16, 18, 26, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 24px 60px rgba(7, 8, 13, 0.9);
+      z-index: 99;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .mobile-drawer a:hover {
+      background: rgba(245, 245, 247, 0.06);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. BUTTONS
+       ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 13px 28px;
-      border-radius: 14px;
-      font-size: 14px;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      font-size: 13.5px;
       font-weight: 600;
-      transition: all 0.3s ease;
       cursor: pointer;
       border: 1px solid transparent;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
     }
 
     .btn-primary {
-      background: var(--gradient-purple);
-      color: #FFFFFF;
-      box-shadow: 0 10px 30px var(--accent-purple-glow);
-      position: relative;
-      overflow: hidden;
+      background: var(--gradient-cyan-blue);
+      color: var(--bg-base);
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 207, 234, 0.22);
     }
-
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 40px rgba(168, 85, 247, 0.55);
+      box-shadow: 0 14px 38px rgba(0, 207, 234, 0.4);
     }
 
     .btn-secondary {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: rgba(20, 23, 34, 0.65);
+      border-color: var(--border-subtle);
       color: var(--text-primary);
-      box-shadow: var(--card-shadow);
       backdrop-filter: blur(14px);
     }
-
     .btn-secondary:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-glow);
+      background: rgba(20, 23, 34, 0.92);
+      border-color: var(--border-glow-cyan);
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px var(--accent-purple-glow);
     }
 
-    /* HERO SECTION */
-    .hero {
-      min-height: 86vh;
+    /* ==========================================================================
+       5. HERO — HOLOGRAPHIC CREATIVE IDENTITY
+       ========================================================================== */
+    .hero-section {
+      min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 100px 0 70px;
+      padding: 120px 0 80px;
       position: relative;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 50px;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
       align-items: center;
     }
 
-    .eyebrow {
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-stagger.d1 { animation-delay: 0.08s; }
+    .hero-stagger.d2 { animation-delay: 0.20s; }
+    .hero-stagger.d3 { animation-delay: 0.34s; }
+    .hero-stagger.d4 { animation-delay: 0.48s; }
+
+    @keyframes heroEnter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 18px;
-      border-radius: 30px;
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--accent-neon-violet);
-      font-size: 11px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin-bottom: 24px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(20, 23, 34, 0.68);
+      border: 1px solid rgba(0, 207, 234, 0.24);
+      font-family: 'Fira Code', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--brand-cyan);
       text-transform: uppercase;
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+      margin-bottom: 26px;
     }
 
-    .eyebrow .pulse-dot {
-      width: 7px;
-      height: 7px;
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--accent-neon-violet);
-      box-shadow: 0 0 12px var(--accent-neon-violet);
-      animation: pulse 2s infinite;
+      background: var(--brand-cyan);
+      box-shadow: 0 0 10px var(--brand-cyan);
+      animation: pulseSoft 2.6s ease-in-out infinite;
     }
 
-    @keyframes pulse {
+    @keyframes pulseSoft {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
+      50% { opacity: 0.35; transform: scale(0.75); }
     }
 
-    h1 {
-      font-size: clamp(40px, 5.4vw, 72px);
-      line-height: 1.05;
+    .hero-title {
+      font-size: clamp(42px, 5.4vw, 72px);
+      line-height: 1.04;
       font-weight: 700;
+      letter-spacing: -0.035em;
       margin-bottom: 24px;
     }
 
-    .hero-description {
-      font-size: 16.5px;
-      line-height: 1.8;
+    .hero-copy {
+      font-size: 17px;
+      line-height: 1.75;
       color: var(--text-secondary);
-      margin-bottom: 38px;
-      max-width: 580px;
+      max-width: 520px;
+      margin-bottom: 36px;
     }
 
-    .hero-actions {
+    .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* CYBER TERMINAL WINDOW */
-    .terminal-window {
-      background: var(--terminal-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--card-shadow), 0 0 45px rgba(124, 58, 237, 0.2);
-      backdrop-filter: blur(24px);
-    }
-
-    .terminal-header {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 13px 20px;
+    /* RIGHT SIDE: HOLOGRAPHIC CREATIVE ENTITY */
+    .holo-stage {
+      position: relative;
+      height: 510px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
     }
 
-    .terminal-dots {
-      display: flex;
-      gap: 7px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
+    .holo-spotlight {
+      position: absolute;
+      width: 440px;
+      height: 440px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: radial-gradient(circle at 50% 45%, rgba(0, 207, 234, 0.22) 0%, rgba(59, 130, 246, 0.14) 36%, rgba(139, 92, 246, 0.06) 62%, transparent 76%);
+      filter: blur(28px);
+      animation: spotlightPulse 7s ease-in-out infinite alternate;
     }
 
-    .terminal-status {
-      font-size: 10px;
-      font-family: 'Fira Code', monospace;
-      color: #34D399;
+    @keyframes spotlightPulse {
+      0% { transform: scale(0.96); opacity: 0.82; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .holo-parallax-wrap {
+      position: relative;
+      width: 360px;
+      height: 460px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
     }
 
-    .terminal-title {
-      font-size: 11px;
-      font-family: 'Fira Code', monospace;
-      color: #A79BBF;
+    .holo-entity-float {
+      position: relative;
+      width: 340px;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: holoFloat 7.5s ease-in-out infinite;
+      will-change: transform;
     }
 
-    .terminal-body {
-      padding: 24px;
-      font-family: 'Fira Code', monospace;
-      font-size: 12.5px;
-      line-height: 1.85;
-      color: #E2E0EC;
+    @keyframes holoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
     }
 
-    .c-kw { color: #C084FC; font-weight: 600; text-shadow: 0 0 10px rgba(192, 132, 252, 0.4); }
-    .c-fn { color: #818CF8; }
-    .c-st { color: #E879F9; }
-    .c-cm { color: #6D6485; font-style: italic; }
-
-    /* STATS STRIP */
-    .stats-strip {
-      padding: 42px 0;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      background: var(--bg-secondary);
-      backdrop-filter: blur(16px);
+    #holoAuraCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      text-align: center;
+    .holo-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 24px rgba(0, 207, 234, 0.22));
+      position: relative;
+      z-index: 2;
     }
 
-    .stat-card h3 {
-      font-size: 42px;
-      font-weight: 700;
-      color: var(--accent-neon-violet);
-      text-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+    .holo-aura-glow {
+      animation: holoGlowBreath 5.5s ease-in-out infinite alternate;
     }
 
-    .stat-card p {
-      color: var(--text-secondary);
-      font-size: 13px;
-      margin-top: 5px;
+    @keyframes holoGlowBreath {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
     }
 
-    /* SECTIONS */
-    section {
-      padding: 100px 0;
+    .holo-trail {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: trailFlow 8s linear infinite;
+    }
+    .holo-trail.t2 {
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      animation-duration: 10s;
+      animation-delay: -3s;
     }
 
-    .section-top {
+    @keyframes trailFlow {
+      0% { stroke-dashoffset: 240; opacity: 0.15; }
+      50% { opacity: 0.72; }
+      100% { stroke-dashoffset: -240; opacity: 0.15; }
+    }
+
+    /* ==========================================================================
+       6. SHARED SECTION LAYOUT & ATMOSPHERIC VARIATIONS
+       ========================================================================== */
+    section.portfolio-section {
+      padding: 104px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-atm-cyan::before,
+    .section-atm-blue::before,
+    .section-atm-purple::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .section-atm-cyan::before {
+      background: radial-gradient(ellipse 60% 45% at 20% 25%, rgba(0, 207, 234, 0.045) 0%, transparent 72%);
+    }
+    .section-atm-blue::before {
+      background: radial-gradient(ellipse 65% 48% at 82% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 74%);
+    }
+    .section-atm-purple::before {
+      background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(139, 92, 246, 0.055) 0%, transparent 74%);
+    }
+
+    .section-surface {
+      background: linear-gradient(180deg, rgba(16, 18, 26, 0.45) 0%, rgba(7, 8, 13, 0.25) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 30px;
-      margin-bottom: 40px;
+      gap: 32px;
+      margin-bottom: 48px;
     }
 
-    .section-label {
-      color: var(--accent-neon-violet);
-      font-size: 11.5px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
+    .section-kicker {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-cyan);
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
-    .section-title {
-      font-size: clamp(32px, 4.4vw, 50px);
+    .section-heading {
+      font-size: clamp(30px, 4vw, 46px);
       line-height: 1.1;
     }
 
-    .section-description {
+    .section-lead {
       max-width: 440px;
+      font-size: 15px;
       color: var(--text-secondary);
-      font-size: 14.5px;
       line-height: 1.7;
     }
 
-    /* SERVICES */
-    .services-section {
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .services-grid {
+    /* ==========================================================================
+       7. FEATURED WORK
+       ========================================================================== */
+    .featured-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      gap: 24px;
     }
 
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 32px 28px;
+    .featured-card {
+      position: relative;
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(20px);
-      transition: all 0.3s;
+      gap: 20px;
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .service-card:hover {
-      border-color: var(--border-glow);
+    .featured-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(0, 207, 234, 0.08), transparent 55%);
+      pointer-events: none;
+    }
+
+    .featured-card:hover {
       transform: translateY(-6px);
-      box-shadow: var(--card-shadow-hover);
+      border-color: var(--border-glow-cyan);
+      box-shadow: 0 24px 55px rgba(7, 8, 13, 0.85), 0 0 30px rgba(0, 207, 234, 0.12);
     }
 
-    .service-top {
+    .featured-stage {
+      height: 150px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(0, 207, 234, 0.14), transparent 60%),
+        radial-gradient(circle at 80% 75%, rgba(139, 92, 246, 0.15), transparent 60%),
+        var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(245, 245, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 245, 247, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .holo-chip {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(7, 8, 13, 0.78);
+      border: 1px solid rgba(0, 207, 234, 0.35);
+      box-shadow: 0 10px 28px rgba(7, 8, 13, 0.65);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .holo-app-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--gradient-cyan-blue);
+      color: var(--bg-base);
+      font-weight: 700;
+    }
+
+    .featured-cat {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--brand-cyan);
+      margin-bottom: 6px;
+    }
+
+    .featured-card h3 { font-size: 20px; margin-bottom: 8px; }
+    .featured-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+    .featured-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
     }
 
+    .featured-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .featured-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--brand-cyan);
+      font-weight: 600;
+      font-size: 12.5px;
+      transition: gap 0.25s ease;
+    }
+    .featured-link:hover { gap: 11px; }
+
+    /* ==========================================================================
+       8. PROJECT GALLERY
+       ========================================================================== */
+    .gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--border-glow-cyan);
+      color: var(--text-primary);
+    }
+    .filter-btn.active {
+      background: var(--gradient-cyan-blue);
+      border-color: transparent;
+      color: var(--bg-base);
+      font-weight: 700;
+      box-shadow: 0 0 22px rgba(0, 207, 234, 0.24);
+    }
+
+    .search-field {
+      position: relative;
+      min-width: 260px;
+    }
+    .search-field i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+    }
+    .search-field input {
+      width: 100%;
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      padding: 9px 18px 9px 38px;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .search-field input:focus { border-color: var(--border-glow-cyan); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .showcase-card {
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(18px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow-blue);
+      box-shadow: 0 22px 50px rgba(7, 8, 13, 0.88), 0 0 26px rgba(59, 130, 246, 0.14);
+    }
+
+    .showcase-visual {
+      aspect-ratio: 16 / 10;
+      position: relative;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(0, 207, 234, 0.14), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.16), transparent 55%),
+        var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .showcase-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(245, 245, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 245, 247, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .showcase-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.45s ease;
+    }
+    .showcase-card:hover .showcase-thumb-img { transform: scale(1.05); }
+
+    .showcase-chip {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(7, 8, 13, 0.82);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: transform 0.35s ease;
+    }
+    .showcase-card:hover .showcase-chip { transform: scale(1.04); }
+
+    .showcase-app-badge {
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gradient-cyan-blue);
+      color: var(--bg-base);
+      font-weight: 700;
+    }
+    .showcase-app-badge.ai {
+      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+      color: var(--text-primary);
+    }
+
+    .showcase-top-tags {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .s-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(7, 8, 13, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      backdrop-filter: blur(8px);
+    }
+    .s-tag.highlight {
+      border-color: rgba(0, 207, 234, 0.4);
+      color: var(--brand-cyan);
+    }
+
+    .showcase-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .showcase-cat {
+      font-family: 'Fira Code', monospace;
+      font-size: 10.5px;
+      color: var(--brand-cyan);
+      margin-bottom: 6px;
+    }
+
+    .showcase-body h3 { font-size: 16px; line-height: 1.3; margin-bottom: 7px; }
+    .showcase-body p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .showcase-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      gap: 8px;
+    }
+
+    .showcase-price { display: flex; flex-direction: column; }
+    .showcase-price .now {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .showcase-price .old {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+    }
+
+    .showcase-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(0, 207, 234, 0.12);
+      border: 1px solid rgba(0, 207, 234, 0.35);
+      color: var(--brand-cyan);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .showcase-btn:hover {
+      background: var(--gradient-cyan-blue);
+      border-color: transparent;
+      color: var(--bg-base);
+    }
+
+    /* ==========================================================================
+       9. SERVICES, ABOUT, PROCESS & FAQ
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(18px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow-purple);
+      box-shadow: 0 20px 50px rgba(7, 8, 13, 0.8), 0 0 24px rgba(139, 92, 246, 0.12);
+    }
+
+    .service-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
     .service-num {
       font-family: 'Fira Code', monospace;
       font-size: 11px;
       color: var(--text-secondary);
     }
-
-    .service-dot {
+    .service-orb {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent-purple);
-      box-shadow: 0 0 10px var(--accent-purple);
+      background: var(--brand-cyan);
+      box-shadow: 0 0 12px var(--brand-cyan);
+    }
+    .service-orb.purple {
+      background: var(--brand-purple);
+      box-shadow: 0 0 12px var(--brand-purple);
     }
 
-    .service-card h3 {
-      font-size: 20px;
-      margin-bottom: 12px;
-    }
+    .service-card h3 { font-size: 19.5px; margin-bottom: 10px; }
+    .service-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
 
-    .service-card p {
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      line-height: 1.7;
-      margin-bottom: 22px;
-    }
-
-    .service-deliverables {
+    .service-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      border-top: 1px solid var(--border-color);
-      padding-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
     }
-
-    .service-deliverables li {
+    .service-list li {
       font-size: 12.5px;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       gap: 8px;
     }
+    .service-list i { color: var(--brand-cyan); font-size: 11px; }
 
-    .service-deliverables li i {
-      color: var(--accent-neon-violet);
-      font-size: 11px;
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
     }
 
-    /* PROCESS SECTION */
+    .about-panel {
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 34px;
+      backdrop-filter: blur(18px);
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .pillar-box {
+      background: rgba(16, 18, 26, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.25s ease;
+    }
+    .pillar-box:hover { border-color: var(--border-glow-cyan); }
+    .pillar-box i { color: var(--brand-cyan); font-size: 16px; margin-bottom: 10px; }
+    .pillar-box h4 { font-size: 15px; margin-bottom: 6px; }
+    .pillar-box p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* PROCESS */
     .process-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-      margin-top: 35px;
+      gap: 20px;
     }
 
     .process-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
       padding: 28px 24px;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(20px);
+      backdrop-filter: blur(18px);
+      transition: border-color 0.3s ease, transform 0.3s ease;
     }
-
+    .process-card:hover {
+      border-color: var(--border-glow-blue);
+      transform: translateY(-4px);
+    }
     .process-step {
       font-family: 'Fira Code', monospace;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--accent-neon-violet);
+      color: var(--brand-cyan);
       margin-bottom: 12px;
     }
+    .process-card h4 { font-size: 18px; margin-bottom: 10px; }
+    .process-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
 
-    .process-card h4 {
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-
-    .process-card p {
-      color: var(--text-secondary);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    /* TESTIMONIALS */
-    .testimonials-section {
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-    }
-
-    .testimonial-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(20px);
-    }
-
-    .testimonial-quote {
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--text-primary);
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-
-    .testimonial-client {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-top: 1px solid var(--border-color);
-      padding-top: 18px;
-    }
-
-    .client-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--gradient-purple);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #FFFFFF;
-      box-shadow: 0 0 15px var(--accent-purple-glow);
-    }
-
-    .client-info h5 {
-      font-size: 14.5px;
-    }
-    .client-info span {
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-family: 'Fira Code', monospace;
-    }
-
-    /* FAQ ACCORDION */
+    /* FAQ */
     .faq-wrapper {
       max-width: 820px;
       margin: 0 auto;
     }
 
     .faq-item {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       overflow: hidden;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(20px);
-      transition: all 0.3s;
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease;
     }
+    .faq-item.active { border-color: var(--border-glow-cyan); }
 
     .faq-question {
+      width: 100%;
+      background: none;
+      border: 0;
+      color: var(--text-primary);
       padding: 20px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
       font-weight: 600;
-      font-size: 15.5px;
-      user-select: none;
+      font-size: 15px;
+      text-align: left;
+      gap: 16px;
     }
-
     .faq-question i {
-      transition: transform 0.3s;
-      color: var(--accent-neon-violet);
-      font-size: 13px;
+      color: var(--brand-cyan);
+      font-size: 12px;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
     }
-
-    .faq-item.active .faq-question i {
-      transform: rotate(180deg);
-    }
+    .faq-item.active .faq-question i { transform: rotate(180deg); }
 
     .faq-answer {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.35s ease-out, padding 0.3s;
+      transition: max-height 0.35s ease, padding 0.3s ease;
       padding: 0 24px;
       color: var(--text-secondary);
       font-size: 14px;
-      line-height: 1.8;
+      line-height: 1.75;
     }
-
     .faq-item.active .faq-answer {
-      max-height: 160px;
-      padding-bottom: 22px;
+      max-height: 180px;
+      padding-bottom: 20px;
+    }
+    .faq-answer code {
+      font-family: 'Fira Code', monospace;
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(0, 207, 234, 0.12);
+      color: var(--brand-cyan);
     }
 
-    /* CONTACT BOX */
-    .contact-box {
-      border: 1px solid var(--border-color);
-      border-radius: 26px;
-      padding: 75px 35px;
-      text-align: center;
+    /* ==========================================================================
+       10. CONTACT & DIRECT DISPATCH
+       ========================================================================== */
+    .contact-shell {
       background:
-        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
-        var(--bg-card);
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(24px);
-      position: relative;
+        radial-gradient(ellipse 65% 55% at 50% 0%, rgba(0, 207, 234, 0.1), rgba(59, 130, 246, 0.05) 55%, transparent 75%),
+        var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 64px 40px;
+      backdrop-filter: blur(22px);
     }
 
-    .contact-box h2 {
-      font-size: clamp(34px, 5vw, 60px);
+    .contact-split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-copy h2 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.08;
       margin-bottom: 18px;
     }
 
-    .contact-box p {
+    .contact-copy > p {
       color: var(--text-secondary);
-      max-width: 560px;
-      margin: 0 auto 36px;
-      font-size: 15.5px;
-      line-height: 1.8;
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 28px;
     }
 
-    .contact-btn-group {
+    .contact-actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--glass-secondary);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .channel-item:hover {
+      border-color: var(--border-glow-cyan);
+      transform: translateX(4px);
+    }
+    .channel-left { display: flex; align-items: center; gap: 14px; }
+    .channel-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(0, 207, 234, 0.1);
+      border: 1px solid rgba(0, 207, 234, 0.25);
+      display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin-bottom: 48px;
+      color: var(--brand-cyan);
+      font-size: 14px;
     }
+    .channel-title { font-size: 13.5px; font-weight: 600; }
+    .channel-sub { font-family: 'Fira Code', monospace; font-size: 11.5px; color: var(--text-secondary); }
 
-    /* INQUIRY DISPATCH BOX */
-    .inquiry-box {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 34px 30px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
+    .dispatch-panel {
+      background: var(--glass-secondary);
+      border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      text-align: left;
-      backdrop-filter: blur(20px);
+      padding: 30px 26px;
     }
+    .dispatch-panel h4 { font-size: 19px; margin-bottom: 6px; }
+    .dispatch-panel > p { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
 
-    .inquiry-box h4 {
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .inquiry-box p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
+    .form-group { margin-bottom: 16px; }
     .form-group label {
       display: block;
-      font-size: 11px;
       font-family: 'Fira Code', monospace;
+      font-size: 11px;
       color: var(--text-secondary);
       margin-bottom: 7px;
       text-transform: uppercase;
     }
-
-    .form-input, .form-textarea {
+    .form-input, .form-textarea, .form-select {
       width: 100%;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-color);
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 12px 15px;
       color: var(--text-primary);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.25s ease;
     }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--brand-cyan); }
+    .form-textarea { resize: vertical; min-height: 92px; }
 
-    .form-input:focus, .form-textarea:focus {
-      border-color: var(--border-glow);
-      box-shadow: 0 0 20px var(--accent-purple-glow);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 90px;
-    }
-
-    /* FOOTER */
+    /* ==========================================================================
+       11. FOOTER & CONTROLS
+       ========================================================================== */
     footer {
-      border-top: 1px solid var(--border-color);
-      padding: 38px 0;
-      background: var(--bg-primary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 42px 0;
+      background: rgba(7, 8, 13, 0.9);
+      position: relative;
+      z-index: 2;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 20px;
     }
 
-    .footer-inner p {
-      color: var(--text-secondary);
-      font-size: 12px;
+    .footer-copy {
       font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
-    .footer-links {
+    .footer-nav {
       display: flex;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 22px;
       font-size: 13px;
       color: var(--text-secondary);
     }
-
-    .footer-links a:hover {
-      color: var(--accent-neon-violet);
+    .footer-nav a:hover, .footer-nav button:hover { color: var(--brand-cyan); }
+    .footer-nav button {
+      background: none;
+      border: 0;
+      color: var(--brand-cyan);
+      cursor: pointer;
+      font-size: 13px;
     }
 
-    /* BACK TO TOP */
     #backToTop {
       position: fixed;
-      bottom: 25px;
-      right: 25px;
-      width: 44px;
-      height: 44px;
+      bottom: 24px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       cursor: pointer;
       display: flex;
@@ -972,17 +1400,14 @@
       justify-content: center;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s;
-      z-index: 99;
-      box-shadow: var(--card-shadow);
+      z-index: 90;
       backdrop-filter: blur(14px);
+      transition: all 0.3s ease;
     }
-
     #backToTop.show { opacity: 1; visibility: visible; }
     #backToTop:hover {
-      border-color: var(--border-glow);
-      color: var(--accent-neon-violet);
-      box-shadow: 0 0 20px var(--accent-purple-glow);
+      border-color: var(--brand-cyan);
+      color: var(--brand-cyan);
       transform: translateY(-3px);
     }
 
@@ -990,7 +1415,7 @@
     .admin-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: var(--modal-backdrop);
+      background: rgba(7, 8, 13, 0.86);
       backdrop-filter: blur(18px);
       z-index: 10000;
       display: none;
@@ -998,36 +1423,31 @@
       justify-content: center;
       padding: 20px;
     }
-
     .admin-modal-backdrop.open { display: flex; }
 
     .admin-dashboard {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-glow-cyan);
       border-radius: 22px;
-      width: min(980px, 96%);
+      width: min(960px, 96%);
       max-height: 90vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: var(--card-shadow-hover);
-      backdrop-filter: blur(28px);
+      box-shadow: 0 30px 80px rgba(7, 8, 13, 0.95);
     }
 
     .admin-nav {
       background: var(--bg-secondary);
-      padding: 18px 26px;
-      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .admin-tabs {
-      display: flex;
       gap: 12px;
     }
 
+    .admin-tabs { display: flex; gap: 8px; }
     .admin-tab-btn {
       background: none;
       border: 0;
@@ -1036,22 +1456,15 @@
       font-weight: 600;
       cursor: pointer;
       padding: 7px 14px;
-      border-radius: 10px;
-      transition: all 0.2s;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
     }
-
     .admin-tab-btn.active {
-      background: var(--gradient-purple);
-      color: #FFFFFF;
-      box-shadow: 0 0 15px var(--accent-purple-glow);
+      background: var(--gradient-cyan-blue);
+      color: var(--bg-base);
     }
 
-    .admin-body {
-      padding: 30px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
+    .admin-body { padding: 28px; overflow-y: auto; flex: 1; }
     .admin-section { display: none; }
     .admin-section.active { display: block; }
 
@@ -1061,373 +1474,569 @@
       margin-top: 16px;
       font-size: 13px;
     }
-
     .admin-table th, .admin-table td {
-      padding: 13px;
+      padding: 12px 10px;
       text-align: left;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
     }
-
     .admin-table th {
       color: var(--text-secondary);
+      font-family: 'Fira Code', monospace;
       font-size: 11px;
       text-transform: uppercase;
-      font-family: 'Fira Code', monospace;
     }
 
-    .admin-table tr:hover {
-      background: rgba(168, 85, 247, 0.06);
-    }
-
-    .admin-badge-count {
-      background: var(--accent-purple);
-      color: white;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 10px;
-      margin-left: 6px;
-    }
-
-    /* TOAST NOTIFICATION */
+    /* TOAST */
     #toastNotification {
       position: fixed;
-      bottom: 30px;
+      bottom: 28px;
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
+      transform: translateX(-50%) translateY(90px);
       background: var(--bg-card);
-      border: 1.5px solid var(--border-glow);
+      border: 1px solid var(--border-glow-cyan);
       color: var(--text-primary);
-      padding: 13px 26px;
-      border-radius: 40px;
-      font-size: 13.5px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 13px;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: var(--card-shadow-hover);
-      backdrop-filter: blur(20px);
+      gap: 10px;
+      box-shadow: 0 18px 45px rgba(7, 8, 13, 0.9);
       opacity: 0;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 10001;
     }
-
     #toastNotification.show {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
 
-    /* REVEAL ANIMATIONS */
-    .reveal {
-      opacity: 0;
-      transform: translateY(25px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    @media (prefers-reduced-motion: reduce) {
+      .space-atmosphere,
+      .holo-spotlight,
+      .holo-entity-float,
+      .holo-aura-glow,
+      .holo-trail,
+      .eyebrow-dot {
+        animation: none !important;
+      }
+      .hero-stagger,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
     /* RESPONSIVE */
-    @media (max-width: 1024px) {
-      .services-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1120px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-split { grid-template-columns: 1fr; }
+      .holo-stage { height: 390px; }
+      .holo-parallax-wrap { width: 290px; height: 370px; }
+      .holo-entity-float { width: 280px; height: 360px; }
+      .featured-grid,
+      .services-grid,
+      .gallery-grid,
       .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-grid { grid-template-columns: 1fr; gap: 45px; }
     }
 
     @media (max-width: 768px) {
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 65px;
-        left: 4%;
-        width: 92%;
-        padding: 24px;
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 18px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-        box-shadow: var(--card-shadow-hover);
-      }
-      .nav-links.open { display: flex; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .services-grid, .testimonials-grid, .process-grid { grid-template-columns: 1fr; }
-      .section-top { flex-direction: column; align-items: flex-start; }
+      .capsule-links, .capsule-cta { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .floating-capsule { width: 100%; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .featured-grid,
+      .services-grid,
+      .gallery-grid,
+      .process-grid,
+      .about-pillars { grid-template-columns: 1fr; }
+      .contact-shell { padding: 36px 20px; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Ambient Spotlight Torch Follower -->
-  <div id="cursorSpotlight"></div>
+  <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Background Ambient Floating Light Orbs -->
-  <div class="ambient one"></div>
-  <div class="ambient two"></div>
-  <div class="ambient three"></div>
-
-  <!-- ANNOUNCEMENT BANNER -->
-  <div class="announcement-bar" id="announcementBar">
-    <span>⚡ <strong id="announcementText">Custom Script &amp; Motion Engineering</strong> — Now accepting new studio automation commissions for 2026!</span>
-    <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Dismiss banner">&times;</button>
+  <!-- ========================================================================
+       COMPONENT: SpaceBackground + ParticleField
+       ======================================================================== -->
+  <div class="space-background" id="spaceBackground" aria-hidden="true">
+    <div class="space-atmosphere"></div>
+    <div class="space-scroll-glow" id="spaceScrollGlow"></div>
+    <canvas id="particleFieldCanvas"></canvas>
+    <div class="space-vignette"></div>
   </div>
 
-  <!-- HEADER -->
-  <header id="mainHeader">
-    <div class="container">
-      <nav>
-        <a href="#home" class="logo">
-          <div class="logo-badge">SP</div>
-          STUDIO<span>.</span>PRODUCTION
-        </a>
+  <!-- ========================================================================
+       COMPONENT: FloatingNavigation
+       ======================================================================== -->
+  <header class="floating-nav-wrap">
+    <nav class="floating-capsule" id="floatingNav" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo">
+        <span class="brand-mark">SP</span>
+        STUDIO<span class="dot">.</span>PRODUCTION
+      </a>
 
-        <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-          <i class="fas fa-bars"></i>
+      <ul class="capsule-links" id="capsuleLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="capsule-actions">
+        <button class="capsule-cms-btn" onclick="openAdminModal()" title="Studio Control Panel" aria-label="Open Studio Control Panel">
+          <i class="fas fa-lock"></i>
+          <span class="inbox-count-dot" id="navInboxBadge">0</span>
         </button>
 
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+        <a href="#contact" class="capsule-cta">
+          Let's Talk <i class="fas fa-arrow-right" style="font-size: 10.5px;"></i>
+        </a>
 
-        <div class="nav-actions">
-          <!-- THEME TOGGLE BUTTON -->
-          <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light / Dark Mode">
-            <i class="fas fa-sun" id="themeIcon"></i>
-            <span id="themeText">Light Mode</span>
-          </button>
-
-          <button class="admin-trigger-btn" onclick="openAdminModal()" title="Open Studio Control Panel">
-            <i class="fas fa-lock"></i>
-            <span>CMS</span>
-            <span class="inbox-badge" id="navInboxBadge" style="display: none;">0</span>
-          </button>
-
-          <a class="nav-cta" href="#contact">
-            Start Project <i class="fas fa-arrow-right" style="font-size: 11px;"></i>
-          </a>
-        </div>
-      </nav>
-    </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
   </header>
 
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#home">Home</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" style="color: var(--brand-cyan); font-weight: 700;">Let's Talk →</a>
+  </div>
+
   <main>
-    <!-- HERO -->
-    <section class="hero" id="home">
+    <!-- ======================================================================
+         COMPONENT: HolographicHero + HeroTypography
+         ====================================================================== -->
+    <section class="hero-section" id="home">
       <div class="container">
         <div class="hero-grid">
-          
-          <div class="reveal">
-            <div class="eyebrow">
-              <span class="pulse-dot"></span>
-              CREATIVE ENGINEERING &amp; MOTION LAB
+          <!-- LEFT: HeroTypography -->
+          <div class="hero-typography" id="heroTypography">
+            <div class="hero-eyebrow hero-stagger d1">
+              <span class="eyebrow-dot"></span>
+              <span id="heroEyebrowText">INDEPENDENT CREATIVE DIGITAL STUDIO</span>
             </div>
 
-            <h1>
-              We Create Digital Experiences<br>
-              <span class="text-gradient">That Matter.</span>
+            <h1 class="hero-title hero-stagger d2">
+              Creativity That Lives<br>
+              <span class="text-gradient-cb">Beyond The Screen.</span>
             </h1>
 
-            <p class="hero-description">
-              Creative ideas. Powerful design. Innovative digital solutions. We build custom After Effects automations, Illustrator workflow tools, and high-craft digital experiences.
+            <p class="hero-copy hero-stagger d3">
+              We transform imagination into digital experiences through design, technology, motion, and innovation.
             </p>
 
-            <div class="hero-actions">
-              <a href="#services" class="btn btn-primary">
-                Explore Services <i class="fas fa-arrow-down" style="font-size: 12px;"></i>
+            <div class="hero-cta-group hero-stagger d4">
+              <a href="#work" class="btn btn-primary">
+                Explore Our Work <i class="fas fa-arrow-down" style="font-size: 11.5px;"></i>
               </a>
-              <a href="#contact" class="btn btn-secondary">
-                Commission a Project <i class="fas fa-paper-plane" style="color: var(--accent-neon-violet); font-size: 12px;"></i>
+              <a href="#about" class="btn btn-secondary">
+                Discover Studio
               </a>
             </div>
           </div>
 
-          <!-- Hero Code Terminal Window -->
-          <div class="terminal-window reveal">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot" style="background:#EF4444;"></span>
-                <span class="dot" style="background:#F59E0B;"></span>
-                <span class="dot" style="background:#10B981;"></span>
+          <!-- RIGHT: Holographic Creative Entity -->
+          <div class="holo-stage" id="holographicHero" aria-hidden="true">
+            <div class="holo-spotlight"></div>
+
+            <div class="holo-parallax-wrap" id="holoParallaxWrap">
+              <div class="holo-entity-float">
+                <canvas id="holoAuraCanvas"></canvas>
+
+                <!-- Original Faceless Holographic Entity SVG -->
+                <svg class="holo-svg" viewBox="0 0 360 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="holoBodyFill" x1="180" y1="38" x2="180" y2="430" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0.30"/>
+                      <stop offset="42%" stop-color="#3B82F6" stop-opacity="0.16"/>
+                      <stop offset="82%" stop-color="#8B5CF6" stop-opacity="0.06"/>
+                      <stop offset="100%" stop-color="#07080D" stop-opacity="0"/>
+                    </linearGradient>
+
+                    <radialGradient id="holoCoreGlow" cx="50%" cy="34%" r="48%">
+                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0.45"/>
+                      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.18"/>
+                      <stop offset="100%" stop-color="#07080D" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <linearGradient id="holoContourStroke" x1="80" y1="40" x2="280" y2="410" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0.92"/>
+                      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.65"/>
+                      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.15"/>
+                    </linearGradient>
+
+                    <linearGradient id="holoTrailGrad" x1="40" y1="120" x2="320" y2="360" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0"/>
+                      <stop offset="50%" stop-color="#00CFEA" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                    </linearGradient>
+
+                    <filter id="holoBlurSoft" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="12"/>
+                    </filter>
+                    <filter id="holoBlurFine" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="3.2"/>
+                    </filter>
+
+                    <linearGradient id="fadeMaskGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#F5F5F7" stop-opacity="1"/>
+                      <stop offset="72%" stop-color="#F5F5F7" stop-opacity="0.9"/>
+                      <stop offset="100%" stop-color="#F5F5F7" stop-opacity="0"/>
+                    </linearGradient>
+                    <mask id="bottomFadeMask">
+                      <rect x="0" y="0" width="360" height="460" fill="url(#fadeMaskGrad)"/>
+                    </mask>
+                  </defs>
+
+                  <g mask="url(#bottomFadeMask)">
+                    <ellipse class="holo-aura-glow" cx="180" cy="205" rx="112" ry="155" fill="url(#holoCoreGlow)" filter="url(#holoBlurSoft)"/>
+
+                    <ellipse cx="180" cy="128" rx="92" ry="92" stroke="rgba(0,207,234,0.12)" stroke-width="1"/>
+                    <ellipse cx="180" cy="128" rx="124" ry="124" stroke="rgba(59,130,246,0.08)" stroke-width="1" stroke-dasharray="4 8"/>
+
+                    <path
+                      d="M180 56
+                         C205 56 222 76 222 103
+                         C222 126 208 144 196 151
+                         C195 162 200 172 214 179
+                         C252 195 278 216 286 262
+                         L298 430
+                         L62 430
+                         L74 262
+                         C82 216 108 195 146 179
+                         C160 172 165 162 164 151
+                         C152 144 138 126 138 103
+                         C138 76 155 56 180 56 Z"
+                      fill="url(#holoBodyFill)"
+                      stroke="url(#holoContourStroke)"
+                      stroke-width="1.4"
+                    />
+
+                    <path
+                      d="M180 56
+                         C205 56 222 76 222 103
+                         C222 126 208 144 196 151
+                         C195 162 200 172 214 179
+                         C252 195 278 216 286 262
+                         L295 405
+                         M65 405
+                         L74 262
+                         C82 216 108 195 146 179
+                         C160 172 165 162 164 151
+                         C152 144 138 126 138 103
+                         C138 76 155 56 180 56"
+                      stroke="#00CFEA"
+                      stroke-opacity="0.45"
+                      stroke-width="2.5"
+                      filter="url(#holoBlurFine)"
+                    />
+
+                    <path
+                      d="M180 68
+                         C198 68 211 84 211 104
+                         C211 122 199 138 189 144
+                         C188 159 194 172 210 182
+                         C242 198 263 220 270 264
+                         L279 415
+                         M81 415
+                         L90 264
+                         C97 220 118 198 150 182
+                         C166 172 172 159 171 144
+                         C161 138 149 122 149 104
+                         C149 84 162 68 180 68"
+                      stroke="rgba(0, 207, 234, 0.24)"
+                      stroke-width="1"
+                    />
+
+                    <line x1="180" y1="86" x2="180" y2="365" stroke="rgba(0, 207, 234, 0.14)" stroke-width="1" stroke-dasharray="3 6"/>
+                    <ellipse cx="180" cy="245" rx="54" ry="18" stroke="rgba(59, 130, 246, 0.22)" stroke-width="1"/>
+                    <ellipse cx="180" cy="292" rx="68" ry="22" stroke="rgba(139, 92, 246, 0.16)" stroke-width="1"/>
+
+                    <path
+                      class="holo-trail"
+                      d="M48 295 C92 225, 135 280, 180 235 C225 190, 275 235, 316 168"
+                      stroke="url(#holoTrailGrad)"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      class="holo-trail t2"
+                      d="M64 175 C112 220, 146 150, 182 195 C220 242, 260 202, 304 282"
+                      stroke="url(#holoTrailGrad)"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+
+                    <circle cx="180" cy="222" r="4" fill="#00CFEA" filter="url(#holoBlurFine)"/>
+                    <circle cx="180" cy="222" r="2" fill="#F5F5F7"/>
+                  </g>
+                </svg>
               </div>
-              <div class="terminal-title">gradientLock.jsx — After Effects ExtendScript</div>
-              <div class="terminal-status"><i class="fas fa-circle" style="font-size:6px;"></i> COMPILED</div>
-            </div>
-            <div class="terminal-body">
-              <p><span class="c-cm">// Studio Production ExtendScript Automation</span></p>
-              <p><span class="c-kw">const</span> comp = app.project.activeItem;</p>
-              <p><span class="c-kw">if</span> (comp &amp;&amp; comp <span class="c-kw">instanceof</span> CompItem) {</p>
-              <p>&nbsp;&nbsp;<span class="c-fn">app.beginUndoGroup</span>(<span class="c-st">"Lock Gradients"</span>);</p>
-              <p>&nbsp;&nbsp;<span class="c-kw">const</span> layers = comp.selectedLayers;</p>
-              <p>&nbsp;&nbsp;layers.<span class="c-fn">forEach</span>((layer) =&gt; {</p>
-              <p>&nbsp;&nbsp;&nbsp;&nbsp;layer.property(<span class="c-st">"Effects"</span>).<span class="c-fn">freezeCoords</span>();</p>
-              <p>&nbsp;&nbsp;});</p>
-              <p>&nbsp;&nbsp;<span class="c-fn">app.endUndoGroup</span>();</p>
-              <p>&nbsp;&nbsp;<span class="c-cm">/* Result: 100% Sub-Frame Zero Drift */</span></p>
-              <p>}</p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- METRICS STRIP -->
-    <div class="stats-strip">
+    <!-- ======================================================================
+         SECTION: FEATURED WORK
+         ====================================================================== -->
+    <section class="portfolio-section section-surface section-atm-cyan" id="work">
       <div class="container">
-        <div class="stats-grid">
-          <div class="stat-card reveal">
-            <h3 class="counter" data-target="100" data-suffix="%">0</h3>
-            <p>Verified Pipeline</p>
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <i class="fas fa-sparkles"></i> 01 / FEATURED WORK
+            </div>
+            <h2 class="section-heading">Signature <span class="text-gradient-cb">Digital Tools.</span></h2>
           </div>
-          <div class="stat-card reveal">
-            <h3 class="counter" data-target="50" data-suffix="+">0</h3>
-            <p>Custom Automations</p>
+          <p class="section-lead">
+            Production-ready plugins and automation scripts crafted for After Effects and Illustrator workflows.
+          </p>
+        </div>
+
+        <div class="featured-grid" id="featuredWorkGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COMPONENT: ProjectGallery
+         ====================================================================== -->
+    <section class="portfolio-section section-atm-blue" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <i class="fas fa-cube"></i> 02 / PROJECT GALLERY
+            </div>
+            <h2 class="section-heading">Explore The <span class="text-gradient-cb">Collection.</span></h2>
           </div>
-          <div class="stat-card reveal">
-            <h3 class="counter" data-target="776" data-suffix="+">0</h3>
-            <p>Satisfied Creators</p>
+          <p class="section-lead">
+            Filter across After Effects plugins, ExtendScript automations, and Illustrator utilities from Studio Production.
+          </p>
+        </div>
+
+        <div class="gallery-controls reveal">
+          <div class="filter-group" id="filterButtonsContainer">
+            <button class="filter-btn active" data-filter="all">All Products</button>
+            <button class="filter-btn" data-filter="After Effect Plugin">After Effect Plugin</button>
+            <button class="filter-btn" data-filter="After Effect Script">After Effect Script</button>
+            <button class="filter-btn" data-filter="Illustrator Script">Illustrator Script</button>
           </div>
-          <div class="stat-card reveal">
-            <h3 class="counter" data-target="100" data-suffix="%">0</h3>
-            <p>Commercial License</p>
+
+          <div class="search-field">
+            <i class="fas fa-search"></i>
+            <input type="text" id="projectSearchInput" placeholder="Search plugins or scripts..." aria-label="Search projects">
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- SERVICES -->
-    <section class="services-section" id="services">
+        <div class="gallery-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: SERVICES
+         ====================================================================== -->
+    <section class="portfolio-section section-surface section-atm-purple" id="services">
       <div class="container">
-        <div class="section-top reveal">
+        <div class="section-header reveal">
           <div>
-            <div class="section-label">
-              <i class="fas fa-sliders"></i> 01 / CAPABILITIES
+            <div class="section-kicker">
+              <i class="fas fa-sliders"></i> 03 / SERVICES
             </div>
-            <h2 class="section-title">Creative <span class="text-gradient">Services.</span></h2>
+            <h2 class="section-heading">Creative <span class="text-gradient-cb">Capabilities.</span></h2>
           </div>
-          <p class="section-description">
+          <p class="section-lead">
             Bridging technical code execution with cinematic graphic motion for commercial studios.
           </p>
         </div>
 
         <div class="services-grid">
-          <div class="service-card reveal">
+          <article class="service-card reveal">
             <div>
-              <div class="service-top">
+              <div class="service-head">
                 <span class="service-num">01</span>
-                <span class="service-dot"></span>
+                <span class="service-orb"></span>
               </div>
               <h3>Digital Product Development</h3>
               <p>We architect production-ready digital tools, interfaces, and bespoke assets designed to solve operational bottlenecks.</p>
             </div>
-            <ul class="service-deliverables">
+            <ul class="service-list">
               <li><i class="fas fa-check"></i> Production-Ready UI Kits</li>
               <li><i class="fas fa-check"></i> Scalable Design Systems</li>
               <li><i class="fas fa-check"></i> Utility Tooling Frameworks</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="service-card reveal">
+          <article class="service-card reveal">
             <div>
-              <div class="service-top">
+              <div class="service-head">
                 <span class="service-num">02</span>
-                <span class="service-dot" style="background: #A855F7; box-shadow: 0 0 10px #A855F7;"></span>
+                <span class="service-orb purple"></span>
               </div>
               <h3>Plugin &amp; Script Development</h3>
               <p>Custom ExtendScript routines and automation tools for Adobe AE &amp; AI that turn hours of manual work into one-click scripts.</p>
             </div>
-            <ul class="service-deliverables">
+            <ul class="service-list">
               <li><i class="fas fa-check"></i> After Effects (.jsx) Automation</li>
               <li><i class="fas fa-check"></i> Illustrator Vector Scripts</li>
               <li><i class="fas fa-check"></i> Batch Exporters &amp; Rig Generators</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="service-card reveal">
+          <article class="service-card reveal">
             <div>
-              <div class="service-top">
+              <div class="service-head">
                 <span class="service-num">03</span>
-                <span class="service-dot"></span>
+                <span class="service-orb"></span>
               </div>
               <h3>Graphic Design</h3>
               <p>Editorial, structural graphic systems with high visual discipline, razor-sharp typography, and balanced layout hierarchy.</p>
             </div>
-            <ul class="service-deliverables">
+            <ul class="service-list">
               <li><i class="fas fa-check"></i> Visual Identity Engineering</li>
               <li><i class="fas fa-check"></i> Precision Vector Assets</li>
               <li><i class="fas fa-check"></i> Technical Brand Guidelines</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="service-card reveal">
+          <article class="service-card reveal">
             <div>
-              <div class="service-top">
+              <div class="service-head">
                 <span class="service-num">04</span>
-                <span class="service-dot"></span>
+                <span class="service-orb"></span>
               </div>
               <h3>Motion Graphics</h3>
               <p>Calculated, cinematic motion systems driven by programmatic expressions, rhythmic typography, and organic curves.</p>
             </div>
-            <ul class="service-deliverables">
+            <ul class="service-list">
               <li><i class="fas fa-check"></i> Algorithmic Number Rigging</li>
               <li><i class="fas fa-check"></i> UI Interaction Choreography</li>
               <li><i class="fas fa-check"></i> Brand Identity in Motion</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="service-card reveal">
+          <article class="service-card reveal">
             <div>
-              <div class="service-top">
+              <div class="service-head">
                 <span class="service-num">05</span>
-                <span class="service-dot" style="background: #A855F7; box-shadow: 0 0 10px #A855F7;"></span>
+                <span class="service-orb purple"></span>
               </div>
               <h3>Web Design &amp; Development</h3>
-              <p>Fast, lightweight, dark/light aesthetic surfaces built on modern web stacks with zero bloat and smooth interactivity.</p>
+              <p>Fast, lightweight, aesthetic web surfaces built on modern stacks with zero bloat and smooth interactivity.</p>
             </div>
-            <ul class="service-deliverables">
+            <ul class="service-list">
               <li><i class="fas fa-check"></i> Responsive Architectural Layouts</li>
               <li><i class="fas fa-check"></i> Fluid Micro-Interactions</li>
               <li><i class="fas fa-check"></i> Clean Semantic Performance</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="service-card reveal">
+          <article class="service-card reveal">
             <div>
-              <div class="service-top">
+              <div class="service-head">
                 <span class="service-num">06</span>
-                <span class="service-dot"></span>
+                <span class="service-orb"></span>
               </div>
               <h3>Creative Digital Solutions</h3>
               <p>Full-spectrum creative consulting bridging design and engineering to unblock technical hurdles across production cycles.</p>
             </div>
-            <ul class="service-deliverables">
+            <ul class="service-list">
               <li><i class="fas fa-check"></i> Workflow Auditing &amp; Automation</li>
               <li><i class="fas fa-check"></i> Cross-Disciplinary R&amp;D</li>
               <li><i class="fas fa-check"></i> Continuous Studio Pipeline Support</li>
             </ul>
-          </div>
+          </article>
         </div>
-
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section id="process">
+    <!-- ======================================================================
+         SECTION: ABOUT STUDIO PRODUCTION
+         ====================================================================== -->
+    <section class="portfolio-section section-atm-cyan" id="about">
       <div class="container">
-        <div class="section-top reveal">
-          <div>
-            <div class="section-label">
-              <i class="fas fa-code-branch"></i> 02 / HOW WE OPERATE
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="section-kicker">
+              <i class="fas fa-compass"></i> 04 / ABOUT STUDIO PRODUCTION
             </div>
-            <h2 class="section-title">The Execution <span class="text-gradient">Pipeline.</span></h2>
+            <h2 class="section-heading" style="margin-bottom: 20px;">
+              Built Where <span class="text-gradient-cb">Design &amp; Code</span> Converge.
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 15.5px; line-height: 1.8; margin-bottom: 20px;">
+              Studio Production is an independent creative digital studio focused on building practical, high-craft tools and digital experiences for motion designers, graphic artists, and modern creative teams.
+            </p>
+            <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8; margin-bottom: 28px;">
+              Every script, plugin, and interface we release is engineered to run reliably across Windows and macOS inside Adobe Creative Cloud and modern web environments—removing repetitive friction without compromising artistic control.
+            </p>
+            <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Visit Official Store <i class="fas fa-arrow-up-right-from-square" style="font-size: 11px; color: var(--brand-cyan);"></i>
+            </a>
           </div>
-          <p class="section-description">
-            A battle-tested 4-step framework transforming manual production drudgery into algorithmic precision.
+
+          <div class="about-panel reveal">
+            <div class="about-pillars">
+              <div class="pillar-box">
+                <i class="fas fa-layer-group"></i>
+                <h4>Design Discipline</h4>
+                <p>Clean visual hierarchy, balanced spacing, and intentional motion choreography.</p>
+              </div>
+              <div class="pillar-box">
+                <i class="fas fa-terminal"></i>
+                <h4>ExtendScript Craft</h4>
+                <p>Undo-safe Adobe After Effects &amp; Illustrator automations with zero keyframe drift.</p>
+              </div>
+              <div class="pillar-box">
+                <i class="fas fa-laptop"></i>
+                <h4>Cross-Platform</h4>
+                <p>Tested across macOS and Windows workflows for consistent studio execution.</p>
+              </div>
+              <div class="pillar-box">
+                <i class="fas fa-shield-halved"></i>
+                <h4>Commercial Ready</h4>
+                <p>Built with commercial licensing and reliable long-term production stability.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: CREATIVE PROCESS
+         ====================================================================== -->
+    <section class="portfolio-section section-surface section-atm-blue" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <i class="fas fa-code-branch"></i> 05 / CREATIVE PROCESS
+            </div>
+            <h2 class="section-heading">The Execution <span class="text-gradient-cb">Pipeline.</span></h2>
+          </div>
+          <p class="section-lead">
+            A four-stage framework transforming manual production bottlenecks into reliable creative systems.
           </p>
         </div>
 
@@ -1435,7 +2044,7 @@
           <div class="process-card reveal">
             <div class="process-step">STEP 01</div>
             <h4>Audit &amp; Discovery</h4>
-            <p>We analyze the client's repetitive timeline bottlenecks inside Adobe CC or web environments.</p>
+            <p>We analyze repetitive timeline bottlenecks inside Adobe CC or web environments.</p>
           </div>
           <div class="process-card reveal">
             <div class="process-step">STEP 02</div>
@@ -1445,222 +2054,203 @@
           <div class="process-card reveal">
             <div class="process-step">STEP 03</div>
             <h4>Pipeline QA</h4>
-            <p>Tools are stressed across Windows, macOS, and diverse Adobe versions to confirm 100% stability.</p>
+            <p>Tools are tested across Windows, macOS, and diverse Adobe versions to confirm stability.</p>
           </div>
           <div class="process-card reveal">
             <div class="process-step">STEP 04</div>
             <h4>Deployment &amp; Support</h4>
-            <p>Instant file distribution with commercial licenses, documentation, and continuous creator support.</p>
+            <p>Instant distribution with commercial licenses, documentation, and continuous creator support.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIALS -->
-    <section class="testimonials-section">
+    <!-- ======================================================================
+         SECTION: FAQ (PRESERVED QUESTIONS)
+         ====================================================================== -->
+    <section class="portfolio-section section-atm-cyan" id="faq">
       <div class="container">
-        <div class="section-top reveal">
+        <div class="section-header reveal" style="justify-content: center; text-align: center;">
           <div>
-            <div class="section-label">
-              <i class="fas fa-star"></i> 03 / VERIFIED CLIENTS
+            <div class="section-kicker" style="justify-content: center;">
+              <i class="fas fa-circle-question"></i> FREQUENTLY ASKED
             </div>
-            <h2 class="section-title">Studio <span class="text-gradient">Endorsements.</span></h2>
+            <h2 class="section-heading">Got <span class="text-gradient-cb">Questions?</span></h2>
           </div>
-          <p class="section-description">
-            How our automation tools transform studio operations and output velocity.
-          </p>
-        </div>
-
-        <div class="testimonials-grid">
-          <div class="testimonial-card reveal">
-            <p class="testimonial-quote">"The AE Gradient Lock script alone saved our motion team over 15 hours of manual coordinate keyframing on our latest commercial project."</p>
-            <div class="testimonial-client">
-              <div class="client-avatar">MK</div>
-              <div class="client-info">
-                <h5>Marcus Keller</h5>
-                <span>Lead Motion Designer</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card reveal">
-            <p class="testimonial-quote">"Studio Pro Tools, Studio Transit Pro, and Carousel Studio feel completely native to Adobe CC. Clean code and instantaneous execution."</p>
-            <div class="testimonial-client">
-              <div class="client-avatar">SR</div>
-              <div class="client-info">
-                <h5>Sofia Rostova</h5>
-                <span>Creative Director</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card reveal">
-            <p class="testimonial-quote">"The Universal Calendar Creator allowed us to produce 12 localized country variants in a single morning. Indispensable for print production."</p>
-            <div class="testimonial-client">
-              <div class="client-avatar">TL</div>
-              <div class="client-info">
-                <h5>Tariq Luqman</h5>
-                <span>Graphic Architect</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq">
-      <div class="container">
-        <div class="section-top reveal" style="text-align: center; display: block; margin-bottom: 45px;">
-          <div class="section-label" style="justify-content: center;">
-            <i class="fas fa-question-circle"></i> FREQUENTLY ASKED
-          </div>
-          <h2 class="section-title">Got <span class="text-gradient">Questions?</span></h2>
         </div>
 
         <div class="faq-wrapper reveal">
           <div class="faq-item">
-            <div class="faq-question">
+            <button type="button" class="faq-question">
               <span>How do I install After Effects scripts?</span>
               <i class="fas fa-chevron-down"></i>
-            </div>
+            </button>
             <div class="faq-answer">
               Place the downloaded <code>.jsx</code> file into your Adobe After Effects <strong>Scripts / ScriptUI Panels</strong> directory. Restart After Effects and access the script via the Window menu.
             </div>
           </div>
 
           <div class="faq-item">
-            <div class="faq-question">
-              <span>Are your automation tools compatible with macOS &amp; Windows?</span>
+            <button type="button" class="faq-question">
+              <span>Are these tools compatible with macOS &amp; Windows?</span>
               <i class="fas fa-chevron-down"></i>
-            </div>
+            </button>
             <div class="faq-answer">
-              Yes, all custom ExtendScript tools and plugins we build are 100% cross-platform compatible for both macOS &amp; Windows.
+              Yes, all ExtendScript tools and plugins like Studio Pro Tools, RTFX Plugin, and Studio Transit Pro are 100% cross-platform compatible for Mac &amp; Windows.
             </div>
           </div>
 
           <div class="faq-item">
-            <div class="faq-question">
-              <span>Can I request a custom After Effects or Illustrator script?</span>
+            <button type="button" class="faq-question">
+              <span>How do I unlock the Universal Calendar Creator for free?</span>
               <i class="fas fa-chevron-down"></i>
-            </div>
+            </button>
             <div class="faq-answer">
-              Yes! Use the Direct Studio Dispatch form below or reach out via WhatsApp to share your workflow bottleneck, and we will architect a custom automation script for your pipeline.
+              Click "Promo Code" on the Universal Calendar Creator card and enter the promo code <code>studiofree</code> on our store to unlock 100% free download access.
             </div>
           </div>
 
           <div class="faq-item">
-            <div class="faq-question">
-              <span>Do your custom tools come with a commercial license?</span>
+            <button type="button" class="faq-question">
+              <span>Do the tools come with a commercial license?</span>
               <i class="fas fa-chevron-down"></i>
-            </div>
+            </button>
             <div class="faq-answer">
-              Every tool and asset engineered by Studio Production includes a perpetual, royalty-free commercial license with ongoing creator support.
+              Every tool and asset downloaded from Studio Production includes a perpetual, royalty-free commercial license with lifetime free updates.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact">
+    <!-- ======================================================================
+         SECTION: CONTACT
+         ====================================================================== -->
+    <section class="portfolio-section section-surface section-atm-purple" id="contact">
       <div class="container">
-        
-        <div class="contact-box reveal">
-          <div class="section-label" style="justify-content: center; margin-bottom: 20px;">
-            <i class="fas fa-paper-plane"></i> 04 / COMMISSION &amp; CONTACT
-          </div>
-          <h2>Let's Create Something <br><span class="text-gradient">Extraordinary.</span></h2>
-          <p>
-            Have a custom script request, workflow bottleneck, or creative project inquiry? Connect with the studio directly through verified channels.
-          </p>
-
-          <div class="contact-btn-group">
-            <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <i class="fas fa-globe"></i> Visit Studio Hub
-            </a>
-            <a href="https://wa.me/8801333345207" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <i class="fab fa-whatsapp" style="color: #22C55E;"></i> WhatsApp Chat
-            </a>
-            <button class="btn btn-secondary" id="copyEmailBtn">
-              <i class="fas fa-copy" style="color: var(--accent-neon-violet);"></i> Copy Email
-            </button>
-          </div>
-
-          <!-- Functional Inquiry Dispatch Form -->
-          <div class="inquiry-box">
-            <h4>Direct Studio Dispatch</h4>
-            <p>Submit an inquiry. It will be immediately delivered to the Studio Production Admin Inbox:</p>
-            
-            <form id="publicInquiryForm" onsubmit="submitInquiry(event)">
-              <div class="form-group">
-                <label>Your Name / Studio Name</label>
-                <input type="text" id="inqName" required class="form-input" placeholder="e.g. John Doe / Apex Studios">
+        <div class="contact-shell reveal">
+          <div class="contact-split">
+            <div class="contact-copy">
+              <div class="section-kicker">
+                <i class="fas fa-paper-plane"></i> 06 / CONTACT
               </div>
+              <h2>Let's Create Something <span class="text-gradient-cb">Extraordinary.</span></h2>
+              <p>
+                Have a custom script request, workflow bottleneck, or creative project inquiry? Connect with Studio Production directly through verified channels.
+              </p>
 
-              <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" id="inqEmail" required class="form-input" placeholder="name@company.com">
+              <div class="contact-actions">
+                <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-icon"><i class="fas fa-store"></i></div>
+                    <div>
+                      <div class="channel-title">Visit Live Store</div>
+                      <div class="channel-sub">studioproduction077.vercel.app</div>
+                    </div>
+                  </div>
+                  <i class="fas fa-arrow-up-right-from-square" style="color: var(--text-secondary); font-size: 12px;"></i>
+                </a>
+
+                <a href="https://wa.me/8801333345207" target="_blank" rel="noopener noreferrer" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                      <div class="channel-title">WhatsApp Chat</div>
+                      <div class="channel-sub">+880 1333-345207</div>
+                    </div>
+                  </div>
+                  <i class="fas fa-arrow-up-right-from-square" style="color: var(--text-secondary); font-size: 12px;"></i>
+                </a>
+
+                <div class="channel-item" id="copyEmailBtn" role="button" tabindex="0">
+                  <div class="channel-left">
+                    <div class="channel-icon"><i class="fas fa-copy"></i></div>
+                    <div>
+                      <div class="channel-title">Copy Studio Email</div>
+                      <div class="channel-sub">studioproduction077@gmail.com</div>
+                    </div>
+                  </div>
+                  <i class="fas fa-copy" style="color: var(--text-secondary); font-size: 12px;"></i>
+                </div>
               </div>
+            </div>
 
-              <div class="form-group">
-                <label>Project Scope / Tool Request</label>
-                <textarea id="inqMessage" required class="form-textarea" placeholder="Describe the script, pipeline issue, or project scope..."></textarea>
-              </div>
+            <div class="dispatch-panel">
+              <h4>Direct Studio Dispatch</h4>
+              <p>Submit an inquiry. It is delivered immediately to the Studio Production Admin Inbox.</p>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
-                Dispatch Inquiry <i class="fas fa-paper-plane"></i>
-              </button>
-            </form>
+              <form id="publicInquiryForm" onsubmit="submitInquiry(event)">
+                <div class="form-group">
+                  <label for="inqName">Your Name / Studio Name</label>
+                  <input type="text" id="inqName" required class="form-input" placeholder="Your name or studio">
+                </div>
+
+                <div class="form-group">
+                  <label for="inqEmail">Email Address</label>
+                  <input type="email" id="inqEmail" required class="form-input" placeholder="name@company.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="inqMessage">Project Scope / Tool Request</label>
+                  <textarea id="inqMessage" required class="form-textarea" placeholder="Describe the script, pipeline issue, or project scope..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                  Dispatch Inquiry <i class="fas fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
   <footer>
     <div class="container footer-inner">
-      <a href="#home" class="logo">
-        <div class="logo-badge" style="width: 26px; height: 26px; font-size: 10px;">SP</div>
-        STUDIO<span>.</span>PRODUCTION
+      <a href="#home" class="brand-logo">
+        <span class="brand-mark">SP</span>
+        STUDIO<span class="dot">.</span>PRODUCTION
       </a>
 
-      <p>&copy; 2026 Studio Production. All rights reserved.</p>
+      <p class="footer-copy">&copy; 2026 Studio Production. All rights reserved.</p>
 
-      <div class="footer-links">
+      <div class="footer-nav">
         <a href="#home">Home</a>
+        <a href="#work">Work</a>
         <a href="#services">Services</a>
-        <a href="#process">Process</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="javascript:void(0)" onclick="openAdminModal()" style="color: var(--accent-neon-violet);">
-          <i class="fas fa-shield-alt"></i> Control Panel
-        </a>
+        <button type="button" onclick="openAdminModal()">
+          <i class="fas fa-shield-halved"></i> Control Panel
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- SCROLL TO TOP -->
+  <!-- BACK TO TOP -->
   <button id="backToTop" aria-label="Back to Top">
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <!-- ADMIN CONTROL PANEL MODAL -->
+  <!-- ========================================================================
+       ADMIN CONTROL PANEL MODAL
+       ======================================================================== -->
   <div class="admin-modal-backdrop" id="adminModal">
     <div class="admin-dashboard">
-      
       <div class="admin-nav">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <div class="logo-badge" style="width: 28px; height: 28px; font-size: 11px;">CP</div>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px;">
-            STUDIO CONTROL PANEL
-          </span>
+        <div class="brand-logo">
+          <span class="brand-mark">CP</span>
+          STUDIO CONTROL PANEL
         </div>
 
         <div class="admin-tabs" id="adminTabButtons" style="display: none;">
-          <button class="admin-tab-btn active" onclick="switchAdminTab('tabInbox')">
-            Inquiries <span class="admin-badge-count" id="inboxBadge">0</span>
+          <button class="admin-tab-btn active" onclick="switchAdminTab('tabProjects')">Manage Products</button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('tabInbox')">
+            Inquiries (<span id="inboxBadge">0</span>)
           </button>
           <button class="admin-tab-btn" onclick="switchAdminTab('tabSettings')">Settings</button>
         </div>
@@ -1672,8 +2262,8 @@
 
       <div class="admin-body">
         <!-- Auth Screen -->
-        <div id="adminAuthScreen" style="max-width: 360px; margin: 40px auto; text-align: center;">
-          <i class="fas fa-lock" style="font-size: 32px; color: var(--accent-neon-violet); margin-bottom: 16px;"></i>
+        <div id="adminAuthScreen" style="max-width: 360px; margin: 36px auto; text-align: center;">
+          <i class="fas fa-lock" style="font-size: 28px; color: var(--brand-cyan); margin-bottom: 14px;"></i>
           <h3 style="font-size: 20px; margin-bottom: 8px;">Studio Security Gate</h3>
           <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">
             Enter the studio administrative passcode to access the live CMS:
@@ -1684,107 +2274,840 @@
               Authenticate <i class="fas fa-key"></i>
             </button>
           </form>
-          <p id="adminAuthError" style="color: var(--accent-neon-pink); font-size: 12px; margin-top: 12px; display: none;">Invalid Passcode</p>
+          <p id="adminAuthError" style="color: var(--brand-purple); font-size: 12px; margin-top: 12px; display: none;">Invalid Passcode</p>
         </div>
 
-        <!-- 1. INBOX -->
-        <div class="admin-section" id="tabInbox">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <!-- 1. MANAGE PRODUCTS -->
+        <div class="admin-section" id="tabProjects">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
             <div>
-              <h3 style="font-size: 20px;">Studio Inquiries Inbox</h3>
-              <p style="font-size: 13px; color: var(--text-secondary);">Direct client messages sent via the website inquiry form.</p>
+              <h3 style="font-size: 19px;">Store Product Management</h3>
+              <p style="font-size: 13px; color: var(--text-secondary);">Add products, attach Thumbnail Image URLs, or remove items live.</p>
             </div>
-            <button class="btn btn-secondary" onclick="clearAllInquiries()" style="padding: 8px 14px; font-size: 12px;">
-              <i class="fas fa-trash"></i> Clear All
+            <button class="btn btn-primary" onclick="toggleAddProjectForm()" style="padding: 8px 16px; font-size: 12px;">
+              <i class="fas fa-plus"></i> New Product
             </button>
           </div>
 
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Sender</th>
-                <th>Email</th>
-                <th>Message</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="adminInboxTableBody"></tbody>
-          </table>
+          <div id="newProjectFormContainer" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; margin-bottom: 22px;">
+            <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--brand-cyan);">Add New Store Product</h4>
+            <form id="newProjectForm" onsubmit="handleSaveNewProject(event)">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <input type="text" id="npTitle" class="form-input" placeholder="Product title" required>
+                <select id="npCategory" class="form-select" required>
+                  <option value="After Effect Plugin">After Effect Plugin</option>
+                  <option value="After Effect Script">After Effect Script</option>
+                  <option value="Illustrator Script">Illustrator Script</option>
+                </select>
+              </div>
+              <textarea id="npSummary" class="form-textarea" placeholder="Short description of the plugin or script..." required style="margin-bottom: 12px;"></textarea>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <input type="text" id="npPrice" class="form-input" placeholder="Price (e.g. Free or ৳150)">
+                <input type="text" id="npBadge" class="form-input" placeholder="Badge (e.g. 100% FREE)">
+                <input type="url" id="npUrl" class="form-input" placeholder="Store URL (https://...)" value="https://studioproduction077.vercel.app/">
+              </div>
+              <div style="margin-bottom: 16px;">
+                <input type="url" id="npImage" class="form-input" placeholder="Thumbnail Image URL (Optional - https://...)">
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary" style="padding: 8px 18px; font-size: 12px;">Save &amp; Publish</button>
+                <button type="button" class="btn btn-secondary" onclick="toggleAddProjectForm()" style="padding: 8px 18px; font-size: 12px;">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Tag</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProjectsTableBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- 2. SETTINGS -->
-        <div class="admin-section" id="tabSettings">
-          <h3 style="font-size: 20px; margin-bottom: 6px;">Live Studio Configurations</h3>
-          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">Adjust announcement messages and live platform switches.</p>
-
-          <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px; max-width: 580px;">
-            <div class="form-group">
-              <label>Top Announcement Message</label>
-              <input type="text" id="cfgAnnouncementInput" class="form-input" value="Custom Script &amp; Motion Engineering">
+        <!-- 2. INBOX -->
+        <div class="admin-section" id="tabInbox">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h3 style="font-size: 19px;">Studio Inquiries Inbox</h3>
+              <p style="font-size: 13px; color: var(--text-secondary);">Direct messages sent via the website inquiry form.</p>
             </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-secondary" onclick="exportInquiriesCSV()" style="padding: 8px 14px; font-size: 12px;">
+                <i class="fas fa-download"></i> Export CSV
+              </button>
+              <button class="btn btn-secondary" onclick="clearAllInquiries()" style="padding: 8px 14px; font-size: 12px;">
+                <i class="fas fa-trash"></i> Clear All
+              </button>
+            </div>
+          </div>
 
-            <button class="btn btn-primary" onclick="saveStudioSettings()" style="padding: 8px 18px; font-size: 12px; margin-top: 10px;">
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Sender</th>
+                  <th>Email</th>
+                  <th>Message</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminInboxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. SETTINGS -->
+        <div class="admin-section" id="tabSettings">
+          <h3 style="font-size: 19px; margin-bottom: 6px;">Studio Configurations</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 22px;">Customize your hero studio eyebrow label live.</p>
+
+          <div style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 22px; max-width: 540px;">
+            <div class="form-group">
+              <label for="cfgEyebrowInput">Hero Eyebrow Label</label>
+              <input type="text" id="cfgEyebrowInput" class="form-input" value="INDEPENDENT CREATIVE DIGITAL STUDIO">
+            </div>
+            <button class="btn btn-primary" onclick="saveStudioSettings()" style="padding: 9px 18px; font-size: 12px;">
               Save Settings
             </button>
           </div>
         </div>
-
       </div>
     </div>
   </div>
 
   <!-- TOAST NOTIFICATION -->
   <div id="toastNotification">
-    <i class="fas fa-check-circle" style="color: var(--accent-neon-violet);"></i>
+    <i class="fas fa-check-circle" style="color: var(--brand-cyan);"></i>
     <span id="toastMsg">Operation successful!</span>
   </div>
 
-  <!-- JAVASCRIPT -->
+  <!-- ========================================================================
+       MODULAR JAVASCRIPT ARCHITECTURE
+       ======================================================================== -->
   <script>
-    // ==========================================
-    // 1. DUAL-THEME ENGINE (DEEP CYBER DARK & WHITE/PURPLE)
-    // ==========================================
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeText = document.getElementById('themeText');
-    const htmlElem = document.documentElement;
+    /* 1. SpaceBackground: Atmospheric lighting transitions on scroll */
+    class SpaceBackground {
+      constructor() {
+        this.glowEl = document.getElementById('spaceScrollGlow');
+        this.zones = {
+          home: 'radial-gradient(circle 680px at 72% 38%, rgba(0, 207, 234, 0.07), transparent 72%)',
+          work: 'radial-gradient(circle 680px at 24% 35%, rgba(0, 207, 234, 0.06), transparent 72%)',
+          gallery: 'radial-gradient(circle 720px at 78% 40%, rgba(59, 130, 246, 0.065), transparent 74%)',
+          services: 'radial-gradient(circle 720px at 50% 42%, rgba(139, 92, 246, 0.065), transparent 74%)',
+          about: 'radial-gradient(circle 660px at 25% 45%, rgba(0, 207, 234, 0.055), transparent 72%)',
+          process: 'radial-gradient(circle 680px at 75% 40%, rgba(59, 130, 246, 0.06), transparent 72%)',
+          faq: 'radial-gradient(circle 650px at 50% 45%, rgba(0, 207, 234, 0.05), transparent 72%)',
+          contact: 'radial-gradient(circle 740px at 50% 50%, rgba(139, 92, 246, 0.07), transparent 74%)'
+        };
+      }
 
-    function applyTheme(theme) {
-      htmlElem.setAttribute('data-theme', theme);
-      localStorage.setItem('sp_theme', theme);
-      
-      if (theme === 'dark') {
-        themeIcon.className = 'fas fa-sun';
-        themeText.textContent = 'Light Mode';
-      } else {
-        themeIcon.className = 'fas fa-moon';
-        themeText.textContent = 'Dark Mode';
+      setZone(sectionId) {
+        if (this.glowEl && this.zones[sectionId]) {
+          this.glowEl.style.background = this.zones[sectionId];
+        }
       }
     }
 
-    const savedTheme = localStorage.getItem('sp_theme') || 'dark';
-    applyTheme(savedTheme);
+    /* 2. ParticleField: Optimized starfield & atmospheric dust */
+    class ParticleField {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d', { alpha: true });
+        this.stars = [];
+        this.dust = [];
+        this.rafId = null;
+        this.isRunning = false;
+        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = htmlElem.getAttribute('data-theme');
-      const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(targetTheme);
-      showToast(`Activated ${targetTheme.toUpperCase()} mode.`);
-    });
+        this.handleResize = this.handleResize.bind(this);
+        this.handleVisibility = this.handleVisibility.bind(this);
+        this.loop = this.loop.bind(this);
 
-    // ==========================================
-    // 2. CURSOR TORCH TRACKING
-    // ==========================================
-    const cursorSpotlight = document.getElementById('cursorSpotlight');
-    window.addEventListener('mousemove', (e) => {
-      cursorSpotlight.style.left = `${e.clientX}px`;
-      cursorSpotlight.style.top = `${e.clientY}px`;
-    });
+        this.init();
+      }
 
-    // ==========================================
-    // 3. INQUIRIES DISPATCH
-    // ==========================================
+      init() {
+        this.resize();
+        this.seedParticles();
+        window.addEventListener('resize', this.handleResize, { passive: true });
+        document.addEventListener('visibilitychange', this.handleVisibility);
+
+        if (this.reducedMotion) {
+          this.drawFrame(0);
+        } else {
+          this.start();
+        }
+      }
+
+      resize() {
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = Math.floor(this.width * this.dpr);
+        this.canvas.height = Math.floor(this.height * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      }
+
+      handleResize() {
+        clearTimeout(this.resizeTimer);
+        this.resizeTimer = setTimeout(() => {
+          this.resize();
+          this.seedParticles();
+          if (this.reducedMotion) this.drawFrame(0);
+        }, 180);
+      }
+
+      handleVisibility() {
+        if (document.hidden) {
+          this.stop();
+        } else if (!this.reducedMotion) {
+          this.start();
+        }
+      }
+
+      seedParticles() {
+        const area = this.width * this.height;
+        const starCount = Math.min(900, Math.max(280, Math.floor(area / 2000)));
+        const dustCount = Math.min(48, Math.max(18, Math.floor(area / 36000)));
+
+        const starColors = [
+          'rgba(245, 245, 247,',
+          'rgba(245, 245, 247,',
+          'rgba(0, 207, 234,',
+          'rgba(59, 130, 246,',
+          'rgba(139, 92, 246,'
+        ];
+
+        this.stars = Array.from({ length: starCount }, () => {
+          const depth = Math.random();
+          return {
+            x: Math.random() * this.width,
+            y: Math.random() * this.height,
+            r: 0.35 + depth * 0.85,
+            alpha: 0.12 + depth * 0.46,
+            twinkleSpeed: 0.4 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2,
+            vx: (Math.random() - 0.5) * (0.015 + depth * 0.03),
+            vy: -(0.01 + depth * 0.024),
+            color: starColors[Math.floor(Math.random() * starColors.length)]
+          };
+        });
+
+        this.dust = Array.from({ length: dustCount }, () => {
+          const useCyan = Math.random() > 0.45;
+          return {
+            x: Math.random() * this.width,
+            y: Math.random() * this.height,
+            r: 1.0 + Math.random() * 1.4,
+            alpha: 0.08 + Math.random() * 0.16,
+            vx: (Math.random() - 0.5) * 0.08,
+            vy: -0.04 - Math.random() * 0.07,
+            color: useCyan ? 'rgba(0, 207, 234,' : 'rgba(59, 130, 246,'
+          };
+        });
+      }
+
+      drawFrame(timeSec) {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        for (let i = 0; i < this.stars.length; i++) {
+          const s = this.stars[i];
+          if (!this.reducedMotion) {
+            s.x += s.vx;
+            s.y += s.vy;
+            if (s.y < -2) s.y = this.height + 2;
+            if (s.x < -2) s.x = this.width + 2;
+            if (s.x > this.width + 2) s.x = -2;
+          }
+          const twinkle = this.reducedMotion ? 1 : 0.72 + 0.28 * Math.sin(timeSec * s.twinkleSpeed + s.phase);
+          ctx.fillStyle = `${s.color} ${(s.alpha * twinkle).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let j = 0; j < this.dust.length; j++) {
+          const d = this.dust[j];
+          if (!this.reducedMotion) {
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.y < -4) d.y = this.height + 4;
+            if (d.x < -4) d.x = this.width + 4;
+            if (d.x > this.width + 4) d.x = -4;
+          }
+          ctx.fillStyle = `${d.color} ${d.alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      loop(now) {
+        if (!this.isRunning) return;
+        this.drawFrame(now * 0.001);
+        this.rafId = requestAnimationFrame(this.loop);
+      }
+
+      start() {
+        if (this.isRunning) return;
+        this.isRunning = true;
+        this.rafId = requestAnimationFrame(this.loop);
+      }
+
+      stop() {
+        this.isRunning = false;
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      }
+    }
+
+    /* 3. HolographicHero + HeroTypography: Subtle parallax & particle aura around figure */
+    class HolographicHero {
+      constructor() {
+        this.stage = document.getElementById('holographicHero');
+        this.parallaxWrap = document.getElementById('holoParallaxWrap');
+        this.canvas = document.getElementById('holoAuraCanvas');
+        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!this.stage || !this.canvas) return;
+
+        this.ctx = this.canvas.getContext('2d', { alpha: true });
+        this.rafId = null;
+        this.isRunning = false;
+        this.isOnScreen = true;
+        this.motes = [];
+
+        this.loop = this.loop.bind(this);
+        this.init();
+      }
+
+      init() {
+        const w = 340;
+        const h = 450;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.w = w;
+        this.h = h;
+        this.canvas.width = w * dpr;
+        this.canvas.height = h * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        this.motes = Array.from({ length: 28 }, () => ({
+          x: 60 + Math.random() * 220,
+          y: 70 + Math.random() * 310,
+          r: 0.8 + Math.random() * 1.4,
+          vy: -0.18 - Math.random() * 0.25,
+          drift: Math.random() * Math.PI * 2,
+          alpha: 0.2 + Math.random() * 0.55,
+          color: Math.random() > 0.35 ? 'rgba(0, 207, 234,' : (Math.random() > 0.5 ? 'rgba(59, 130, 246,' : 'rgba(139, 92, 246,')
+        }));
+
+        if (!this.reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+          window.addEventListener('mousemove', (e) => {
+            if (!this.isOnScreen || !this.parallaxWrap) return;
+            const nx = (e.clientX / window.innerWidth - 0.5) * 14;
+            const ny = (e.clientY / window.innerHeight - 0.5) * 10;
+            this.parallaxWrap.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
+          }, { passive: true });
+        }
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            this.isOnScreen = entries[0].isIntersecting;
+            if (this.isOnScreen && !this.reducedMotion && !document.hidden) {
+              this.start();
+            } else {
+              this.stop();
+            }
+          }, { threshold: 0.05 });
+          io.observe(this.stage);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) this.stop();
+          else if (this.isOnScreen && !this.reducedMotion) this.start();
+        });
+
+        if (this.reducedMotion) this.draw(0);
+        else this.start();
+      }
+
+      draw(t) {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.w, this.h);
+        for (let i = 0; i < this.motes.length; i++) {
+          const m = this.motes[i];
+          if (!this.reducedMotion) {
+            m.y += m.vy;
+            m.x += Math.sin(t * 0.9 + m.drift) * 0.14;
+            if (m.y < 55) {
+              m.y = 385;
+              m.x = 70 + Math.random() * 200;
+            }
+          }
+          const fade = Math.min(1, Math.max(0, (395 - m.y) / 90)) * Math.min(1, (m.y - 50) / 50);
+          ctx.fillStyle = `${m.color} ${(m.alpha * fade).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      loop(now) {
+        if (!this.isRunning) return;
+        this.draw(now * 0.001);
+        this.rafId = requestAnimationFrame(this.loop);
+      }
+
+      start() {
+        if (this.isRunning) return;
+        this.isRunning = true;
+        this.rafId = requestAnimationFrame(this.loop);
+      }
+
+      stop() {
+        this.isRunning = false;
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      }
+    }
+
+    /* 4. HeroTypography helper */
+    class HeroTypography {
+      constructor(elId) {
+        this.el = document.getElementById(elId);
+      }
+      setEyebrow(text) {
+        const target = document.getElementById('heroEyebrowText');
+        if (target && text) target.textContent = text;
+      }
+    }
+
+    /* 5. FloatingNavigation */
+    class FloatingNavigation {
+      constructor(spaceBg) {
+        this.spaceBg = spaceBg;
+        this.nav = document.getElementById('floatingNav');
+        this.mobileBtn = document.getElementById('mobileMenuBtn');
+        this.drawer = document.getElementById('mobileDrawer');
+        this.links = document.querySelectorAll('#capsuleLinks a');
+        this.sections = document.querySelectorAll('main section[id]');
+        this.backToTop = document.getElementById('backToTop');
+        this.scrollProgress = document.getElementById('scrollProgress');
+        this.init();
+      }
+
+      init() {
+        if (this.mobileBtn && this.drawer) {
+          this.mobileBtn.addEventListener('click', () => {
+            const isOpen = this.drawer.classList.toggle('open');
+            this.mobileBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+          this.drawer.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => this.closeDrawer());
+          });
+        }
+
+        if (this.backToTop) {
+          this.backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (this.scrollProgress && docH > 0) {
+            this.scrollProgress.style.width = `${(y / docH) * 100}%`;
+          }
+
+          this.nav?.classList.toggle('scrolled', y > 32);
+          this.backToTop?.classList.toggle('show', y > 420);
+
+          let rawId = 'home';
+          this.sections.forEach(sec => {
+            if (y >= sec.offsetTop - 190) {
+              rawId = sec.getAttribute('id');
+            }
+          });
+
+          this.spaceBg?.setZone(rawId);
+
+          const navId = (rawId === 'gallery' || rawId === 'process' || rawId === 'faq')
+            ? (rawId === 'gallery' ? 'work' : (rawId === 'process' ? 'about' : 'about'))
+            : rawId;
+
+          this.links.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${navId}`);
+          });
+        }, { passive: true });
+      }
+
+      closeDrawer() {
+        if (this.drawer) {
+          this.drawer.classList.remove('open');
+          this.mobileBtn?.setAttribute('aria-expanded', 'false');
+        }
+      }
+    }
+
+    /* 6. SectionReveal */
+    class SectionReveal {
+      constructor() {
+        const items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          items.forEach(el => el.classList.add('visible'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        items.forEach(el => observer.observe(el));
+      }
+    }
+
+    /* 7. ProjectGallery (Preserved original data + showcase UI) */
+    const STORAGE_KEY = 'sp_projects_v3';
+
+    const initialProjects = [
+      {
+        id: "sp_1",
+        title: "AE Gradient Lock Script",
+        category: "After Effect Script",
+        summary: "Lock and preserve color gradients across keyframes and transformations in Adobe After Effects.",
+        bestSeller: true,
+        isNew: true,
+        promoBadge: "50% OFF",
+        promoBadgeType: "off",
+        price: "৳99",
+        oldPrice: "৳199",
+        actionType: "add",
+        actionLabel: "View Tool",
+        appCode: "Ae",
+        shortLabel: "GRADIENT LOCK",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_2",
+        title: "Universal Calendar Creator for Illustrator",
+        category: "Illustrator Script",
+        summary: "1-Click automated calendar generator script for Adobe Illustrator. Requires promo code studiofree.",
+        bestSeller: true,
+        isNew: true,
+        promoBadge: "100% FREE",
+        promoBadgeType: "free",
+        price: "Promo Code Only",
+        oldPrice: "",
+        actionType: "promo",
+        actionLabel: "Promo Code",
+        promoCode: "studiofree",
+        appCode: "Ai",
+        shortLabel: "CALENDAR PRO",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_3",
+        title: "RTFX Plugin",
+        category: "After Effect Plugin",
+        summary: "Clean, modern digital template.",
+        bestSeller: true,
+        isNew: true,
+        promoBadge: "100% FREE",
+        promoBadgeType: "free",
+        price: "Free",
+        oldPrice: "৳49",
+        actionType: "free",
+        actionLabel: "Open Tool",
+        appCode: "Ae",
+        shortLabel: "RTFX GENERATOR",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_4",
+        title: "Studio Transit Pro",
+        category: "After Effect Plugin",
+        summary: "Clean, modern digital template.",
+        bestSeller: true,
+        isNew: true,
+        promoBadge: "30% OFF",
+        promoBadgeType: "off",
+        price: "৳350",
+        oldPrice: "৳499",
+        actionType: "add",
+        actionLabel: "View Tool",
+        appCode: "Ae",
+        shortLabel: "TRANSIT PRO",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_5",
+        title: "Studio Pro Tools",
+        category: "After Effect Plugin",
+        summary: "Ultimate After Effects plugin for Mac & Windows. Workflow automation & 3D tools for AE CC 2023–2026+.",
+        bestSeller: true,
+        isNew: true,
+        promoBadge: "17% OFF",
+        promoBadgeType: "off",
+        price: "৳150",
+        oldPrice: "৳180",
+        actionType: "add",
+        actionLabel: "View Tool",
+        appCode: "Ae",
+        shortLabel: "PRO TOOLS",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_6",
+        title: "NUMBER COUNTE SCRIPT",
+        category: "After Effect Script",
+        summary: "Automated number counter script for financial graphics, telemetry displays, and motion design.",
+        bestSeller: true,
+        isNew: true,
+        promoBadge: "100% FREE",
+        promoBadgeType: "free",
+        price: "Free",
+        oldPrice: "",
+        actionType: "free",
+        actionLabel: "Open Tool",
+        appCode: "Ae",
+        shortLabel: "NUMBER COUNTER",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_7",
+        title: "Motiondock Plugin",
+        category: "After Effect Plugin",
+        summary: "Clean, modern digital template and dock utility plugin for Adobe After Effects.",
+        bestSeller: false,
+        isNew: true,
+        promoBadge: "100% FREE",
+        promoBadgeType: "free",
+        price: "Free",
+        oldPrice: "৳49",
+        actionType: "free",
+        actionLabel: "Open Tool",
+        appCode: "Ae",
+        shortLabel: "MOTIONDOCK",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_8",
+        title: "Carousel Studio",
+        category: "After Effect Plugin",
+        summary: "Create stunning 3D Carousel animations, Cover Flow, and 3D Orbit galleries inside Adobe After Effects.",
+        bestSeller: false,
+        isNew: true,
+        promoBadge: "100% FREE",
+        promoBadgeType: "free",
+        price: "Free",
+        oldPrice: "৳49",
+        actionType: "free",
+        actionLabel: "Open Tool",
+        appCode: "Ae",
+        shortLabel: "CAROUSEL 3D",
+        image: "",
+        url: "https://studioproduction077.vercel.app/"
+      }
+    ];
+
+    class ProjectGallery {
+      constructor() {
+        this.featuredGrid = document.getElementById('featuredWorkGrid');
+        this.galleryGrid = document.getElementById('projectGrid');
+        this.filterButtons = document.querySelectorAll('.filter-btn');
+        this.searchInput = document.getElementById('projectSearchInput');
+        this.bindEvents();
+        this.refresh();
+      }
+
+      getProjects() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        if (!data) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initialProjects));
+          return initialProjects;
+        }
+        return JSON.parse(data);
+      }
+
+      saveProjects(projects) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        this.refresh();
+        renderAdminProjectsTable();
+      }
+
+      bindEvents() {
+        this.filterButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            this.filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            this.renderGallery(btn.dataset.filter, this.searchInput.value);
+          });
+        });
+
+        this.searchInput.addEventListener('input', () => {
+          const active = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+          this.renderGallery(active, this.searchInput.value);
+        });
+      }
+
+      refresh() {
+        this.updateCategoryCounts();
+        this.renderFeatured();
+        const active = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+        this.renderGallery(active, this.searchInput?.value || '');
+      }
+
+      updateCategoryCounts() {
+        const projects = this.getProjects();
+        const counts = {
+          all: projects.length,
+          "After Effect Plugin": projects.filter(p => p.category === "After Effect Plugin").length,
+          "After Effect Script": projects.filter(p => p.category === "After Effect Script").length,
+          "Illustrator Script": projects.filter(p => p.category === "Illustrator Script").length
+        };
+
+        this.filterButtons.forEach(btn => {
+          const f = btn.dataset.filter;
+          const label = f === 'all' ? 'All Products' : f;
+          btn.textContent = `${label} (${counts[f] || 0})`;
+        });
+      }
+
+      renderFeatured() {
+        const projects = this.getProjects();
+        const featured = projects.filter(p => p.bestSeller).slice(0, 3);
+        const list = featured.length ? featured : projects.slice(0, 3);
+
+        this.featuredGrid.innerHTML = list.map(item => `
+          <article class="featured-card reveal visible">
+            <div>
+              <div class="featured-stage">
+                <div class="holo-chip">
+                  <span class="holo-app-tag">${item.appCode || 'Ae'}</span>
+                  <span>${item.shortLabel || item.title}</span>
+                </div>
+              </div>
+              <div style="margin-top: 20px;">
+                <div class="featured-cat">${item.category}</div>
+                <h3>${item.title}</h3>
+                <p>${item.summary}</p>
+              </div>
+            </div>
+
+            <div class="featured-footer">
+              <span class="featured-price">${item.price || 'Free'}</span>
+              <a href="${item.url || 'https://studioproduction077.vercel.app/'}" target="_blank" rel="noopener noreferrer" class="featured-link">
+                Explore Tool <i class="fas fa-arrow-up-right-from-square" style="font-size: 11px;"></i>
+              </a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderGallery(filter = 'all', searchQuery = '') {
+        const projects = this.getProjects();
+        const q = searchQuery.toLowerCase();
+        const filtered = projects.filter(item => {
+          const matchesCat = filter === 'all' || item.category === filter;
+          const matchesSearch =
+            item.title.toLowerCase().includes(q) ||
+            item.summary.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          this.galleryGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 48px 0; color: var(--text-secondary);">No products found matching your criteria.</div>`;
+          return;
+        }
+
+        this.galleryGrid.innerHTML = filtered.map(item => {
+          const isPromo = item.actionType === 'promo';
+          const visualHtml = item.image
+            ? `<img src="${item.image}" alt="${item.title}" class="showcase-thumb-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+               <div class="showcase-chip" style="display:none;">
+                 <span class="showcase-app-badge ${item.appCode === 'Ai' ? 'ai' : ''}">${item.appCode || 'Ae'}</span>
+                 <span>${item.shortLabel || item.title}</span>
+               </div>`
+            : `<div class="showcase-chip">
+                 <span class="showcase-app-badge ${item.appCode === 'Ai' ? 'ai' : ''}">${item.appCode || 'Ae'}</span>
+                 <span>${item.shortLabel || item.title}</span>
+               </div>`;
+
+          return `
+            <article class="showcase-card reveal visible">
+              <div class="showcase-visual">
+                <div class="showcase-top-tags">
+                  ${item.bestSeller ? `<span class="s-tag highlight">FEATURED</span>` : `<span class="s-tag">${item.appCode || 'Ae'}</span>`}
+                  ${item.promoBadge ? `<span class="s-tag">${item.promoBadge}</span>` : ''}
+                </div>
+                ${visualHtml}
+              </div>
+
+              <div class="showcase-body">
+                <div class="showcase-cat">${item.category}</div>
+                <h3>${item.title}</h3>
+                <p>${item.summary}</p>
+
+                <div class="showcase-footer">
+                  <div class="showcase-price">
+                    <span class="now">${item.price || 'Free'}</span>
+                    ${item.oldPrice ? `<span class="old">${item.oldPrice}</span>` : ''}
+                  </div>
+
+                  ${isPromo
+                    ? `<button type="button" class="showcase-btn" onclick="handlePromoClick('${item.promoCode || 'studiofree'}', '${item.url || 'https://studioproduction077.vercel.app/'}')">
+                         <i class="fas fa-ticket"></i> ${item.actionLabel || 'Promo Code'}
+                       </button>`
+                    : `<a href="${item.url || 'https://studioproduction077.vercel.app/'}" target="_blank" rel="noopener noreferrer" class="showcase-btn">
+                         ${item.actionLabel || 'Open'} <i class="fas fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+                       </a>`
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function handlePromoClick(code, url) {
+      if (code) {
+        navigator.clipboard?.writeText(code).catch(() => {});
+        showToast(`Promo code "${code}" copied! Opening store...`);
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ========================================================================
+       INQUIRIES, FAQ & ADMIN CMS
+       ======================================================================== */
     function getInquiries() {
       const data = localStorage.getItem('sp_inquiries');
       return data ? JSON.parse(data) : [];
@@ -1802,44 +3125,42 @@
       const email = document.getElementById('inqEmail').value.trim();
       const message = document.getElementById('inqMessage').value.trim();
 
-      const newInquiry = {
+      const inquiries = getInquiries();
+      inquiries.unshift({
         id: Date.now(),
         date: new Date().toLocaleDateString(),
         name,
         email,
         message
-      };
-
-      const inquiries = getInquiries();
-      inquiries.unshift(newInquiry);
+      });
       saveInquiries(inquiries);
 
       document.getElementById('publicInquiryForm').reset();
       showToast('Inquiry delivered to Studio Production inbox!');
     }
 
-    // ==========================================
-    // 4. ADMIN CMS PANEL
-    // ==========================================
     const adminModal = document.getElementById('adminModal');
     let isAuthenticated = false;
 
     function openAdminModal() {
       adminModal.classList.add('open');
-      if (isAuthenticated) {
-        showAdminDashboard();
-      }
+      if (isAuthenticated) showAdminDashboard();
     }
 
     function closeAdminModal() {
       adminModal.classList.remove('open');
     }
 
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) closeAdminModal();
+    });
+
     function handleAdminLogin(e) {
       e.preventDefault();
       const pass = document.getElementById('adminPasswordInput').value;
       if (pass === 'studio2026') {
         isAuthenticated = true;
+        document.getElementById('adminAuthError').style.display = 'none';
         showAdminDashboard();
         showToast('Administrative privileges unlocked.');
       } else {
@@ -1850,7 +3171,8 @@
     function showAdminDashboard() {
       document.getElementById('adminAuthScreen').style.display = 'none';
       document.getElementById('adminTabButtons').style.display = 'flex';
-      switchAdminTab('tabInbox');
+      switchAdminTab('tabProjects');
+      renderAdminProjectsTable();
       renderAdminInboxTable();
       updateInboxBadge();
     }
@@ -1858,40 +3180,109 @@
     function switchAdminTab(tabId) {
       document.querySelectorAll('.admin-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
-      
       document.getElementById(tabId).classList.add('active');
       const activeBtn = Array.from(document.querySelectorAll('.admin-tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
       if (activeBtn) activeBtn.classList.add('active');
     }
 
-    function renderAdminInboxTable() {
-      const inquiries = getInquiries();
-      const tbody = document.getElementById('adminInboxTableBody');
-
-      if (inquiries.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">No messages in inbox.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = inquiries.map(inq => `
+    function renderAdminProjectsTable() {
+      const projects = projectGallery.getProjects();
+      const tbody = document.getElementById('adminProjectsTableBody');
+      tbody.innerHTML = projects.map(p => `
         <tr>
-          <td><span style="font-family: 'Fira Code', monospace; font-size: 11px;">${inq.date}</span></td>
-          <td>${inq.name}</td>
-          <td><a href="mailto:${inq.email}" style="color: var(--accent-neon-violet);">${inq.email}</a></td>
-          <td style="max-width: 280px; font-size: 12px; color: var(--text-secondary);">${inq.message}</td>
-          <td>
-            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="deleteInquiry(${inq.id})">
-              Delete
-            </button>
+          <td><strong>${p.title}</strong></td>
+          <td>${p.category}</td>
+          <td>${p.price || 'Free'}</td>
+          <td><span class="s-tag highlight">${p.promoBadge || 'NEW'}</span></td>
+          <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 11px;" onclick="editProjectImage('${p.id}')">Image URL</button>
+            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 11px;" onclick="deleteProject('${p.id}')">Delete</button>
           </td>
         </tr>
       `).join('');
     }
 
+    function editProjectImage(id) {
+      const projects = projectGallery.getProjects();
+      const proj = projects.find(p => p.id === id);
+      if (!proj) return;
+      const newUrl = prompt(`Paste Thumbnail Image URL for "${proj.title}":`, proj.image || '');
+      if (newUrl !== null) {
+        proj.image = newUrl.trim();
+        projectGallery.saveProjects(projects);
+        showToast('Thumbnail image updated!');
+      }
+    }
+
+    function toggleAddProjectForm() {
+      const el = document.getElementById('newProjectFormContainer');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function handleSaveNewProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('npTitle').value.trim();
+      const category = document.getElementById('npCategory').value;
+      const summary = document.getElementById('npSummary').value.trim();
+      const price = document.getElementById('npPrice').value.trim() || 'Free';
+      const badge = document.getElementById('npBadge').value.trim() || '100% FREE';
+      const url = document.getElementById('npUrl').value.trim();
+      const image = document.getElementById('npImage').value.trim();
+      const isFree = price.toLowerCase() === 'free';
+
+      const projects = projectGallery.getProjects();
+      projects.unshift({
+        id: 'sp_' + Date.now(),
+        title,
+        category,
+        summary,
+        bestSeller: false,
+        isNew: true,
+        promoBadge: badge,
+        promoBadgeType: isFree ? 'free' : 'off',
+        price,
+        oldPrice: '',
+        actionType: isFree ? 'free' : 'add',
+        actionLabel: isFree ? 'Open Tool' : 'View Tool',
+        appCode: category.includes('Illustrator') ? 'Ai' : 'Ae',
+        shortLabel: title.split(' ').slice(0, 2).join(' ').toUpperCase(),
+        image,
+        url
+      });
+
+      projectGallery.saveProjects(projects);
+      document.getElementById('newProjectForm').reset();
+      toggleAddProjectForm();
+      showToast('New store product published live.');
+    }
+
+    function deleteProject(id) {
+      if (confirm('Remove this product from the live portfolio?')) {
+        projectGallery.saveProjects(projectGallery.getProjects().filter(p => p.id !== id));
+        showToast('Product removed successfully.');
+      }
+    }
+
+    function renderAdminInboxTable() {
+      const inquiries = getInquiries();
+      const tbody = document.getElementById('adminInboxTableBody');
+      if (inquiries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">No messages in inbox.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = inquiries.map(inq => `
+        <tr>
+          <td><span style="font-family: 'Fira Code', monospace; font-size: 11px;">${inq.date}</span></td>
+          <td>${inq.name}</td>
+          <td><a href="mailto:${inq.email}" style="color: var(--brand-cyan);">${inq.email}</a></td>
+          <td style="max-width: 260px; font-size: 12px; color: var(--text-secondary);">${inq.message}</td>
+          <td><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 11px;" onclick="deleteInquiry(${inq.id})">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
     function deleteInquiry(id) {
-      let inquiries = getInquiries();
-      inquiries = inquiries.filter(i => i.id !== id);
-      saveInquiries(inquiries);
+      saveInquiries(getInquiries().filter(i => i.id !== id));
       showToast('Inquiry deleted.');
     }
 
@@ -1902,25 +3293,47 @@
       }
     }
 
+    function exportInquiriesCSV() {
+      const inquiries = getInquiries();
+      if (inquiries.length === 0) {
+        showToast('No inquiries to export.');
+        return;
+      }
+      const rows = [['Date', 'Name', 'Email', 'Message']];
+      inquiries.forEach(i => {
+        rows.push([
+          i.date,
+          `"${(i.name || '').replace(/"/g, '""')}"`,
+          i.email,
+          `"${(i.message || '').replace(/"/g, '""')}"`
+        ]);
+      });
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `studio-inquiries-${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported.');
+    }
+
     function updateInboxBadge() {
       const count = getInquiries().length;
-      const badge = document.getElementById('inboxBadge');
+      document.getElementById('inboxBadge').textContent = count;
       const navBadge = document.getElementById('navInboxBadge');
-      
-      badge.textContent = count;
       navBadge.textContent = count;
-      navBadge.style.display = count > 0 ? 'inline-block' : 'none';
+      navBadge.style.display = count > 0 ? 'inline-flex' : 'none';
     }
 
     function saveStudioSettings() {
-      const text = document.getElementById('cfgAnnouncementInput').value;
-      document.getElementById('announcementText').textContent = text;
-      showToast('Studio settings saved.');
+      const eyebrowText = document.getElementById('cfgEyebrowInput').value.trim();
+      if (eyebrowText) {
+        heroTypography.setEyebrow(eyebrowText);
+        showToast('Studio settings saved.');
+      }
     }
 
-    // ==========================================
-    // 5. TOAST & UTILITIES
-    // ==========================================
     function showToast(message) {
       const toast = document.getElementById('toastNotification');
       document.getElementById('toastMsg').textContent = message;
@@ -1928,15 +3341,18 @@
       setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('studioproduction077@gmail.com').then(() => {
         showToast('Verified email copied to clipboard!');
       });
     });
-
-    function closeAnnouncement() {
-      document.getElementById('announcementBar').style.display = 'none';
-    }
+    copyEmailBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        copyEmailBtn.click();
+      }
+    });
 
     // FAQ Accordion
     document.querySelectorAll('.faq-item').forEach(item => {
@@ -1947,81 +3363,25 @@
       });
     });
 
-    // Sticky Header & Back to top
-    const header = document.getElementById('mainHeader');
-    const backToTop = document.getElementById('backToTop');
-
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
-        header.style.padding = '12px 0';
-      } else {
-        header.style.padding = '16px 0';
-      }
-
-      if (window.scrollY > 400) {
-        backToTop.classList.add('show');
-      } else {
-        backToTop.classList.remove('show');
+    // Escape key closes CMS modal & mobile drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAdminModal();
+        floatingNav.closeDrawer();
       }
     });
 
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    /* ========================================================================
+       INITIALIZE ALL MODULAR COMPONENTS
+       ======================================================================== */
+    const spaceBackground = new SpaceBackground();
+    const particleField = new ParticleField('particleFieldCanvas');
+    const holographicHero = new HolographicHero();
+    const heroTypography = new HeroTypography('heroTypography');
+    const floatingNav = new FloatingNavigation(spaceBackground);
+    const projectGallery = new ProjectGallery();
+    const sectionReveal = new SectionReveal();
 
-    // Mobile Menu
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    menuToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Counters & Reveal Observer
-    let countersStarted = false;
-    function startCounters() {
-      document.querySelectorAll('.counter').forEach(counter => {
-        const target = parseFloat(counter.getAttribute('data-target'));
-        const suffix = counter.getAttribute('data-suffix') || '';
-        let current = 0;
-        const duration = 1500;
-        const step = target / (duration / 25);
-
-        const timer = setInterval(() => {
-          current += step;
-          if (current >= target) {
-            counter.innerText = target + suffix;
-            clearInterval(timer);
-          } else {
-            counter.innerText = Math.floor(current) + suffix;
-          }
-        }, 25);
-      });
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          if (entry.target.classList.contains('stat-card') && !countersStarted) {
-            countersStarted = true;
-            startCounters();
-          }
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Initialize
     updateInboxBadge();
   </script>
 </body>
