@@ -692,8 +692,10 @@
       aspect-ratio: 16 / 10;
       background: var(--bg-secondary);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--border-color);
@@ -701,17 +703,20 @@
 
     .visual-symbol {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -1px;
+      letter-spacing: -0.5px;
       color: var(--accent-neon-violet);
       transition: transform 0.4s;
       text-align: center;
       text-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .project-card:hover .visual-symbol {
-      transform: scale(1.12);
+      transform: scale(1.08);
     }
 
     .visual-tag {
@@ -737,16 +742,17 @@
       letter-spacing: 0.5px;
     }
 
-    .visual-badge.verified {
-      background: rgba(139, 92, 246, 0.16);
-      border-color: rgba(139, 92, 246, 0.45);
-      color: var(--accent-neon-violet);
+    .visual-badge.free {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #10B981;
     }
 
-    .visual-badge.concept {
-      background: rgba(148, 163, 184, 0.1);
-      border-color: var(--border-color);
-      color: var(--text-secondary);
+    .visual-badge.discount {
+      background: var(--gradient-purple);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 0 12px var(--accent-purple-glow);
     }
 
     .project-info {
@@ -756,13 +762,34 @@
       flex-grow: 1;
     }
 
+    .project-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
     .project-category {
       color: var(--accent-neon-violet);
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 6px;
+    }
+
+    .project-rating {
+      font-size: 11px;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-rating i {
+      color: #F59E0B;
+      font-size: 10px;
     }
 
     .project-info h3 {
@@ -774,8 +801,23 @@
       color: var(--text-secondary);
       font-size: 13px;
       line-height: 1.7;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex-grow: 1;
+    }
+
+    .project-promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      border: 1px dashed var(--badge-border);
+      color: var(--accent-neon-violet);
+      margin-bottom: 14px;
+      width: fit-content;
     }
 
     .project-footer {
@@ -784,6 +826,29 @@
       align-items: center;
       border-top: 1px solid var(--border-color);
       padding-top: 16px;
+    }
+
+    .project-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .price-current {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-current.is-free {
+      color: #10B981;
+    }
+
+    .price-old {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: line-through;
     }
 
     .project-ext-link {
@@ -1375,7 +1440,7 @@
 
   <!-- ANNOUNCEMENT BANNER -->
   <div class="announcement-bar" id="announcementBar">
-    <span>⚡ <strong id="announcementText">ExtendScript Suite v2.4 Released</strong> — Full compatibility with Adobe CC 2026.</span>
+    <span>⚡ <strong id="announcementText">Use Promo Code "studiofree"</strong> — Unlock Universal Calendar Creator for Illustrator 100% Free!</span>
     <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Dismiss banner">&times;</button>
   </div>
 
@@ -1394,7 +1459,7 @@
 
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
-          <li><a href="#work">Work</a></li>
+          <li><a href="#work">Products</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -1414,8 +1479,8 @@
             <span class="inbox-badge" id="navInboxBadge" style="display: none;">0</span>
           </button>
 
-          <a class="nav-cta" href="#contact">
-            Let's Talk <i class="fas fa-arrow-right" style="font-size: 11px;"></i>
+          <a class="nav-cta" href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Live Store <i class="fas fa-arrow-up-right-from-square" style="font-size: 11px;"></i>
           </a>
         </div>
       </nav>
@@ -1440,15 +1505,15 @@
             </h1>
 
             <p class="hero-description">
-              Creative ideas. Powerful design. Innovative digital solutions. We transform imagination into meaningful digital experiences.
+              Creative ideas. Powerful design. Innovative digital solutions. Explore our live After Effects plugins, ExtendScript automations, and Adobe Illustrator tools.
             </p>
 
             <div class="hero-actions">
               <a href="#work" class="btn btn-primary">
-                Explore Our Work <i class="fas fa-arrow-down" style="font-size: 12px;"></i>
+                Explore Store Products <i class="fas fa-arrow-down" style="font-size: 12px;"></i>
               </a>
-              <a href="#contact" class="btn btn-secondary">
-                Let's Talk <i class="fas fa-arrow-up-right-from-square" style="color: var(--accent-neon-violet); font-size: 12px;"></i>
+              <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Visit Official Store <i class="fas fa-arrow-up-right-from-square" style="color: var(--accent-neon-violet); font-size: 12px;"></i>
               </a>
             </div>
           </div>
@@ -1492,12 +1557,12 @@
             <p>Verified Pipeline</p>
           </div>
           <div class="stat-card reveal">
-            <h3 class="counter" id="statProjectsCount" data-target="18" data-suffix="+">0</h3>
-            <p>Automation Rigs</p>
+            <h3 class="counter" id="statProjectsCount" data-target="6" data-suffix="">0</h3>
+            <p>Live Store Products</p>
           </div>
           <div class="stat-card reveal">
-            <h3 class="counter" data-target="10" data-suffix="x">0</h3>
-            <p>Faster Render Pipeline</p>
+            <h3 class="counter" data-target="829" data-suffix="+">0</h3>
+            <p>Total Store Downloads</p>
           </div>
           <div class="stat-card reveal">
             <h3 class="counter" data-target="100" data-suffix="%">0</h3>
@@ -1507,35 +1572,33 @@
       </div>
     </div>
 
-    <!-- FEATURED WORK SECTION -->
+    <!-- FEATURED WORK / LIVE STORE PRODUCTS SECTION -->
     <section class="work-section" id="work">
       <div class="container">
         
         <div class="section-top reveal">
           <div>
             <div class="section-label">
-              <i class="fas fa-cube"></i> 01 / PORTFOLIO SHOWCASE
+              <i class="fas fa-cube"></i> 01 / LIVE STORE INVENTORY
             </div>
-            <h2 class="section-title">Featured <span class="text-gradient">Work.</span></h2>
+            <h2 class="section-title">Featured <span class="text-gradient">Products.</span></h2>
           </div>
           <p class="section-description">
-            Filter through our production automation tools, vector generators, and digital creative assets.
+            Direct showcase of all verified After Effects plugins, scripts, and Illustrator tools available on our official store.
           </p>
         </div>
 
         <div class="controls-wrapper reveal">
           <div class="filters">
-            <button class="filter-btn active" data-filter="all">All Projects</button>
-            <button class="filter-btn" data-filter="Plugins & Scripts">Plugins &amp; Scripts</button>
-            <button class="filter-btn" data-filter="Digital Products">Digital Products</button>
-            <button class="filter-btn" data-filter="Motion Graphics">Motion Graphics</button>
-            <button class="filter-btn" data-filter="Graphic Design">Graphic Design</button>
-            <button class="filter-btn" data-filter="Web Development">Web Development</button>
+            <button class="filter-btn active" data-filter="all">All Products (6)</button>
+            <button class="filter-btn" data-filter="After Effect Plugin">After Effect Plugin</button>
+            <button class="filter-btn" data-filter="After Effect Script">After Effect Script</button>
+            <button class="filter-btn" data-filter="Illustrator Script">Illustrator Script</button>
           </div>
 
           <div class="search-box">
             <i class="fas fa-search"></i>
-            <input type="text" id="projectSearchInput" placeholder="Search scripts or tools...">
+            <input type="text" id="projectSearchInput" placeholder="Search plugins or scripts...">
           </div>
         </div>
 
@@ -1728,7 +1791,7 @@
           </div>
 
           <div class="testimonial-card reveal">
-            <p class="testimonial-quote">"Studio Production tools feel completely native to Adobe CC. Clean code, zero bloat, and instantaneous execution."</p>
+            <p class="testimonial-quote">"Studio Pro Tools and Carousel Studio feel completely native to Adobe CC. Clean code, zero bloat, and instantaneous execution."</p>
             <div class="testimonial-client">
               <div class="client-avatar">SR</div>
               <div class="client-info">
@@ -1779,17 +1842,17 @@
               <i class="fas fa-chevron-down"></i>
             </div>
             <div class="faq-answer">
-              Yes, all ExtendScript tools and expression rigs are 100% cross-platform compatible and run identically on Apple Silicon (M1/M2/M3) and Windows 10/11.
+              Yes, all ExtendScript tools and plugins like Studio Pro Tools are 100% cross-platform compatible and run smoothly on Mac &amp; Windows (AE CC 2023 through 2026+).
             </div>
           </div>
 
           <div class="faq-item">
             <div class="faq-question">
-              <span>Can I request a custom script tailored to my studio's pipeline?</span>
+              <span>How do I unlock the Universal Calendar Creator for free?</span>
               <i class="fas fa-chevron-down"></i>
             </div>
             <div class="faq-answer">
-              Yes. Use the contact form below or reach out via WhatsApp with your exact technical requirements for a customized commission quote.
+              Click "Open in Store" on the Universal Calendar Creator card and enter the promo code <code>studiofree</code> at checkout to unlock 100% free download access.
             </div>
           </div>
 
@@ -1799,7 +1862,7 @@
               <i class="fas fa-chevron-down"></i>
             </div>
             <div class="faq-answer">
-              Every tool and asset downloaded from Studio Production includes a perpetual, royalty-free commercial license for unlimited client and personal productions.
+              Every tool and asset downloaded from Studio Production includes a perpetual, royalty-free commercial license with lifetime free updates.
             </div>
           </div>
         </div>
@@ -1875,7 +1938,7 @@
 
       <div class="footer-links">
         <a href="#home">Home</a>
-        <a href="#work">Work</a>
+        <a href="#work">Products</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
@@ -1904,7 +1967,7 @@
         </div>
 
         <div class="admin-tabs" id="adminTabButtons" style="display: none;">
-          <button class="admin-tab-btn active" onclick="switchAdminTab('tabProjects')">Manage Projects</button>
+          <button class="admin-tab-btn active" onclick="switchAdminTab('tabProjects')">Manage Products</button>
           <button class="admin-tab-btn" onclick="switchAdminTab('tabInbox')">
             Inquiries <span class="admin-badge-count" id="inboxBadge">0</span>
           </button>
@@ -1937,31 +2000,30 @@
         <div class="admin-section" id="tabProjects">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <div>
-              <h3 style="font-size: 20px;">Project Catalog Management</h3>
+              <h3 style="font-size: 20px;">Store Product Management</h3>
               <p style="font-size: 13px; color: var(--text-secondary);">Add or delete items shown on the live portfolio gallery in real-time.</p>
             </div>
             <button class="btn btn-primary" onclick="toggleAddProjectForm()" style="padding: 8px 16px; font-size: 12px;">
-              <i class="fas fa-plus"></i> New Tool
+              <i class="fas fa-plus"></i> New Product
             </button>
           </div>
 
           <div id="newProjectFormContainer" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; margin-bottom: 24px;">
-            <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--accent-neon-violet);">Create New Portfolio Item</h4>
+            <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--accent-neon-violet);">Add New Store Product</h4>
             <form onsubmit="handleSaveNewProject(event)">
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                 <input type="text" id="npTitle" class="form-input" placeholder="Title (e.g. AE Motion Rig v2)" required>
                 <select id="npCategory" class="form-input" required>
-                  <option value="Plugins & Scripts">Plugins &amp; Scripts</option>
-                  <option value="Digital Products">Digital Products</option>
-                  <option value="Motion Graphics">Motion Graphics</option>
-                  <option value="Graphic Design">Graphic Design</option>
-                  <option value="Web Development">Web Development</option>
+                  <option value="After Effect Plugin">After Effect Plugin</option>
+                  <option value="After Effect Script">After Effect Script</option>
+                  <option value="Illustrator Script">Illustrator Script</option>
                 </select>
               </div>
-              <textarea id="npSummary" class="form-textarea" placeholder="Short description of the script or tool..." required style="margin-bottom: 12px;"></textarea>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
-                <input type="text" id="npBadge" class="form-input" placeholder="Badge (PRO, VERIFIED, or FREE)">
-                <input type="url" id="npUrl" class="form-input" placeholder="Live Store URL (https://...)">
+              <textarea id="npSummary" class="form-textarea" placeholder="Short description of the plugin or script..." required style="margin-bottom: 12px;"></textarea>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                <input type="text" id="npPrice" class="form-input" placeholder="Price (e.g. Free or ৳150)">
+                <input type="text" id="npBadge" class="form-input" placeholder="Badge (100% FREE, 50% OFF)">
+                <input type="url" id="npUrl" class="form-input" placeholder="Store URL (https://...)" value="https://studioproduction077.vercel.app/">
               </div>
               <div style="display: flex; gap: 10px;">
                 <button type="submit" class="btn btn-primary" style="padding: 8px 18px; font-size: 12px;">Save &amp; Publish</button>
@@ -1975,6 +2037,7 @@
               <tr>
                 <th>Title</th>
                 <th>Category</th>
+                <th>Price</th>
                 <th>Badge</th>
                 <th>Actions</th>
               </tr>
@@ -2017,7 +2080,7 @@
           <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px; max-width: 580px;">
             <div class="form-group">
               <label>Top Announcement Message</label>
-              <input type="text" id="cfgAnnouncementInput" class="form-input" value="ExtendScript Suite v2.4 Released — Full compatibility with Adobe CC 2026.">
+              <input type="text" id="cfgAnnouncementInput" class="form-input" value='Use Promo Code "studiofree" — Unlock Universal Calendar Creator for Illustrator 100% Free!'>
             </div>
 
             <button class="btn btn-primary" onclick="saveStudioSettings()" style="padding: 8px 18px; font-size: 12px; margin-top: 10px;">
@@ -2059,7 +2122,6 @@
       }
     }
 
-    // Default to Cyber Dark
     const savedTheme = localStorage.getItem('sp_theme') || 'dark';
     applyTheme(savedTheme);
 
@@ -2071,70 +2133,120 @@
     });
 
     // ==========================================
-    // 2. PROJECT REPOSITORY
+    // 2. LIVE STORE PRODUCT REPOSITORY (studioproduction077.vercel.app)
     // ==========================================
+    const STORAGE_KEY = 'sp_projects_v2';
+
     const initialProjects = [
       {
-        id: "p1",
+        id: "sp_1",
+        title: "Studio Pro Tools",
+        category: "After Effect Plugin",
+        summary: "Ultimate After Effects plugin for Mac & Windows. Powerful workflow automation & 3D tools for AE CC 2023 through 2026+.",
+        badge: "17% OFF",
+        badgeType: "discount",
+        price: "৳150",
+        oldPrice: "৳180",
+        rating: "5.0 (38)",
+        sales: "350 sales",
+        symbol: "PRO TOOLS",
+        icon: "fas fa-cubes",
+        promo: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_2",
+        title: "Carousel Studio",
+        category: "After Effect Plugin",
+        summary: "Create stunning 3D Carousel animations, Cover Flow, and 3D Orbit galleries inside Adobe After Effects. 100% Free Plugin.",
+        badge: "100% FREE",
+        badgeType: "free",
+        price: "Free",
+        oldPrice: "৳49",
+        rating: "5.0 (24)",
+        sales: "150 sales",
+        symbol: "CAROUSEL",
+        icon: "fas fa-compact-disc",
+        promo: "",
+        url: "https://studioproduction077.vercel.app/"
+      },
+      {
+        id: "sp_3",
         title: "AE Gradient Lock Script",
-        category: "Plugins & Scripts",
-        summary: "A precision automation script that freezes color gradients and coordinate bounds across shifting layers and keyframes.",
-        badge: "PRO",
+        category: "After Effect Script",
+        summary: "Lock and preserve color gradients across keyframes and transformations in Adobe After Effects with zero drift.",
+        badge: "50% OFF",
+        badgeType: "discount",
+        price: "৳99",
+        oldPrice: "৳199",
+        rating: "5.0 (18)",
+        sales: "64 sales",
+        symbol: "GRAD LOCK",
+        icon: "fas fa-palette",
+        promo: "",
         url: "https://studioproduction077.vercel.app/"
       },
       {
-        id: "p2",
-        title: "Universal Calendar Creator",
-        category: "Plugins & Scripts",
-        summary: "Parametric vector automation script designed for Adobe Illustrator to construct localized calendar matrices in one click.",
-        badge: "PRO",
+        id: "sp_4",
+        title: "Universal Calendar Creator for Illustrator",
+        category: "Illustrator Script",
+        summary: "1-Click automated calendar generator script for Adobe Illustrator. Requires promo code studiofree to unlock download access.",
+        badge: "100% FREE",
+        badgeType: "free",
+        price: "Free",
+        oldPrice: "",
+        rating: "5.0 (18)",
+        sales: "145 sales",
+        symbol: "CALENDAR",
+        icon: "fas fa-calendar-alt",
+        promo: "Promo Code: studiofree",
         url: "https://studioproduction077.vercel.app/"
       },
       {
-        id: "p3",
-        title: "Dynamic Number Counter Rig",
-        category: "Motion Graphics",
-        summary: "Smooth, easing-supported automated counting rig for financial graphics, telemetry displays, and infographic systems.",
-        badge: "VERIFIED",
+        id: "sp_5",
+        title: "NUMBER COUNTE SCRIPT",
+        category: "After Effect Script",
+        summary: "Best-selling After Effects script for fast, smooth automated number counting animations in motion graphics.",
+        badge: "100% FREE",
+        badgeType: "free",
+        price: "Free",
+        oldPrice: "",
+        rating: "5.0 (16)",
+        sales: "120 sales",
+        symbol: "COUNTER",
+        icon: "fas fa-hashtag",
+        promo: "",
         url: "https://studioproduction077.vercel.app/"
       },
       {
-        id: "p4",
-        title: "Production UI Component Kit",
-        category: "Digital Products",
-        summary: "Engineered vector UI elements crafted for seamless bridge execution between static interface layouts and motion sequences.",
-        badge: "PRO",
+        id: "sp_6",
+        title: "Motiondock Plugin",
+        category: "After Effect Plugin",
+        summary: "Clean, modern digital template and dock utility plugin built for streamlined Adobe After Effects production workflows.",
+        badge: "100% FREE",
+        badgeType: "free",
+        price: "Free",
+        oldPrice: "৳49",
+        rating: "5.0 (1)",
+        sales: "New Release",
+        symbol: "MOTIONDOCK",
+        icon: "fas fa-layer-group",
+        promo: "",
         url: "https://studioproduction077.vercel.app/"
-      },
-      {
-        id: "p5",
-        title: "Kinetic Identity Archetype",
-        category: "Graphic Design",
-        summary: "Unpublished exploratory study showcasing typographic lockups, baseline grid systems, and technical guidelines.",
-        badge: "CONCEPT",
-        url: ""
-      },
-      {
-        id: "p6",
-        title: "Immersive Web Platform",
-        category: "Web Development",
-        summary: "High-speed editorial web experience designed with micro-interactions, responsive typography, and minimal state overhead.",
-        badge: "CONCEPT",
-        url: ""
       }
     ];
 
     function getProjects() {
-      const data = localStorage.getItem('sp_projects');
+      const data = localStorage.getItem(STORAGE_KEY);
       if (!data) {
-        localStorage.setItem('sp_projects', JSON.stringify(initialProjects));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initialProjects));
         return initialProjects;
       }
       return JSON.parse(data);
     }
 
     function saveProjects(projects) {
-      localStorage.setItem('sp_projects', JSON.stringify(projects));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
       renderProjects();
       renderAdminProjectsTable();
     }
@@ -2160,7 +2272,7 @@
     });
 
     // ==========================================
-    // 4. RENDER PROJECTS
+    // 4. RENDER STORE PRODUCTS IN PORTFOLIO
     // ==========================================
     function renderProjects(filter = 'all', searchQuery = '') {
       const grid = document.getElementById('projectGrid');
@@ -2169,41 +2281,67 @@
       const filtered = projects.filter(item => {
         const matchesCategory = (filter === 'all' || item.category === filter);
         const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                              item.summary.toLowerCase().includes(searchQuery.toLowerCase());
+                              item.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              item.category.toLowerCase().includes(searchQuery.toLowerCase());
         return matchesCategory && matchesSearch;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px 0; color: var(--text-secondary);">No tools found matching your criteria.</div>`;
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px 0; color: var(--text-secondary);">No products found matching your criteria.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => `
+      grid.innerHTML = filtered.map(item => {
+        const badgeClass = item.badgeType === 'free' ? 'free' : (item.badgeType === 'discount' ? 'discount' : '');
+        const isFree = (item.price || '').toLowerCase() === 'free';
+        const symbolText = item.symbol || item.title.split(' ')[0].toUpperCase();
+        const iconClass = item.icon || 'fas fa-bolt';
+
+        return `
         <article class="project-card reveal visible" data-category="${item.category}">
           <div class="project-visual">
             <span class="visual-tag">${item.category.toUpperCase()}</span>
-            <span class="visual-badge ${item.badge.toLowerCase()}">${item.badge}</span>
-            <div class="visual-symbol">${item.title.split(' ')[0].toUpperCase()}</div>
+            <span class="visual-badge ${badgeClass}">${item.badge}</span>
+            <div class="visual-symbol">
+              <i class="${iconClass}" style="font-size: 22px;"></i>
+              <span>${symbolText}</span>
+            </div>
           </div>
           <div class="project-info">
-            <div class="project-category">${item.category}</div>
+            <div class="project-meta-row">
+              <div class="project-category">${item.category}</div>
+              ${item.rating ? `
+                <div class="project-rating">
+                  <i class="fas fa-star"></i> ${item.rating} ${item.sales ? `• ${item.sales}` : ''}
+                </div>
+              ` : ''}
+            </div>
+
             <h3>${item.title}</h3>
             <p>${item.summary}</p>
+
+            ${item.promo ? `
+              <div class="project-promo-pill">
+                <i class="fas fa-ticket"></i> ${item.promo}
+              </div>
+            ` : ''}
+
             <div class="project-footer">
-              <span style="font-size: 11px; font-family: 'Fira Code', monospace; color: var(--text-secondary);">
-                <i class="fas fa-check" style="color: var(--accent-neon-violet);"></i> Verified Rig
-              </span>
+              <div class="project-price">
+                <span class="price-current ${isFree ? 'is-free' : ''}">${item.price || 'Free'}</span>
+                ${item.oldPrice ? `<span class="price-old">${item.oldPrice}</span>` : ''}
+              </div>
               ${item.url ? `
                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="project-ext-link">
-                  Open Tool <i class="fas fa-arrow-up-right-from-square"></i>
+                  Get in Store <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
               ` : `
-                <span style="font-size: 11px; color: var(--text-secondary); font-family: 'Fira Code', monospace;">Unpublished</span>
+                <span style="font-size: 11px; color: var(--text-secondary); font-family: 'Fira Code', monospace;">Coming Soon</span>
               `}
             </div>
           </div>
         </article>
-      `).join('');
+      `}).join('');
 
       document.getElementById('statProjectsCount').setAttribute('data-target', projects.length);
     }
@@ -2303,6 +2441,7 @@
         <tr>
           <td><strong>${p.title}</strong></td>
           <td>${p.category}</td>
+          <td>${p.price || 'Free'}</td>
           <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(168,85,247,0.15); color: var(--accent-neon-violet);">${p.badge}</span></td>
           <td>
             <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="deleteProject('${p.id}')">
@@ -2323,15 +2462,24 @@
       const title = document.getElementById('npTitle').value.trim();
       const category = document.getElementById('npCategory').value;
       const summary = document.getElementById('npSummary').value.trim();
-      const badge = document.getElementById('npBadge').value.trim() || 'PRO';
+      const price = document.getElementById('npPrice').value.trim() || 'Free';
+      const badge = document.getElementById('npBadge').value.trim() || '100% FREE';
       const url = document.getElementById('npUrl').value.trim();
 
       const newProj = {
-        id: 'p_' + Date.now(),
+        id: 'sp_' + Date.now(),
         title,
         category,
         summary,
+        price,
+        oldPrice: '',
+        rating: '5.0',
+        sales: 'New',
         badge,
+        badgeType: price.toLowerCase() === 'free' ? 'free' : 'discount',
+        symbol: title.split(' ')[0].toUpperCase(),
+        icon: 'fas fa-bolt',
+        promo: '',
         url
       };
 
@@ -2340,15 +2488,15 @@
       saveProjects(projects);
 
       toggleAddProjectForm();
-      showToast('New project published live.');
+      showToast('New store product published live.');
     }
 
     function deleteProject(id) {
-      if (confirm('Are you sure you want to remove this tool from the live site?')) {
+      if (confirm('Are you sure you want to remove this product from the live portfolio?')) {
         let projects = getProjects();
         projects = projects.filter(p => p.id !== id);
         saveProjects(projects);
-        showToast('Tool removed successfully.');
+        showToast('Product removed successfully.');
       }
     }
 
