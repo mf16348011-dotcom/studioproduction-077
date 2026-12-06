@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth" data-theme="dark">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,49 +17,47 @@
 
   <style>
     /* ==========================================================================
-       DYNAMIC WHITE & PURPLE DUAL-THEME SYSTEM
+       EXCLUSIVE WHITE & PURPLE DESIGN SYSTEM
        ========================================================================== */
     :root {
-      /* Shared Colors */
       --accent-purple: #7C3AED;
+      --accent-purple-hover: #6D28D9;
       --accent-purple-light: #A855F7;
-      --accent-purple-glow: rgba(124, 58, 237, 0.35);
-      --accent-cyan: #06B6D4;
-      --accent-blue: #6366F1;
-      --gradient-primary: linear-gradient(135deg, #7C3AED 0%, #A855F7 50%, #6366F1 100%);
-      --transition-speed: 0.3s;
+      --accent-purple-glow: rgba(124, 58, 237, 0.28);
+      --gradient-purple: linear-gradient(135deg, #7C3AED 0%, #9333EA 50%, #C026D3 100%);
+      --transition-speed: 0.25s;
     }
 
-    /* Dark Mode (Default/Night) */
-    html[data-theme="dark"] {
-      --bg-primary: #090714;
-      --bg-secondary: #110E22;
-      --bg-card: #17132D;
-      --bg-card-hover: #1D1839;
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --border-color: rgba(168, 85, 247, 0.16);
-      --header-bg: rgba(9, 7, 20, 0.85);
-      --terminal-bg: rgba(17, 14, 34, 0.95);
-      --card-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-      --grid-line: rgba(255, 255, 255, 0.02);
-      --spotlight-gradient: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(99, 102, 241, 0.04) 40%, transparent 70%);
-    }
-
-    /* Light Mode (Crisp White & Purple) */
+    /* 1. DEFAULT: CRISP WHITE & ROYAL PURPLE THEME */
     html[data-theme="light"] {
       --bg-primary: #FFFFFF;
-      --bg-secondary: #F6F4FE;
+      --bg-secondary: #FAF8FF;
       --bg-card: #FFFFFF;
-      --bg-card-hover: #FAF9FF;
-      --text-primary: #0F0A1E;
-      --text-secondary: #58536E;
-      --border-color: rgba(124, 58, 237, 0.15);
-      --header-bg: rgba(255, 255, 255, 0.88);
-      --terminal-bg: #130F26;
-      --card-shadow: 0 14px 35px rgba(124, 58, 237, 0.08);
-      --grid-line: rgba(124, 58, 237, 0.035);
-      --spotlight-gradient: radial-gradient(circle, rgba(124, 58, 237, 0.09) 0%, rgba(168, 85, 247, 0.03) 45%, transparent 70%);
+      --bg-card-hover: #F5F2FF;
+      --text-primary: #110826;
+      --text-secondary: #645E7A;
+      --border-color: rgba(124, 58, 237, 0.14);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --terminal-bg: #130D29;
+      --card-shadow: 0 10px 30px rgba(124, 58, 237, 0.08);
+      --grid-line: rgba(124, 58, 237, 0.04);
+      --spotlight-gradient: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 65%);
+    }
+
+    /* 2. OPTIONAL: SLEEK OBSIDIAN PURPLE DARK THEME */
+    html[data-theme="dark"] {
+      --bg-primary: #0A0614;
+      --bg-secondary: #120B24;
+      --bg-card: #180F30;
+      --bg-card-hover: #211542;
+      --text-primary: #FDFDFE;
+      --text-secondary: #A098BA;
+      --border-color: rgba(168, 85, 247, 0.2);
+      --header-bg: rgba(10, 6, 20, 0.9);
+      --terminal-bg: #0D071C;
+      --card-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      --grid-line: rgba(255, 255, 255, 0.025);
+      --spotlight-gradient: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 65%);
     }
 
     * {
@@ -92,7 +90,7 @@
       text-decoration: none;
     }
 
-    /* Ambient Architectural Grid */
+    /* Architectural Subtle Grid */
     body::before {
       content: "";
       position: fixed;
@@ -100,7 +98,7 @@
       background-image: 
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 54px 54px;
+      background-size: 48px 48px;
       pointer-events: none;
       z-index: 0;
     }
@@ -117,7 +115,6 @@
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: 1;
-      transition: opacity 0.3s ease;
     }
 
     .container {
@@ -130,19 +127,18 @@
     /* Ambient Brand Lighting Spheres */
     .ambient {
       position: fixed;
-      width: 600px;
-      height: 600px;
+      width: 550px;
+      height: 550px;
       border-radius: 50%;
-      filter: blur(160px);
+      filter: blur(150px);
       pointer-events: none;
       z-index: 0;
     }
-    .ambient.one { background: var(--accent-purple); top: -200px; left: -150px; opacity: 0.12; }
-    .ambient.two { background: var(--accent-cyan); right: -180px; top: 35%; opacity: 0.08; }
-    .ambient.three { background: var(--accent-purple-light); bottom: -120px; left: 15%; opacity: 0.09; }
+    .ambient.one { background: var(--accent-purple); top: -150px; left: -100px; opacity: 0.12; }
+    .ambient.two { background: var(--accent-purple-light); right: -120px; top: 30%; opacity: 0.10; }
 
     .text-gradient {
-      background: var(--gradient-primary);
+      background: var(--gradient-purple);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -158,19 +154,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       position: relative;
       z-index: 101;
     }
     .announcement-bar strong {
-      color: var(--accent-purple-light);
+      color: var(--accent-purple);
     }
     .announcement-close {
       background: none;
       border: 0;
       color: var(--text-secondary);
       cursor: pointer;
-      font-size: 15px;
+      font-size: 16px;
       position: absolute;
       right: 20px;
     }
@@ -195,7 +191,7 @@
 
     .logo {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -207,7 +203,7 @@
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: var(--gradient-primary);
+      background: var(--gradient-purple);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -230,7 +226,7 @@
 
     .nav-links a {
       color: var(--text-secondary);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
       transition: color 0.2s;
     }
@@ -245,26 +241,26 @@
       gap: 10px;
     }
 
-    /* Theme Switcher Toggle Button */
+    /* THEME SWITCH BUTTON (HIGH VISIBILITY) */
     .theme-toggle-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+      border: 1.5px solid var(--border-color);
+      color: var(--accent-purple);
+      padding: 8px 14px;
+      border-radius: 20px;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 14px;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
       box-shadow: var(--card-shadow);
-      transition: all 0.3s;
+      transition: all 0.25s;
     }
     .theme-toggle-btn:hover {
       border-color: var(--accent-purple);
-      transform: rotate(20deg) scale(1.05);
-      color: var(--accent-purple);
+      background: var(--bg-secondary);
+      transform: translateY(-1px);
     }
 
     .admin-trigger-btn {
@@ -282,7 +278,7 @@
     }
     .admin-trigger-btn:hover {
       border-color: var(--accent-purple);
-      color: var(--text-primary);
+      color: var(--accent-purple);
     }
 
     .inbox-badge {
@@ -300,19 +296,19 @@
       align-items: center;
       gap: 8px;
       padding: 8px 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      background: var(--gradient-purple);
+      border: 0;
       border-radius: 30px;
-      color: var(--text-primary) !important;
+      color: #FFFFFF !important;
       font-size: 13px !important;
       font-weight: 600 !important;
+      box-shadow: 0 4px 15px var(--accent-purple-glow);
       transition: all 0.3s;
     }
 
     .nav-cta:hover {
-      border-color: var(--accent-purple);
-      box-shadow: 0 0 20px var(--accent-purple-glow);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
     }
 
     .menu-toggle {
@@ -340,20 +336,19 @@
     }
 
     .btn-primary {
-      background: var(--gradient-primary);
+      background: var(--gradient-purple);
       color: #FFFFFF;
-      box-shadow: 0 10px 30px var(--accent-purple-glow);
+      box-shadow: 0 10px 25px var(--accent-purple-glow);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(124, 58, 237, 0.5);
-      opacity: 0.95;
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.4);
     }
 
     .btn-secondary {
       background: var(--bg-card);
-      border-color: var(--border-color);
+      border: 1.5px solid var(--border-color);
       color: var(--text-primary);
       box-shadow: var(--card-shadow);
     }
@@ -366,10 +361,10 @@
 
     /* HERO SECTION */
     .hero {
-      min-height: 86vh;
+      min-height: 84vh;
       display: flex;
       align-items: center;
-      padding: 100px 0 70px;
+      padding: 90px 0 60px;
       position: relative;
     }
 
@@ -386,8 +381,8 @@
       gap: 10px;
       padding: 6px 16px;
       border-radius: 30px;
-      background: rgba(124, 58, 237, 0.1);
-      border: 1px solid rgba(124, 58, 237, 0.3);
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.25);
       color: var(--accent-purple);
       font-size: 11px;
       letter-spacing: 1.8px;
@@ -411,7 +406,7 @@
     }
 
     h1 {
-      font-size: clamp(38px, 5.2vw, 70px);
+      font-size: clamp(38px, 5.2vw, 68px);
       line-height: 1.05;
       font-weight: 700;
       margin-bottom: 24px;
@@ -437,12 +432,11 @@
       border: 1px solid var(--border-color);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: var(--card-shadow), 0 0 30px var(--accent-purple-glow);
-      backdrop-filter: blur(20px);
+      box-shadow: var(--card-shadow), 0 0 35px var(--accent-purple-glow);
     }
 
     .terminal-header {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
       padding: 12px 18px;
       display: flex;
       align-items: center;
@@ -459,27 +453,27 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.25);
     }
 
     .terminal-title {
       font-size: 11px;
       font-family: 'Fira Code', monospace;
-      color: #94A3B8;
+      color: #A098BA;
     }
 
     .terminal-body {
       padding: 22px;
       font-family: 'Fira Code', monospace;
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.8;
-      color: #E2E8F0;
+      color: #E2E0EC;
     }
 
     .c-kw { color: #C084FC; font-weight: 600; }
-    .c-fn { color: #818CF8; }
-    .c-st { color: #38BDF8; }
-    .c-cm { color: #64748B; font-style: italic; }
+    .c-fn { color: #A78BFA; }
+    .c-st { color: #E879F9; }
+    .c-cm { color: #7B7294; font-style: italic; }
 
     /* STATS STRIP */
     .stats-strip {
@@ -510,7 +504,7 @@
 
     /* SECTIONS */
     section {
-      padding: 100px 0;
+      padding: 95px 0;
     }
 
     .section-top {
@@ -568,10 +562,10 @@
       padding: 8px 18px;
       border-radius: 30px;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       box-shadow: var(--card-shadow);
-      transition: all 0.3s;
+      transition: all 0.25s;
     }
 
     .filter-btn:hover,
@@ -579,7 +573,7 @@
       background: var(--accent-purple);
       border-color: var(--accent-purple);
       color: #FFFFFF;
-      box-shadow: 0 0 15px var(--accent-purple-glow);
+      box-shadow: 0 4px 15px var(--accent-purple-glow);
     }
 
     .search-box {
@@ -635,7 +629,7 @@
     .project-card:hover {
       transform: translateY(-6px);
       border-color: var(--accent-purple);
-      box-shadow: 0 20px 45px rgba(124, 58, 237, 0.18);
+      box-shadow: 0 16px 35px var(--accent-purple-glow);
     }
 
     .project-visual {
@@ -654,14 +648,13 @@
       font-size: 26px;
       font-weight: 700;
       letter-spacing: -1px;
-      color: var(--text-primary);
+      color: var(--accent-purple);
       transition: transform 0.4s;
       text-align: center;
     }
 
     .project-card:hover .visual-symbol {
-      transform: scale(1.08);
-      color: var(--accent-purple);
+      transform: scale(1.1);
     }
 
     .visual-tag {
@@ -677,8 +670,8 @@
       position: absolute;
       top: 14px;
       right: 16px;
-      background: rgba(124, 58, 237, 0.15);
-      border: 1px solid rgba(124, 58, 237, 0.35);
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.3);
       color: var(--accent-purple);
       font-size: 10px;
       font-weight: 700;
@@ -688,13 +681,13 @@
     }
 
     .visual-badge.verified {
-      background: rgba(6, 182, 212, 0.15);
-      border-color: rgba(6, 182, 212, 0.35);
-      color: var(--accent-cyan);
+      background: rgba(147, 51, 234, 0.15);
+      border-color: rgba(147, 51, 234, 0.35);
+      color: #9333EA;
     }
 
     .visual-badge.concept {
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(100, 94, 122, 0.1);
       border-color: var(--border-color);
       color: var(--text-secondary);
     }
@@ -737,8 +730,8 @@
     }
 
     .project-ext-link {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--accent-purple);
       display: inline-flex;
       align-items: center;
@@ -793,6 +786,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
+      background: var(--accent-purple);
     }
 
     .service-card h3 {
@@ -864,7 +858,7 @@
       line-height: 1.7;
     }
 
-    /* TESTIMONIALS SECTION */
+    /* TESTIMONIALS */
     .testimonials-section {
       background: var(--bg-secondary);
       border-top: 1px solid var(--border-color);
@@ -908,7 +902,7 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: var(--gradient-primary);
+      background: var(--gradient-purple);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -985,7 +979,7 @@
       padding: 70px 30px;
       text-align: center;
       background:
-        radial-gradient(circle at 50% 0%, rgba(124,58,237,0.12), transparent 70%),
+        radial-gradient(circle at 50% 0%, rgba(124,58,237,0.08), transparent 70%),
         var(--bg-card);
       box-shadow: var(--card-shadow);
       position: relative;
@@ -1080,7 +1074,7 @@
       border-radius: 16px;
       font-size: 12px;
       color: var(--text-secondary);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
       z-index: 998;
       display: none;
       line-height: 1.6;
@@ -1156,13 +1150,11 @@
       transform: translateY(-3px);
     }
 
-    /* ==========================================================================
-       CONTROL PANEL (ADMIN DASHBOARD / CMS)
-       ========================================================================== */
+    /* CMS MODAL */
     .admin-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 7, 20, 0.75);
+      background: rgba(10, 6, 20, 0.7);
       backdrop-filter: blur(14px);
       z-index: 10000;
       display: none;
@@ -1267,16 +1259,16 @@
       left: 50%;
       transform: translateX(-50%) translateY(100px);
       background: var(--bg-card);
-      border: 1px solid var(--accent-purple);
+      border: 1.5px solid var(--accent-purple);
       color: var(--text-primary);
       padding: 12px 24px;
       border-radius: 40px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
       opacity: 0;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 10001;
@@ -1349,10 +1341,9 @@
   <!-- Ambient Spotlight Follower -->
   <div id="cursorSpotlight"></div>
 
-  <!-- Background Ambient Lights -->
+  <!-- Ambient Lights -->
   <div class="ambient one"></div>
   <div class="ambient two"></div>
-  <div class="ambient three"></div>
 
   <!-- ANNOUNCEMENT BANNER -->
   <div class="announcement-bar" id="announcementBar">
@@ -1383,9 +1374,10 @@
         </ul>
 
         <div class="nav-actions">
-          <!-- Light/Dark Mode Toggle Switch -->
-          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <!-- PROMINENT THEME TOGGLE (WHITE & PURPLE / DARK) -->
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light / Dark Mode">
             <i class="fas fa-moon" id="themeIcon"></i>
+            <span id="themeText">Dark Mode</span>
           </button>
 
           <button class="admin-trigger-btn" onclick="openAdminModal()" title="Open Studio Control Panel">
@@ -1520,9 +1512,7 @@
         </div>
 
         <!-- Dynamic Project Grid -->
-        <div class="project-grid" id="projectGrid">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div class="project-grid" id="projectGrid"></div>
 
       </div>
     </section>
@@ -1547,7 +1537,7 @@
             <div>
               <div class="service-top">
                 <span class="service-num">01</span>
-                <span class="service-dot" style="background: var(--accent-purple);"></span>
+                <span class="service-dot"></span>
               </div>
               <h3>Digital Product Development</h3>
               <p>We architect production-ready digital tools, interfaces, and bespoke assets designed to solve operational bottlenecks.</p>
@@ -1563,7 +1553,7 @@
             <div>
               <div class="service-top">
                 <span class="service-num">02</span>
-                <span class="service-dot" style="background: var(--accent-purple-light);"></span>
+                <span class="service-dot"></span>
               </div>
               <h3>Plugin &amp; Script Development</h3>
               <p>Custom ExtendScript routines and automation tools for Adobe AE &amp; AI that turn hours of manual work into one-click scripts.</p>
@@ -1579,7 +1569,7 @@
             <div>
               <div class="service-top">
                 <span class="service-num">03</span>
-                <span class="service-dot" style="background: var(--accent-blue);"></span>
+                <span class="service-dot"></span>
               </div>
               <h3>Graphic Design</h3>
               <p>Editorial, structural graphic systems with high visual discipline, razor-sharp typography, and balanced layout hierarchy.</p>
@@ -1595,7 +1585,7 @@
             <div>
               <div class="service-top">
                 <span class="service-num">04</span>
-                <span class="service-dot" style="background: var(--accent-purple);"></span>
+                <span class="service-dot"></span>
               </div>
               <h3>Motion Graphics</h3>
               <p>Calculated, cinematic motion systems driven by programmatic expressions, rhythmic typography, and organic curves.</p>
@@ -1611,7 +1601,7 @@
             <div>
               <div class="service-top">
                 <span class="service-num">05</span>
-                <span class="service-dot" style="background: var(--accent-cyan);"></span>
+                <span class="service-dot"></span>
               </div>
               <h3>Web Design &amp; Development</h3>
               <p>Fast, lightweight, dark/light aesthetic surfaces built on modern web stacks with zero bloat and smooth interactivity.</p>
@@ -1627,7 +1617,7 @@
             <div>
               <div class="service-top">
                 <span class="service-num">06</span>
-                <span class="service-dot" style="background: var(--accent-blue);"></span>
+                <span class="service-dot"></span>
               </div>
               <h3>Creative Digital Solutions</h3>
               <p>Full-spectrum creative consulting bridging design and engineering to unblock technical hurdles across production cycles.</p>
@@ -1643,7 +1633,7 @@
       </div>
     </section>
 
-    <!-- 4-STEP PROCESS SECTION -->
+    <!-- PROCESS SECTION -->
     <section id="process">
       <div class="container">
         <div class="section-top reveal">
@@ -1883,13 +1873,10 @@
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <!-- ==========================================================================
-       ADMIN CONTROL PANEL (CMS MODAL)
-       ========================================================================== -->
+  <!-- ADMIN CONTROL PANEL (CMS MODAL) -->
   <div class="admin-modal-backdrop" id="adminModal">
     <div class="admin-dashboard">
       
-      <!-- Top Navigation Tabs -->
       <div class="admin-nav">
         <div style="display: flex; align-items: center; gap: 10px;">
           <div class="logo-badge" style="width: 28px; height: 28px; font-size: 11px;">CP</div>
@@ -1911,10 +1898,8 @@
         </button>
       </div>
 
-      <!-- Admin Modal Body -->
       <div class="admin-body">
-        
-        <!-- Auth Screen (Default Password: studio2026) -->
+        <!-- Auth Screen -->
         <div id="adminAuthScreen" style="max-width: 360px; margin: 40px auto; text-align: center;">
           <i class="fas fa-lock" style="font-size: 32px; color: var(--accent-purple); margin-bottom: 16px;"></i>
           <h3 style="font-size: 20px; margin-bottom: 8px;">Studio Security Gate</h3>
@@ -1930,7 +1915,7 @@
           <p id="adminAuthError" style="color: var(--accent-purple); font-size: 12px; margin-top: 12px; display: none;">Invalid Passcode</p>
         </div>
 
-        <!-- 1. MANAGE PROJECTS TAB -->
+        <!-- 1. MANAGE PROJECTS -->
         <div class="admin-section" id="tabProjects">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <div>
@@ -1942,7 +1927,6 @@
             </button>
           </div>
 
-          <!-- Add Project Sub-Form -->
           <div id="newProjectFormContainer" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; margin-bottom: 24px;">
             <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--accent-purple);">Create New Portfolio Item</h4>
             <form onsubmit="handleSaveNewProject(event)">
@@ -1968,7 +1952,6 @@
             </form>
           </div>
 
-          <!-- Projects Table -->
           <table class="admin-table">
             <thead>
               <tr>
@@ -1978,13 +1961,11 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="adminProjectsTableBody">
-              <!-- Populated via JS -->
-            </tbody>
+            <tbody id="adminProjectsTableBody"></tbody>
           </table>
         </div>
 
-        <!-- 2. INBOX TAB -->
+        <!-- 2. INBOX -->
         <div class="admin-section" id="tabInbox">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <div>
@@ -2006,13 +1987,11 @@
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody id="adminInboxTableBody">
-              <!-- Populated via JS -->
-            </tbody>
+            <tbody id="adminInboxTableBody"></tbody>
           </table>
         </div>
 
-        <!-- 3. SETTINGS TAB -->
+        <!-- 3. SETTINGS -->
         <div class="admin-section" id="tabSettings">
           <h3 style="font-size: 20px; margin-bottom: 6px;">Live Studio Configurations</h3>
           <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">Adjust announcement messages and live platform switches.</p>
@@ -2039,40 +2018,42 @@
     <span id="toastMsg">Operation successful!</span>
   </div>
 
-  <!-- JAVASCRIPT LOGIC -->
+  <!-- JAVASCRIPT -->
   <script>
     // ==========================================
-    // 1. THEME CONTROLLER (LIGHT & DARK MODE)
+    // 1. THEME CONTROLLER (DEFAULT: WHITE & PURPLE)
     // ==========================================
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
     const htmlElem = document.documentElement;
 
     function applyTheme(theme) {
       htmlElem.setAttribute('data-theme', theme);
       localStorage.setItem('sp_theme', theme);
-      if (theme === 'light') {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
+      
+      if (theme === 'dark') {
+        themeIcon.className = 'fas fa-sun';
+        themeText.textContent = 'Light Mode';
       } else {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
+        themeIcon.className = 'fas fa-moon';
+        themeText.textContent = 'Dark Mode';
       }
     }
 
-    // Initialize Theme
-    const savedTheme = localStorage.getItem('sp_theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    // Default to Light (White & Purple) on first load
+    const savedTheme = localStorage.getItem('sp_theme') || 'light';
     applyTheme(savedTheme);
 
     themeToggleBtn.addEventListener('click', () => {
       const currentTheme = htmlElem.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(newTheme);
-      showToast(`Switched to ${newTheme.toUpperCase()} mode.`);
+      const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+      applyTheme(targetTheme);
+      showToast(`Activated ${targetTheme.toUpperCase()} theme.`);
     });
 
     // ==========================================
-    // 2. PROJECT DATA REPOSITORY (LOCALSTORAGE)
+    // 2. PROJECT DATA REPOSITORY
     // ==========================================
     const initialProjects = [
       {
@@ -2161,7 +2142,7 @@
     });
 
     // ==========================================
-    // 4. RENDER PROJECTS TO DOM
+    // 4. RENDER PROJECTS
     // ==========================================
     function renderProjects(filter = 'all', searchQuery = '') {
       const grid = document.getElementById('projectGrid');
@@ -2209,7 +2190,7 @@
       document.getElementById('statProjectsCount').setAttribute('data-target', projects.length);
     }
 
-    // Filter controls
+    // Filter Listeners
     const filterButtons = document.querySelectorAll('.filter-btn');
     const searchInput = document.getElementById('projectSearchInput');
 
@@ -2252,7 +2233,7 @@
     }
 
     // ==========================================
-    // 6. ADMIN CMS MODAL SYSTEM
+    // 6. ADMIN CMS MODAL
     // ==========================================
     const adminModal = document.getElementById('adminModal');
     let isAuthenticated = false;
@@ -2305,7 +2286,7 @@
         <tr>
           <td><strong>${p.title}</strong></td>
           <td>${p.category}</td>
-          <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(124,58,237,0.15); color: var(--accent-purple);">${p.badge}</span></td>
+          <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(124,58,237,0.12); color: var(--accent-purple);">${p.badge}</span></td>
           <td>
             <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="deleteProject('${p.id}')">
               <i class="fas fa-trash" style="color: var(--accent-purple);"></i> Delete
@@ -2409,7 +2390,7 @@
     }
 
     // ==========================================
-    // 7. TOAST NOTIFICATIONS & UTILITIES
+    // 7. TOAST & UTILITIES
     // ==========================================
     function showToast(message) {
       const toast = document.getElementById('toastNotification');
@@ -2482,7 +2463,7 @@
       });
     });
 
-    // Animated Counters & Observer
+    // Counters & Reveal Observer
     let countersStarted = false;
     function startCounters() {
       document.querySelectorAll('.counter').forEach(counter => {
@@ -2519,7 +2500,7 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Initialize Front End
+    // Initialize
     renderProjects();
     updateInboxBadge();
   </script>
