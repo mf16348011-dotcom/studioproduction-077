@@ -1,10 +1,20 @@
-html
+সম্পূর্ণ ওয়েবসাইটটি (ব্যাকগ্রাউন্ড, স্টারফিল্ড পার্টিকেল, হলোগ্রাফিক
+ক্যারেক্টার, নেভিগেশন ক্যাপসুল, কার্ড, বাটন, FAQ, কন্টাক্ট এবং CMS) এখন
+শুধুমাত্র White, Purple ও Black কালার কোডে আপডেট করা হয়েছে (কোনো Cyan বা Blue
+নেই):
+
+  - Black: #050308 (Base), #0B0712 (Secondary), #120D1D (Card Surface)
+  - Purple: #8B5CF6 (Primary Purple), #6D28D9 (Deep Purple), #C084FC (Soft
+    Lavender Glow)
+  - White: #FFFFFF (Primary Text & Highlights), rgba(255, 255, 255, 0.68)
+    (Secondary Text)
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07080D">
+  <meta name="theme-color" content="#050308">
   <meta name="description" content="Studio Production — Independent creative digital studio crafting digital experiences through design, technology, motion, and innovation.">
   <title>Studio Production — Creativity That Lives Beyond The Screen</title>
 
@@ -18,31 +28,31 @@ html
 
   <style>
     /* ==========================================================================
-       1. ABSOLUTE BRAND COLOR LOCK & DESIGN TOKENS
+       1. WHITE, PURPLE & BLACK COLOR SYSTEM
        ========================================================================== */
     :root {
-      --bg-base: #07080D;
-      --bg-secondary: #10121A;
-      --bg-card: #141722;
+      --bg-base: #050308;
+      --bg-secondary: #0B0712;
+      --bg-card: #120D1D;
 
       --brand-purple: #8B5CF6;
-      --brand-blue: #3B82F6;
-      --brand-cyan: #00CFEA;
+      --brand-purple-deep: #6D28D9;
+      --brand-purple-light: #C084FC;
 
-      --text-primary: #F5F5F7;
-      --text-secondary: #9699AA;
+      --color-white: #FFFFFF;
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.68);
 
-      --glass-capsule: rgba(7, 8, 13, 0.72);
-      --glass-card: rgba(20, 23, 34, 0.72);
-      --glass-secondary: rgba(16, 18, 26, 0.8);
+      --glass-capsule: rgba(5, 3, 8, 0.76);
+      --glass-card: rgba(18, 13, 29, 0.74);
+      --glass-secondary: rgba(11, 7, 18, 0.84);
 
-      --border-subtle: rgba(245, 245, 247, 0.08);
-      --border-glow-cyan: rgba(0, 207, 234, 0.38);
-      --border-glow-blue: rgba(59, 130, 246, 0.38);
-      --border-glow-purple: rgba(139, 92, 246, 0.38);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-glow-purple: rgba(139, 92, 246, 0.48);
+      --border-glow-lavender: rgba(192, 132, 252, 0.55);
 
-      --gradient-cyan-blue: linear-gradient(115deg, #00CFEA 0%, #3B82F6 100%);
-      --gradient-tri: linear-gradient(125deg, #00CFEA 0%, #3B82F6 55%, #8B5CF6 100%);
+      --gradient-purple: linear-gradient(120deg, #6D28D9 0%, #8B5CF6 55%, #C084FC 100%);
+      --gradient-white-purple: linear-gradient(115deg, #FFFFFF 0%, #C084FC 55%, #8B5CF6 100%);
     }
 
     * {
@@ -62,8 +72,8 @@ html
     }
 
     ::selection {
-      background: rgba(0, 207, 234, 0.25);
-      color: var(--text-primary);
+      background: rgba(139, 92, 246, 0.35);
+      color: var(--color-white);
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -80,7 +90,7 @@ html
     input:focus-visible,
     textarea:focus-visible,
     select:focus-visible {
-      outline: 2px solid var(--brand-cyan);
+      outline: 2px solid var(--brand-purple-light);
       outline-offset: 2px;
     }
 
@@ -91,29 +101,29 @@ html
       z-index: 3;
     }
 
-    .text-gradient-cb {
-      background: var(--gradient-cyan-blue);
+    .text-gradient-wp {
+      background: var(--gradient-white-purple);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       display: inline-block;
     }
 
-    /* Scroll Hairline */
+    /* Scroll Progress Hairline */
     #scrollProgress {
       position: fixed;
       top: 0;
       left: 0;
       height: 2px;
       width: 0%;
-      background: var(--gradient-tri);
+      background: var(--gradient-white-purple);
       z-index: 1000;
-      box-shadow: 0 0 12px rgba(0, 207, 234, 0.45);
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
       transition: width 0.08s linear;
     }
 
     /* ==========================================================================
-       2. SPACE BACKGROUND & PARTICLE FIELD
+       2. SPACE BACKGROUND & PARTICLE FIELD (BLACK + PURPLE + WHITE)
        ========================================================================== */
     .space-background {
       position: fixed;
@@ -128,28 +138,27 @@ html
       position: absolute;
       inset: -12%;
       background:
-        radial-gradient(ellipse 46% 42% at 72% 38%, rgba(0, 207, 234, 0.11) 0%, rgba(59, 130, 246, 0.06) 42%, transparent 74%),
-        radial-gradient(ellipse 52% 48% at 18% 22%, rgba(59, 130, 246, 0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 48% 55% at 92% 78%, rgba(139, 92, 246, 0.08) 0%, transparent 72%),
-        radial-gradient(ellipse 45% 45% at 6% 85%, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+        radial-gradient(ellipse 46% 42% at 72% 38%, rgba(139, 92, 246, 0.14) 0%, rgba(109, 40, 217, 0.07) 45%, transparent 74%),
+        radial-gradient(ellipse 52% 48% at 18% 22%, rgba(192, 132, 252, 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 48% 55% at 92% 78%, rgba(139, 92, 246, 0.09) 0%, transparent 72%),
+        radial-gradient(ellipse 45% 45% at 6% 85%, rgba(109, 40, 217, 0.08) 0%, transparent 70%);
       animation: atmosphereBreathe 16s ease-in-out infinite alternate;
       transition: opacity 0.8s ease;
       will-change: transform, opacity;
     }
 
-    /* Dynamic scroll-shifted atmospheric glow overlay */
     .space-scroll-glow {
       position: absolute;
       inset: 0;
-      opacity: 0.7;
+      opacity: 0.75;
       transition: background 0.9s ease;
-      background: radial-gradient(circle 650px at 72% 38%, rgba(0, 207, 234, 0.06), transparent 72%);
+      background: radial-gradient(circle 650px at 72% 38%, rgba(139, 92, 246, 0.08), transparent 72%);
     }
 
     .space-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 42%, transparent 46%, rgba(7, 8, 13, 0.68) 88%, rgba(7, 8, 13, 0.97) 100%);
+      background: radial-gradient(circle at 50% 42%, transparent 45%, rgba(5, 3, 8, 0.72) 86%, rgba(0, 0, 0, 0.98) 100%);
     }
 
     #particleFieldCanvas {
@@ -193,18 +202,18 @@ html
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       box-shadow:
-        0 18px 45px rgba(7, 8, 13, 0.74),
-        inset 0 1px 0 rgba(245, 245, 247, 0.06);
+        0 18px 45px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
       max-width: 960px;
       transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .floating-capsule.scrolled {
-      background: rgba(7, 8, 13, 0.88);
-      border-color: rgba(0, 207, 234, 0.2);
+      background: rgba(5, 3, 8, 0.9);
+      border-color: rgba(139, 92, 246, 0.3);
       box-shadow:
-        0 20px 55px rgba(7, 8, 13, 0.88),
-        0 0 28px rgba(59, 130, 246, 0.09);
+        0 20px 55px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(139, 92, 246, 0.14);
     }
 
     .brand-logo {
@@ -215,7 +224,7 @@ html
       font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text-primary);
+      color: var(--color-white);
       white-space: nowrap;
     }
 
@@ -223,18 +232,18 @@ html
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(0, 207, 234, 0.18), rgba(139, 92, 246, 0.25));
-      border: 1px solid rgba(0, 207, 234, 0.45);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(109, 40, 217, 0.45));
+      border: 1px solid rgba(192, 132, 252, 0.55);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 10.5px;
       font-weight: 700;
-      color: var(--brand-cyan);
-      box-shadow: 0 0 16px rgba(0, 207, 234, 0.2);
+      color: var(--color-white);
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
     }
 
-    .brand-logo span.dot { color: var(--brand-cyan); }
+    .brand-logo span.dot { color: var(--brand-purple-light); }
 
     .capsule-links {
       display: flex;
@@ -255,12 +264,12 @@ html
 
     .capsule-links a:hover,
     .capsule-links a.active {
-      color: var(--text-primary);
-      background: rgba(245, 245, 247, 0.06);
+      color: var(--color-white);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .capsule-links a.active {
-      box-shadow: inset 0 0 0 1px rgba(0, 207, 234, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.35);
     }
 
     .capsule-actions {
@@ -273,7 +282,7 @@ html
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(20, 23, 34, 0.78);
+      background: rgba(18, 13, 29, 0.85);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       cursor: pointer;
@@ -285,8 +294,8 @@ html
       transition: border-color 0.25s ease, color 0.25s ease;
     }
     .capsule-cms-btn:hover {
-      border-color: var(--border-glow-cyan);
-      color: var(--brand-cyan);
+      border-color: var(--border-glow-purple);
+      color: var(--brand-purple-light);
     }
 
     .inbox-count-dot {
@@ -296,8 +305,8 @@ html
       min-width: 15px;
       height: 15px;
       border-radius: 9999px;
-      background: var(--brand-cyan);
-      color: var(--bg-base);
+      background: var(--brand-purple);
+      color: var(--color-white);
       font-size: 9px;
       font-weight: 700;
       display: none;
@@ -312,18 +321,18 @@ html
       gap: 7px;
       padding: 8px 17px;
       border-radius: 9999px;
-      background: var(--gradient-cyan-blue);
-      color: var(--bg-base);
+      background: var(--gradient-purple);
+      color: var(--color-white);
       font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
-      box-shadow: 0 0 22px rgba(0, 207, 234, 0.28);
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.35);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .capsule-cta:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 30px rgba(0, 207, 234, 0.48);
+      box-shadow: 0 0 30px rgba(192, 132, 252, 0.55);
     }
 
     .mobile-menu-btn {
@@ -331,9 +340,9 @@ html
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(20, 23, 34, 0.8);
+      background: rgba(18, 13, 29, 0.85);
       border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      color: var(--color-white);
       cursor: pointer;
       align-items: center;
       justify-content: center;
@@ -347,12 +356,12 @@ html
       left: 50%;
       transform: translateX(-50%);
       width: min(360px, 90%);
-      background: rgba(16, 18, 26, 0.94);
-      border: 1px solid var(--border-subtle);
+      background: rgba(11, 7, 18, 0.96);
+      border: 1px solid var(--border-glow-purple);
       border-radius: 22px;
       padding: 18px;
       backdrop-filter: blur(24px);
-      box-shadow: 0 24px 60px rgba(7, 8, 13, 0.9);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
       z-index: 99;
       flex-direction: column;
       gap: 6px;
@@ -366,8 +375,8 @@ html
       transition: background-color 0.2s, color 0.2s;
     }
     .mobile-drawer a:hover {
-      background: rgba(245, 245, 247, 0.06);
-      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--color-white);
     }
 
     /* ==========================================================================
@@ -388,25 +397,25 @@ html
     }
 
     .btn-primary {
-      background: var(--gradient-cyan-blue);
-      color: var(--bg-base);
+      background: var(--gradient-purple);
+      color: var(--color-white);
       font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0, 207, 234, 0.22);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 38px rgba(0, 207, 234, 0.4);
+      box-shadow: 0 14px 38px rgba(192, 132, 252, 0.48);
     }
 
     .btn-secondary {
-      background: rgba(20, 23, 34, 0.65);
+      background: rgba(18, 13, 29, 0.72);
       border-color: var(--border-subtle);
-      color: var(--text-primary);
+      color: var(--color-white);
       backdrop-filter: blur(14px);
     }
     .btn-secondary:hover {
-      background: rgba(20, 23, 34, 0.92);
-      border-color: var(--border-glow-cyan);
+      background: rgba(18, 13, 29, 0.95);
+      border-color: var(--border-glow-lavender);
       transform: translateY(-2px);
     }
 
@@ -448,12 +457,12 @@ html
       gap: 10px;
       padding: 6px 14px;
       border-radius: 9999px;
-      background: rgba(20, 23, 34, 0.68);
-      border: 1px solid rgba(0, 207, 234, 0.24);
+      background: rgba(18, 13, 29, 0.75);
+      border: 1px solid rgba(192, 132, 252, 0.32);
       font-family: 'Fira Code', monospace;
       font-size: 10.5px;
       letter-spacing: 0.16em;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       text-transform: uppercase;
       margin-bottom: 26px;
     }
@@ -462,8 +471,8 @@ html
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--brand-cyan);
-      box-shadow: 0 0 10px var(--brand-cyan);
+      background: var(--color-white);
+      box-shadow: 0 0 10px var(--brand-purple-light);
       animation: pulseSoft 2.6s ease-in-out infinite;
     }
 
@@ -494,7 +503,7 @@ html
       gap: 14px;
     }
 
-    /* RIGHT SIDE: HOLOGRAPHIC CREATIVE ENTITY */
+    /* RIGHT SIDE: HOLOGRAPHIC CREATIVE ENTITY (WHITE + PURPLE) */
     .holo-stage {
       position: relative;
       height: 510px;
@@ -510,8 +519,8 @@ html
       width: 440px;
       height: 440px;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 45%, rgba(0, 207, 234, 0.22) 0%, rgba(59, 130, 246, 0.14) 36%, rgba(139, 92, 246, 0.06) 62%, transparent 76%);
-      filter: blur(28px);
+      background: radial-gradient(circle at 50% 45%, rgba(192, 132, 252, 0.24) 0%, rgba(139, 92, 246, 0.15) 36%, rgba(109, 40, 217, 0.08) 62%, transparent 76%);
+      filter: blur(30px);
       animation: spotlightPulse 7s ease-in-out infinite alternate;
     }
 
@@ -559,7 +568,7 @@ html
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 0 24px rgba(0, 207, 234, 0.22));
+      filter: drop-shadow(0 0 26px rgba(139, 92, 246, 0.3));
       position: relative;
       z-index: 2;
     }
@@ -587,7 +596,7 @@ html
 
     @keyframes trailFlow {
       0% { stroke-dashoffset: 240; opacity: 0.15; }
-      50% { opacity: 0.72; }
+      50% { opacity: 0.78; }
       100% { stroke-dashoffset: -240; opacity: 0.15; }
     }
 
@@ -600,9 +609,9 @@ html
       z-index: 2;
     }
 
-    .section-atm-cyan::before,
-    .section-atm-blue::before,
-    .section-atm-purple::before {
+    .section-atm-purple::before,
+    .section-atm-lavender::before,
+    .section-atm-deep::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -610,18 +619,18 @@ html
       z-index: 0;
     }
 
-    .section-atm-cyan::before {
-      background: radial-gradient(ellipse 60% 45% at 20% 25%, rgba(0, 207, 234, 0.045) 0%, transparent 72%);
-    }
-    .section-atm-blue::before {
-      background: radial-gradient(ellipse 65% 48% at 82% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 74%);
-    }
     .section-atm-purple::before {
-      background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(139, 92, 246, 0.055) 0%, transparent 74%);
+      background: radial-gradient(ellipse 60% 45% at 20% 25%, rgba(139, 92, 246, 0.06) 0%, transparent 72%);
+    }
+    .section-atm-lavender::before {
+      background: radial-gradient(ellipse 65% 48% at 82% 30%, rgba(192, 132, 252, 0.05) 0%, transparent 74%);
+    }
+    .section-atm-deep::before {
+      background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(109, 40, 217, 0.07) 0%, transparent 74%);
     }
 
     .section-surface {
-      background: linear-gradient(180deg, rgba(16, 18, 26, 0.45) 0%, rgba(7, 8, 13, 0.25) 100%);
+      background: linear-gradient(180deg, rgba(11, 7, 18, 0.55) 0%, rgba(5, 3, 8, 0.3) 100%);
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -639,7 +648,7 @@ html
       font-size: 11px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -696,22 +705,22 @@ html
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 85% 15%, rgba(0, 207, 234, 0.08), transparent 55%);
+      background: radial-gradient(circle at 85% 15%, rgba(192, 132, 252, 0.08), transparent 55%);
       pointer-events: none;
     }
 
     .featured-card:hover {
       transform: translateY(-6px);
-      border-color: var(--border-glow-cyan);
-      box-shadow: 0 24px 55px rgba(7, 8, 13, 0.85), 0 0 30px rgba(0, 207, 234, 0.12);
+      border-color: var(--border-glow-lavender);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.88), 0 0 32px rgba(139, 92, 246, 0.16);
     }
 
     .featured-stage {
       height: 150px;
       border-radius: 14px;
       background:
-        radial-gradient(circle at 30% 30%, rgba(0, 207, 234, 0.14), transparent 60%),
-        radial-gradient(circle at 80% 75%, rgba(139, 92, 246, 0.15), transparent 60%),
+        radial-gradient(circle at 30% 30%, rgba(192, 132, 252, 0.14), transparent 60%),
+        radial-gradient(circle at 80% 75%, rgba(109, 40, 217, 0.2), transparent 60%),
         var(--bg-secondary);
       border: 1px solid var(--border-subtle);
       display: flex;
@@ -726,8 +735,8 @@ html
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(245, 245, 247, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(245, 245, 247, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 24px 24px;
     }
 
@@ -739,13 +748,14 @@ html
       gap: 10px;
       padding: 10px 16px;
       border-radius: 12px;
-      background: rgba(7, 8, 13, 0.78);
-      border: 1px solid rgba(0, 207, 234, 0.35);
-      box-shadow: 0 10px 28px rgba(7, 8, 13, 0.65);
+      background: rgba(5, 3, 8, 0.85);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 14px;
       letter-spacing: 0.04em;
+      color: var(--color-white);
     }
 
     .holo-app-tag {
@@ -753,15 +763,15 @@ html
       font-size: 11px;
       padding: 3px 8px;
       border-radius: 6px;
-      background: var(--gradient-cyan-blue);
-      color: var(--bg-base);
+      background: var(--gradient-purple);
+      color: var(--color-white);
       font-weight: 700;
     }
 
     .featured-cat {
       font-family: 'Fira Code', monospace;
       font-size: 11px;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       margin-bottom: 6px;
     }
 
@@ -780,19 +790,19 @@ html
     .featured-price {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      color: var(--text-primary);
+      color: var(--color-white);
     }
 
     .featured-link {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       font-weight: 600;
       font-size: 12.5px;
-      transition: gap 0.25s ease;
+      transition: gap 0.25s ease, color 0.25s ease;
     }
-    .featured-link:hover { gap: 11px; }
+    .featured-link:hover { gap: 11px; color: var(--color-white); }
 
     /* ==========================================================================
        8. PROJECT GALLERY
@@ -824,15 +834,15 @@ html
       transition: all 0.25s ease;
     }
     .filter-btn:hover {
-      border-color: var(--border-glow-cyan);
-      color: var(--text-primary);
+      border-color: var(--border-glow-purple);
+      color: var(--color-white);
     }
     .filter-btn.active {
-      background: var(--gradient-cyan-blue);
+      background: var(--gradient-purple);
       border-color: transparent;
-      color: var(--bg-base);
+      color: var(--color-white);
       font-weight: 700;
-      box-shadow: 0 0 22px rgba(0, 207, 234, 0.24);
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.3);
     }
 
     .search-field {
@@ -853,12 +863,12 @@ html
       border: 1px solid var(--border-subtle);
       border-radius: 9999px;
       padding: 9px 18px 9px 38px;
-      color: var(--text-primary);
+      color: var(--color-white);
       font-size: 13px;
       outline: none;
       transition: border-color 0.25s ease;
     }
-    .search-field input:focus { border-color: var(--border-glow-cyan); }
+    .search-field input:focus { border-color: var(--border-glow-lavender); }
 
     .gallery-grid {
       display: grid;
@@ -879,16 +889,16 @@ html
 
     .showcase-card:hover {
       transform: translateY(-6px);
-      border-color: var(--border-glow-blue);
-      box-shadow: 0 22px 50px rgba(7, 8, 13, 0.88), 0 0 26px rgba(59, 130, 246, 0.14);
+      border-color: var(--border-glow-lavender);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9), 0 0 28px rgba(139, 92, 246, 0.18);
     }
 
     .showcase-visual {
       aspect-ratio: 16 / 10;
       position: relative;
       background:
-        radial-gradient(circle at 25% 25%, rgba(0, 207, 234, 0.14), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.16), transparent 55%),
+        radial-gradient(circle at 25% 25%, rgba(192, 132, 252, 0.14), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(109, 40, 217, 0.22), transparent 55%),
         var(--bg-secondary);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
@@ -902,8 +912,8 @@ html
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(245, 245, 247, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(245, 245, 247, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 20px 20px;
     }
 
@@ -926,12 +936,12 @@ html
       gap: 8px;
       padding: 8px 14px;
       border-radius: 10px;
-      background: rgba(7, 8, 13, 0.82);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(5, 3, 8, 0.86);
+      border: 1px solid rgba(139, 92, 246, 0.42);
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 13px;
-      color: var(--text-primary);
+      color: var(--color-white);
       transition: transform 0.35s ease;
     }
     .showcase-card:hover .showcase-chip { transform: scale(1.04); }
@@ -941,13 +951,13 @@ html
       font-size: 10px;
       padding: 2px 7px;
       border-radius: 5px;
-      background: var(--gradient-cyan-blue);
-      color: var(--bg-base);
+      background: var(--gradient-purple);
+      color: var(--color-white);
       font-weight: 700;
     }
     .showcase-app-badge.ai {
-      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
-      color: var(--text-primary);
+      background: var(--color-white);
+      color: var(--bg-base);
     }
 
     .showcase-top-tags {
@@ -968,14 +978,14 @@ html
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 9999px;
-      background: rgba(7, 8, 13, 0.8);
+      background: rgba(5, 3, 8, 0.85);
       border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      color: var(--color-white);
       backdrop-filter: blur(8px);
     }
     .s-tag.highlight {
-      border-color: rgba(0, 207, 234, 0.4);
-      color: var(--brand-cyan);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: var(--brand-purple-light);
     }
 
     .showcase-body {
@@ -988,7 +998,7 @@ html
     .showcase-cat {
       font-family: 'Fira Code', monospace;
       font-size: 10.5px;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       margin-bottom: 6px;
     }
 
@@ -1019,7 +1029,7 @@ html
       font-family: 'Space Grotesk', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: var(--color-white);
     }
     .showcase-price .old {
       font-size: 11px;
@@ -1035,16 +1045,16 @@ html
       border-radius: 9999px;
       font-size: 12px;
       font-weight: 600;
-      background: rgba(0, 207, 234, 0.12);
-      border: 1px solid rgba(0, 207, 234, 0.35);
-      color: var(--brand-cyan);
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: var(--color-white);
       cursor: pointer;
       transition: all 0.25s ease;
     }
     .showcase-btn:hover {
-      background: var(--gradient-cyan-blue);
+      background: var(--gradient-purple);
       border-color: transparent;
-      color: var(--bg-base);
+      color: var(--color-white);
     }
 
     /* ==========================================================================
@@ -1070,7 +1080,7 @@ html
     .service-card:hover {
       transform: translateY(-5px);
       border-color: var(--border-glow-purple);
-      box-shadow: 0 20px 50px rgba(7, 8, 13, 0.8), 0 0 24px rgba(139, 92, 246, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 24px rgba(139, 92, 246, 0.16);
     }
 
     .service-head {
@@ -1088,12 +1098,12 @@ html
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--brand-cyan);
-      box-shadow: 0 0 12px var(--brand-cyan);
-    }
-    .service-orb.purple {
-      background: var(--brand-purple);
+      background: var(--brand-purple-light);
       box-shadow: 0 0 12px var(--brand-purple);
+    }
+    .service-orb.white {
+      background: var(--color-white);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
     }
 
     .service-card h3 { font-size: 19.5px; margin-bottom: 10px; }
@@ -1114,7 +1124,7 @@ html
       align-items: center;
       gap: 8px;
     }
-    .service-list i { color: var(--brand-cyan); font-size: 11px; }
+    .service-list i { color: var(--brand-purple-light); font-size: 11px; }
 
     /* ABOUT */
     .about-grid {
@@ -1139,14 +1149,14 @@ html
     }
 
     .pillar-box {
-      background: rgba(16, 18, 26, 0.85);
+      background: rgba(11, 7, 18, 0.88);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 20px;
       transition: border-color 0.25s ease;
     }
-    .pillar-box:hover { border-color: var(--border-glow-cyan); }
-    .pillar-box i { color: var(--brand-cyan); font-size: 16px; margin-bottom: 10px; }
+    .pillar-box:hover { border-color: var(--border-glow-purple); }
+    .pillar-box i { color: var(--brand-purple-light); font-size: 16px; margin-bottom: 10px; }
     .pillar-box h4 { font-size: 15px; margin-bottom: 6px; }
     .pillar-box p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
 
@@ -1166,14 +1176,14 @@ html
       transition: border-color 0.3s ease, transform 0.3s ease;
     }
     .process-card:hover {
-      border-color: var(--border-glow-blue);
+      border-color: var(--border-glow-lavender);
       transform: translateY(-4px);
     }
     .process-step {
       font-family: 'Fira Code', monospace;
       font-size: 11px;
       font-weight: 700;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       margin-bottom: 12px;
     }
     .process-card h4 { font-size: 18px; margin-bottom: 10px; }
@@ -1194,13 +1204,13 @@ html
       backdrop-filter: blur(16px);
       transition: border-color 0.25s ease;
     }
-    .faq-item.active { border-color: var(--border-glow-cyan); }
+    .faq-item.active { border-color: var(--border-glow-purple); }
 
     .faq-question {
       width: 100%;
       background: none;
       border: 0;
-      color: var(--text-primary);
+      color: var(--color-white);
       padding: 20px 24px;
       display: flex;
       justify-content: space-between;
@@ -1212,7 +1222,7 @@ html
       gap: 16px;
     }
     .faq-question i {
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       font-size: 12px;
       transition: transform 0.3s ease;
       flex-shrink: 0;
@@ -1237,8 +1247,8 @@ html
       font-size: 12.5px;
       padding: 2px 6px;
       border-radius: 5px;
-      background: rgba(0, 207, 234, 0.12);
-      color: var(--brand-cyan);
+      background: rgba(139, 92, 246, 0.18);
+      color: var(--brand-purple-light);
     }
 
     /* ==========================================================================
@@ -1246,7 +1256,7 @@ html
        ========================================================================== */
     .contact-shell {
       background:
-        radial-gradient(ellipse 65% 55% at 50% 0%, rgba(0, 207, 234, 0.1), rgba(59, 130, 246, 0.05) 55%, transparent 75%),
+        radial-gradient(ellipse 65% 55% at 50% 0%, rgba(139, 92, 246, 0.14), rgba(109, 40, 217, 0.06) 55%, transparent 75%),
         var(--glass-card);
       border: 1px solid var(--border-subtle);
       border-radius: 26px;
@@ -1292,7 +1302,7 @@ html
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
     .channel-item:hover {
-      border-color: var(--border-glow-cyan);
+      border-color: var(--border-glow-purple);
       transform: translateX(4px);
     }
     .channel-left { display: flex; align-items: center; gap: 14px; }
@@ -1300,15 +1310,15 @@ html
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: rgba(0, 207, 234, 0.1);
-      border: 1px solid rgba(0, 207, 234, 0.25);
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       font-size: 14px;
     }
-    .channel-title { font-size: 13.5px; font-weight: 600; }
+    .channel-title { font-size: 13.5px; font-weight: 600; color: var(--color-white); }
     .channel-sub { font-family: 'Fira Code', monospace; font-size: 11.5px; color: var(--text-secondary); }
 
     .dispatch-panel {
@@ -1335,12 +1345,12 @@ html
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 12px 15px;
-      color: var(--text-primary);
+      color: var(--color-white);
       font-size: 13.5px;
       outline: none;
       transition: border-color 0.25s ease;
     }
-    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--brand-cyan); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--brand-purple-light); }
     .form-textarea { resize: vertical; min-height: 92px; }
 
     /* ==========================================================================
@@ -1349,7 +1359,7 @@ html
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 42px 0;
-      background: rgba(7, 8, 13, 0.9);
+      background: rgba(5, 3, 8, 0.94);
       position: relative;
       z-index: 2;
     }
@@ -1375,11 +1385,11 @@ html
       font-size: 13px;
       color: var(--text-secondary);
     }
-    .footer-nav a:hover, .footer-nav button:hover { color: var(--brand-cyan); }
+    .footer-nav a:hover, .footer-nav button:hover { color: var(--color-white); }
     .footer-nav button {
       background: none;
       border: 0;
-      color: var(--brand-cyan);
+      color: var(--brand-purple-light);
       cursor: pointer;
       font-size: 13px;
     }
@@ -1393,7 +1403,7 @@ html
       border-radius: 50%;
       background: var(--glass-card);
       border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      color: var(--color-white);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1406,8 +1416,8 @@ html
     }
     #backToTop.show { opacity: 1; visibility: visible; }
     #backToTop:hover {
-      border-color: var(--brand-cyan);
-      color: var(--brand-cyan);
+      border-color: var(--brand-purple-light);
+      color: var(--brand-purple-light);
       transform: translateY(-3px);
     }
 
@@ -1415,7 +1425,7 @@ html
     .admin-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 8, 13, 0.86);
+      background: rgba(5, 3, 8, 0.88);
       backdrop-filter: blur(18px);
       z-index: 10000;
       display: none;
@@ -1427,14 +1437,14 @@ html
 
     .admin-dashboard {
       background: var(--bg-card);
-      border: 1px solid var(--border-glow-cyan);
+      border: 1px solid var(--border-glow-purple);
       border-radius: 22px;
       width: min(960px, 96%);
       max-height: 90vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 30px 80px rgba(7, 8, 13, 0.95);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.96);
     }
 
     .admin-nav {
@@ -1460,8 +1470,8 @@ html
       transition: all 0.2s ease;
     }
     .admin-tab-btn.active {
-      background: var(--gradient-cyan-blue);
-      color: var(--bg-base);
+      background: var(--gradient-purple);
+      color: var(--color-white);
     }
 
     .admin-body { padding: 28px; overflow-y: auto; flex: 1; }
@@ -1494,8 +1504,8 @@ html
       left: 50%;
       transform: translateX(-50%) translateY(90px);
       background: var(--bg-card);
-      border: 1px solid var(--border-glow-cyan);
-      color: var(--text-primary);
+      border: 1px solid var(--border-glow-lavender);
+      color: var(--color-white);
       padding: 12px 24px;
       border-radius: 9999px;
       font-size: 13px;
@@ -1503,7 +1513,7 @@ html
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 18px 45px rgba(7, 8, 13, 0.9);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92);
       opacity: 0;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 10001;
@@ -1619,7 +1629,7 @@ html
     <a href="#services">Services</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a href="#contact" style="color: var(--brand-cyan); font-weight: 700;">Let's Talk →</a>
+    <a href="#contact" style="color: var(--brand-purple-light); font-weight: 700;">Let's Talk →</a>
   </div>
 
   <main>
@@ -1638,7 +1648,7 @@ html
 
             <h1 class="hero-title hero-stagger d2">
               Creativity That Lives<br>
-              <span class="text-gradient-cb">Beyond The Screen.</span>
+              <span class="text-gradient-wp">Beyond The Screen.</span>
             </h1>
 
             <p class="hero-copy hero-stagger d3">
@@ -1655,7 +1665,7 @@ html
             </div>
           </div>
 
-          <!-- RIGHT: Holographic Creative Entity -->
+          <!-- RIGHT: Holographic Creative Entity (White + Purple + Black) -->
           <div class="holo-stage" id="holographicHero" aria-hidden="true">
             <div class="holo-spotlight"></div>
 
@@ -1667,28 +1677,29 @@ html
                 <svg class="holo-svg" viewBox="0 0 360 460" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <linearGradient id="holoBodyFill" x1="180" y1="38" x2="180" y2="430" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0.30"/>
-                      <stop offset="42%" stop-color="#3B82F6" stop-opacity="0.16"/>
-                      <stop offset="82%" stop-color="#8B5CF6" stop-opacity="0.06"/>
-                      <stop offset="100%" stop-color="#07080D" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+                      <stop offset="32%" stop-color="#C084FC" stop-opacity="0.24"/>
+                      <stop offset="72%" stop-color="#8B5CF6" stop-opacity="0.12"/>
+                      <stop offset="100%" stop-color="#050308" stop-opacity="0"/>
                     </linearGradient>
 
                     <radialGradient id="holoCoreGlow" cx="50%" cy="34%" r="48%">
-                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0.45"/>
-                      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.18"/>
-                      <stop offset="100%" stop-color="#07080D" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+                      <stop offset="35%" stop-color="#C084FC" stop-opacity="0.32"/>
+                      <stop offset="68%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+                      <stop offset="100%" stop-color="#050308" stop-opacity="0"/>
                     </radialGradient>
 
                     <linearGradient id="holoContourStroke" x1="80" y1="40" x2="280" y2="410" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0.92"/>
-                      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.65"/>
-                      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.15"/>
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                      <stop offset="45%" stop-color="#C084FC" stop-opacity="0.82"/>
+                      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.2"/>
                     </linearGradient>
 
                     <linearGradient id="holoTrailGrad" x1="40" y1="120" x2="320" y2="360" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#00CFEA" stop-opacity="0"/>
-                      <stop offset="50%" stop-color="#00CFEA" stop-opacity="0.85"/>
-                      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+                      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
                     </linearGradient>
 
                     <filter id="holoBlurSoft" x="-30%" y="-30%" width="160%" height="160%">
@@ -1699,9 +1710,9 @@ html
                     </filter>
 
                     <linearGradient id="fadeMaskGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#F5F5F7" stop-opacity="1"/>
-                      <stop offset="72%" stop-color="#F5F5F7" stop-opacity="0.9"/>
-                      <stop offset="100%" stop-color="#F5F5F7" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                      <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                     </linearGradient>
                     <mask id="bottomFadeMask">
                       <rect x="0" y="0" width="360" height="460" fill="url(#fadeMaskGrad)"/>
@@ -1711,8 +1722,8 @@ html
                   <g mask="url(#bottomFadeMask)">
                     <ellipse class="holo-aura-glow" cx="180" cy="205" rx="112" ry="155" fill="url(#holoCoreGlow)" filter="url(#holoBlurSoft)"/>
 
-                    <ellipse cx="180" cy="128" rx="92" ry="92" stroke="rgba(0,207,234,0.12)" stroke-width="1"/>
-                    <ellipse cx="180" cy="128" rx="124" ry="124" stroke="rgba(59,130,246,0.08)" stroke-width="1" stroke-dasharray="4 8"/>
+                    <ellipse cx="180" cy="128" rx="92" ry="92" stroke="rgba(192,132,252,0.16)" stroke-width="1"/>
+                    <ellipse cx="180" cy="128" rx="124" ry="124" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 8"/>
 
                     <path
                       d="M180 56
@@ -1745,8 +1756,8 @@ html
                          C160 172 165 162 164 151
                          C152 144 138 126 138 103
                          C138 76 155 56 180 56"
-                      stroke="#00CFEA"
-                      stroke-opacity="0.45"
+                      stroke="#C084FC"
+                      stroke-opacity="0.48"
                       stroke-width="2.5"
                       filter="url(#holoBlurFine)"
                     />
@@ -1764,13 +1775,13 @@ html
                          C166 172 172 159 171 144
                          C161 138 149 122 149 104
                          C149 84 162 68 180 68"
-                      stroke="rgba(0, 207, 234, 0.24)"
+                      stroke="rgba(255, 255, 255, 0.24)"
                       stroke-width="1"
                     />
 
-                    <line x1="180" y1="86" x2="180" y2="365" stroke="rgba(0, 207, 234, 0.14)" stroke-width="1" stroke-dasharray="3 6"/>
-                    <ellipse cx="180" cy="245" rx="54" ry="18" stroke="rgba(59, 130, 246, 0.22)" stroke-width="1"/>
-                    <ellipse cx="180" cy="292" rx="68" ry="22" stroke="rgba(139, 92, 246, 0.16)" stroke-width="1"/>
+                    <line x1="180" y1="86" x2="180" y2="365" stroke="rgba(192, 132, 252, 0.16)" stroke-width="1" stroke-dasharray="3 6"/>
+                    <ellipse cx="180" cy="245" rx="54" ry="18" stroke="rgba(192, 132, 252, 0.22)" stroke-width="1"/>
+                    <ellipse cx="180" cy="292" rx="68" ry="22" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1"/>
 
                     <path
                       class="holo-trail"
@@ -1787,8 +1798,8 @@ html
                       stroke-linecap="round"
                     />
 
-                    <circle cx="180" cy="222" r="4" fill="#00CFEA" filter="url(#holoBlurFine)"/>
-                    <circle cx="180" cy="222" r="2" fill="#F5F5F7"/>
+                    <circle cx="180" cy="222" r="4" fill="#C084FC" filter="url(#holoBlurFine)"/>
+                    <circle cx="180" cy="222" r="2" fill="#FFFFFF"/>
                   </g>
                 </svg>
               </div>
@@ -1801,14 +1812,14 @@ html
     <!-- ======================================================================
          SECTION: FEATURED WORK
          ====================================================================== -->
-    <section class="portfolio-section section-surface section-atm-cyan" id="work">
+    <section class="portfolio-section section-surface section-atm-purple" id="work">
       <div class="container">
         <div class="section-header reveal">
           <div>
             <div class="section-kicker">
               <i class="fas fa-sparkles"></i> 01 / FEATURED WORK
             </div>
-            <h2 class="section-heading">Signature <span class="text-gradient-cb">Digital Tools.</span></h2>
+            <h2 class="section-heading">Signature <span class="text-gradient-wp">Digital Tools.</span></h2>
           </div>
           <p class="section-lead">
             Production-ready plugins and automation scripts crafted for After Effects and Illustrator workflows.
@@ -1822,14 +1833,14 @@ html
     <!-- ======================================================================
          COMPONENT: ProjectGallery
          ====================================================================== -->
-    <section class="portfolio-section section-atm-blue" id="gallery">
+    <section class="portfolio-section section-atm-lavender" id="gallery">
       <div class="container">
         <div class="section-header reveal">
           <div>
             <div class="section-kicker">
               <i class="fas fa-cube"></i> 02 / PROJECT GALLERY
             </div>
-            <h2 class="section-heading">Explore The <span class="text-gradient-cb">Collection.</span></h2>
+            <h2 class="section-heading">Explore The <span class="text-gradient-wp">Collection.</span></h2>
           </div>
           <p class="section-lead">
             Filter across After Effects plugins, ExtendScript automations, and Illustrator utilities from Studio Production.
@@ -1857,14 +1868,14 @@ html
     <!-- ======================================================================
          SECTION: SERVICES
          ====================================================================== -->
-    <section class="portfolio-section section-surface section-atm-purple" id="services">
+    <section class="portfolio-section section-surface section-atm-deep" id="services">
       <div class="container">
         <div class="section-header reveal">
           <div>
             <div class="section-kicker">
               <i class="fas fa-sliders"></i> 03 / SERVICES
             </div>
-            <h2 class="section-heading">Creative <span class="text-gradient-cb">Capabilities.</span></h2>
+            <h2 class="section-heading">Creative <span class="text-gradient-wp">Capabilities.</span></h2>
           </div>
           <p class="section-lead">
             Bridging technical code execution with cinematic graphic motion for commercial studios.
@@ -1892,7 +1903,7 @@ html
             <div>
               <div class="service-head">
                 <span class="service-num">02</span>
-                <span class="service-orb purple"></span>
+                <span class="service-orb white"></span>
               </div>
               <h3>Plugin &amp; Script Development</h3>
               <p>Custom ExtendScript routines and automation tools for Adobe AE &amp; AI that turn hours of manual work into one-click scripts.</p>
@@ -1940,7 +1951,7 @@ html
             <div>
               <div class="service-head">
                 <span class="service-num">05</span>
-                <span class="service-orb purple"></span>
+                <span class="service-orb white"></span>
               </div>
               <h3>Web Design &amp; Development</h3>
               <p>Fast, lightweight, aesthetic web surfaces built on modern stacks with zero bloat and smooth interactivity.</p>
@@ -1974,7 +1985,7 @@ html
     <!-- ======================================================================
          SECTION: ABOUT STUDIO PRODUCTION
          ====================================================================== -->
-    <section class="portfolio-section section-atm-cyan" id="about">
+    <section class="portfolio-section section-atm-purple" id="about">
       <div class="container">
         <div class="about-grid">
           <div class="reveal">
@@ -1982,7 +1993,7 @@ html
               <i class="fas fa-compass"></i> 04 / ABOUT STUDIO PRODUCTION
             </div>
             <h2 class="section-heading" style="margin-bottom: 20px;">
-              Built Where <span class="text-gradient-cb">Design &amp; Code</span> Converge.
+              Built Where <span class="text-gradient-wp">Design &amp; Code</span> Converge.
             </h2>
             <p style="color: var(--text-secondary); font-size: 15.5px; line-height: 1.8; margin-bottom: 20px;">
               Studio Production is an independent creative digital studio focused on building practical, high-craft tools and digital experiences for motion designers, graphic artists, and modern creative teams.
@@ -1991,7 +2002,7 @@ html
               Every script, plugin, and interface we release is engineered to run reliably across Windows and macOS inside Adobe Creative Cloud and modern web environments—removing repetitive friction without compromising artistic control.
             </p>
             <a href="https://studioproduction077.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Visit Official Store <i class="fas fa-arrow-up-right-from-square" style="font-size: 11px; color: var(--brand-cyan);"></i>
+              Visit Official Store <i class="fas fa-arrow-up-right-from-square" style="font-size: 11px; color: var(--brand-purple-light);"></i>
             </a>
           </div>
 
@@ -2026,14 +2037,14 @@ html
     <!-- ======================================================================
          SECTION: CREATIVE PROCESS
          ====================================================================== -->
-    <section class="portfolio-section section-surface section-atm-blue" id="process">
+    <section class="portfolio-section section-surface section-atm-lavender" id="process">
       <div class="container">
         <div class="section-header reveal">
           <div>
             <div class="section-kicker">
               <i class="fas fa-code-branch"></i> 05 / CREATIVE PROCESS
             </div>
-            <h2 class="section-heading">The Execution <span class="text-gradient-cb">Pipeline.</span></h2>
+            <h2 class="section-heading">The Execution <span class="text-gradient-wp">Pipeline.</span></h2>
           </div>
           <p class="section-lead">
             A four-stage framework transforming manual production bottlenecks into reliable creative systems.
@@ -2066,16 +2077,16 @@ html
     </section>
 
     <!-- ======================================================================
-         SECTION: FAQ (PRESERVED QUESTIONS)
+         SECTION: FAQ
          ====================================================================== -->
-    <section class="portfolio-section section-atm-cyan" id="faq">
+    <section class="portfolio-section section-atm-purple" id="faq">
       <div class="container">
         <div class="section-header reveal" style="justify-content: center; text-align: center;">
           <div>
             <div class="section-kicker" style="justify-content: center;">
               <i class="fas fa-circle-question"></i> FREQUENTLY ASKED
             </div>
-            <h2 class="section-heading">Got <span class="text-gradient-cb">Questions?</span></h2>
+            <h2 class="section-heading">Got <span class="text-gradient-wp">Questions?</span></h2>
           </div>
         </div>
 
@@ -2126,7 +2137,7 @@ html
     <!-- ======================================================================
          SECTION: CONTACT
          ====================================================================== -->
-    <section class="portfolio-section section-surface section-atm-purple" id="contact">
+    <section class="portfolio-section section-surface section-atm-deep" id="contact">
       <div class="container">
         <div class="contact-shell reveal">
           <div class="contact-split">
@@ -2134,7 +2145,7 @@ html
               <div class="section-kicker">
                 <i class="fas fa-paper-plane"></i> 06 / CONTACT
               </div>
-              <h2>Let's Create Something <span class="text-gradient-cb">Extraordinary.</span></h2>
+              <h2>Let's Create Something <span class="text-gradient-wp">Extraordinary.</span></h2>
               <p>
                 Have a custom script request, workflow bottleneck, or creative project inquiry? Connect with Studio Production directly through verified channels.
               </p>
@@ -2255,7 +2266,7 @@ html
           <button class="admin-tab-btn" onclick="switchAdminTab('tabSettings')">Settings</button>
         </div>
 
-        <button style="background:none; border:none; color:var(--text-primary); cursor:pointer; font-size:18px;" onclick="closeAdminModal()" aria-label="Close Admin Modal">
+        <button style="background:none; border:none; color:var(--color-white); cursor:pointer; font-size:18px;" onclick="closeAdminModal()" aria-label="Close Admin Modal">
           <i class="fas fa-times"></i>
         </button>
       </div>
@@ -2263,7 +2274,7 @@ html
       <div class="admin-body">
         <!-- Auth Screen -->
         <div id="adminAuthScreen" style="max-width: 360px; margin: 36px auto; text-align: center;">
-          <i class="fas fa-lock" style="font-size: 28px; color: var(--brand-cyan); margin-bottom: 14px;"></i>
+          <i class="fas fa-lock" style="font-size: 28px; color: var(--brand-purple-light); margin-bottom: 14px;"></i>
           <h3 style="font-size: 20px; margin-bottom: 8px;">Studio Security Gate</h3>
           <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">
             Enter the studio administrative passcode to access the live CMS:
@@ -2274,7 +2285,7 @@ html
               Authenticate <i class="fas fa-key"></i>
             </button>
           </form>
-          <p id="adminAuthError" style="color: var(--brand-purple); font-size: 12px; margin-top: 12px; display: none;">Invalid Passcode</p>
+          <p id="adminAuthError" style="color: var(--brand-purple-light); font-size: 12px; margin-top: 12px; display: none;">Invalid Passcode</p>
         </div>
 
         <!-- 1. MANAGE PRODUCTS -->
@@ -2290,7 +2301,7 @@ html
           </div>
 
           <div id="newProjectFormContainer" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; margin-bottom: 22px;">
-            <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--brand-cyan);">Add New Store Product</h4>
+            <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--brand-purple-light);">Add New Store Product</h4>
             <form id="newProjectForm" onsubmit="handleSaveNewProject(event)">
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                 <input type="text" id="npTitle" class="form-input" placeholder="Product title" required>
@@ -2386,7 +2397,7 @@ html
 
   <!-- TOAST NOTIFICATION -->
   <div id="toastNotification">
-    <i class="fas fa-check-circle" style="color: var(--brand-cyan);"></i>
+    <i class="fas fa-check-circle" style="color: var(--brand-purple-light);"></i>
     <span id="toastMsg">Operation successful!</span>
   </div>
 
@@ -2394,19 +2405,19 @@ html
        MODULAR JAVASCRIPT ARCHITECTURE
        ======================================================================== -->
   <script>
-    /* 1. SpaceBackground: Atmospheric lighting transitions on scroll */
+    /* 1. SpaceBackground: Purple & White-tinted dark atmospheric transitions */
     class SpaceBackground {
       constructor() {
         this.glowEl = document.getElementById('spaceScrollGlow');
         this.zones = {
-          home: 'radial-gradient(circle 680px at 72% 38%, rgba(0, 207, 234, 0.07), transparent 72%)',
-          work: 'radial-gradient(circle 680px at 24% 35%, rgba(0, 207, 234, 0.06), transparent 72%)',
-          gallery: 'radial-gradient(circle 720px at 78% 40%, rgba(59, 130, 246, 0.065), transparent 74%)',
-          services: 'radial-gradient(circle 720px at 50% 42%, rgba(139, 92, 246, 0.065), transparent 74%)',
-          about: 'radial-gradient(circle 660px at 25% 45%, rgba(0, 207, 234, 0.055), transparent 72%)',
-          process: 'radial-gradient(circle 680px at 75% 40%, rgba(59, 130, 246, 0.06), transparent 72%)',
-          faq: 'radial-gradient(circle 650px at 50% 45%, rgba(0, 207, 234, 0.05), transparent 72%)',
-          contact: 'radial-gradient(circle 740px at 50% 50%, rgba(139, 92, 246, 0.07), transparent 74%)'
+          home: 'radial-gradient(circle 680px at 72% 38%, rgba(139, 92, 246, 0.09), transparent 72%)',
+          work: 'radial-gradient(circle 680px at 24% 35%, rgba(192, 132, 252, 0.07), transparent 72%)',
+          gallery: 'radial-gradient(circle 720px at 78% 40%, rgba(139, 92, 246, 0.08), transparent 74%)',
+          services: 'radial-gradient(circle 720px at 50% 42%, rgba(109, 40, 217, 0.09), transparent 74%)',
+          about: 'radial-gradient(circle 660px at 25% 45%, rgba(192, 132, 252, 0.07), transparent 72%)',
+          process: 'radial-gradient(circle 680px at 75% 40%, rgba(139, 92, 246, 0.08), transparent 72%)',
+          faq: 'radial-gradient(circle 650px at 50% 45%, rgba(192, 132, 252, 0.06), transparent 72%)',
+          contact: 'radial-gradient(circle 740px at 50% 50%, rgba(139, 92, 246, 0.1), transparent 74%)'
         };
       }
 
@@ -2417,7 +2428,7 @@ html
       }
     }
 
-    /* 2. ParticleField: Optimized starfield & atmospheric dust */
+    /* 2. ParticleField: White & Purple starfield + atmospheric dust */
     class ParticleField {
       constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
@@ -2481,10 +2492,9 @@ html
         const dustCount = Math.min(48, Math.max(18, Math.floor(area / 36000)));
 
         const starColors = [
-          'rgba(245, 245, 247,',
-          'rgba(245, 245, 247,',
-          'rgba(0, 207, 234,',
-          'rgba(59, 130, 246,',
+          'rgba(255, 255, 255,',
+          'rgba(255, 255, 255,',
+          'rgba(192, 132, 252,',
           'rgba(139, 92, 246,'
         ];
 
@@ -2504,7 +2514,7 @@ html
         });
 
         this.dust = Array.from({ length: dustCount }, () => {
-          const useCyan = Math.random() > 0.45;
+          const isWhite = Math.random() > 0.6;
           return {
             x: Math.random() * this.width,
             y: Math.random() * this.height,
@@ -2512,7 +2522,7 @@ html
             alpha: 0.08 + Math.random() * 0.16,
             vx: (Math.random() - 0.5) * 0.08,
             vy: -0.04 - Math.random() * 0.07,
-            color: useCyan ? 'rgba(0, 207, 234,' : 'rgba(59, 130, 246,'
+            color: isWhite ? 'rgba(255, 255, 255,' : 'rgba(192, 132, 252,'
           };
         });
       }
@@ -2574,7 +2584,7 @@ html
       }
     }
 
-    /* 3. HolographicHero + HeroTypography: Subtle parallax & particle aura around figure */
+    /* 3. HolographicHero: White & Purple Aura Particles + Parallax */
     class HolographicHero {
       constructor() {
         this.stage = document.getElementById('holographicHero');
@@ -2609,8 +2619,8 @@ html
           r: 0.8 + Math.random() * 1.4,
           vy: -0.18 - Math.random() * 0.25,
           drift: Math.random() * Math.PI * 2,
-          alpha: 0.2 + Math.random() * 0.55,
-          color: Math.random() > 0.35 ? 'rgba(0, 207, 234,' : (Math.random() > 0.5 ? 'rgba(59, 130, 246,' : 'rgba(139, 92, 246,')
+          alpha: 0.22 + Math.random() * 0.55,
+          color: Math.random() > 0.55 ? 'rgba(255, 255, 255,' : (Math.random() > 0.4 ? 'rgba(192, 132, 252,' : 'rgba(139, 92, 246,')
         }));
 
         if (!this.reducedMotion && window.matchMedia('(pointer: fine)').matches) {
@@ -2685,7 +2695,7 @@ html
       }
     }
 
-    /* 4. HeroTypography helper */
+    /* 4. HeroTypography */
     class HeroTypography {
       constructor(elId) {
         this.el = document.getElementById(elId);
@@ -2747,7 +2757,7 @@ html
           this.spaceBg?.setZone(rawId);
 
           const navId = (rawId === 'gallery' || rawId === 'process' || rawId === 'faq')
-            ? (rawId === 'gallery' ? 'work' : (rawId === 'process' ? 'about' : 'about'))
+            ? (rawId === 'gallery' ? 'work' : 'about')
             : rawId;
 
           this.links.forEach(link => {
@@ -2785,7 +2795,7 @@ html
       }
     }
 
-    /* 7. ProjectGallery (Preserved original data + showcase UI) */
+    /* 7. ProjectGallery */
     const STORAGE_KEY = 'sp_projects_v3';
 
     const initialProjects = [
@@ -3274,7 +3284,7 @@ html
         <tr>
           <td><span style="font-family: 'Fira Code', monospace; font-size: 11px;">${inq.date}</span></td>
           <td>${inq.name}</td>
-          <td><a href="mailto:${inq.email}" style="color: var(--brand-cyan);">${inq.email}</a></td>
+          <td><a href="mailto:${inq.email}" style="color: var(--brand-purple-light);">${inq.email}</a></td>
           <td style="max-width: 260px; font-size: 12px; color: var(--text-secondary);">${inq.message}</td>
           <td><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 11px;" onclick="deleteInquiry(${inq.id})">Delete</button></td>
         </tr>
