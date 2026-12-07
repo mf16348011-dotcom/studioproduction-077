@@ -10,7 +10,6 @@
   <meta property="og:description" content="Creative ideas. Powerful design. Innovative digital solutions. We transform imagination into meaningful digital experiences.">
   <title>Studio Production — We Create Digital Experiences That Matter</title>
 
-  <!-- Prevent flash of wrong theme before first paint -->
   <script>
     (function () {
       try {
@@ -257,9 +256,7 @@
     #toastNotification { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(90px); background: var(--bg-elevated); border: 1px solid var(--border-accent); color: var(--text-primary); padding: 12px 24px; border-radius: 9999px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-capsule); opacity: 0; transition: all 0.35s ease; z-index: 10002; }
     #toastNotification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* ==========================================================================
-       PRIVATE OWNER CONTROL PANEL MODAL (PURPLE + BLACK + WHITE)
-       ========================================================================== */
+    /* PRIVATE OWNER CONTROL PANEL OVERLAY */
     .admin-overlay { position: fixed; inset: 0; background: var(--modal-backdrop); backdrop-filter: blur(18px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; }
     .admin-overlay.open { display: flex; }
     .admin-window { width: min(1160px, 98%); height: min(90vh, 840px); background: var(--bg-secondary); border: 1px solid var(--border-accent); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-capsule); }
@@ -367,7 +364,9 @@
               <span id="cmsHeroEyebrow">CREATIVE ENGINEERING &amp; MOTION LAB</span>
             </div>
             <h1 class="hero-title hero-stagger d2" id="cmsHeroHeadline">
-              We Create Digital Experiences <span class="text-gradient-purple">That Matter.</span>
+              We Create Digital<br>
+              Experiences<br>
+              <span class="text-gradient-purple">That Matter.</span>
             </h1>
             <p class="hero-copy hero-stagger d3" id="cmsHeroDesc">
               Creative ideas. Powerful design. Innovative digital solutions. We craft bespoke web systems, motion architectures, and custom tools built with precision.
@@ -576,10 +575,7 @@
     </div>
   </footer>
 
-  <!-- ======================================================================
-       PRIVATE OWNER CONTROL PANEL OVERLAY (Ctrl+Shift+A / Cmd+Shift+A / #admin)
-       Authenticated strictly on the server (/api/admin-auth). No hardcoded keys.
-       ====================================================================== -->
+  <!-- PRIVATE OWNER CONTROL PANEL (Connected to /api/admin-auth/* & /api/admin-*) -->
   <div class="admin-overlay" id="ownerAdminOverlay" role="dialog" aria-modal="true" aria-label="Studio Production Owner Control Panel">
     <div class="admin-window">
       <div class="admin-topbar">
@@ -929,7 +925,7 @@
       }
 
       /* ======================================================================
-         6. PRIVATE OWNER CONTROL PANEL CONTROLLER (/api/admin-*)
+         6. PRIVATE OWNER CONTROL PANEL (/api/admin-auth/* & /api/admin-*)
          ====================================================================== */
       const overlay = document.getElementById('ownerAdminOverlay');
       const loginScreen = document.getElementById('adminLoginScreen');
@@ -943,13 +939,13 @@
         if (opts.method && opts.method !== 'GET' && admState.csrf) headers['X-CSRF-Token'] = admState.csrf;
         const res = await fetch(url, { ...opts, headers, credentials: 'same-origin' });
         const data = await res.json().catch(() => ({}));
-        if (res.status === 401 && !url.includes('/api/admin-auth')) {
+        if (res.status === 401 && !url.includes('/api/admin-auth/')) {
           admState.auth = false;
           admState.csrf = '';
           showAdmLogin();
-          throw new Error('Session expired. Please sign in.');
+          throw new Error(data.error || 'Session expired. Please sign in.');
         }
-        if (!res.ok) throw new Error(data.error || `Backend API error (${res.status})`);
+        if (!res.ok) throw new Error(data.error || `API request failed (${res.status})`);
         return data;
       };
 
@@ -969,7 +965,7 @@
       const openAdminPanel = async () => {
         overlay.classList.add('open');
         try {
-          const d = await admApi('/api/admin-auth');
+          const d = await admApi('/api/admin-auth/session');
           admState.auth = Boolean(d.authenticated);
           admState.csrf = d.csrfToken || '';
           if (admState.auth) showAdmWorkspace('dash');
@@ -1003,7 +999,7 @@
         errBox.classList.remove('show');
         btn.disabled = true;
         try {
-          const d = await admApi('/api/admin-auth', {
+          const d = await admApi('/api/admin-auth/login', {
             method: 'POST',
             body: JSON.stringify({
               email: document.getElementById('admEmail').value.trim(),
@@ -1014,11 +1010,9 @@
           admState.csrf = d.csrfToken;
           document.getElementById('admPassword').value = '';
           showToast('Authenticated as Studio Owner.');
-          showAdmWorkspace('dash');
+          window.location.assign('/admin/dashboard');
         } catch (err) {
-          errBox.textContent = err.message.includes('404') || err.message.includes('Unexpected')
-            ? 'Backend API (/api/admin-auth) not connected on static hosting. Deploy with Netlify Functions + Supabase.'
-            : err.message;
+          errBox.textContent = err.message;
           errBox.classList.add('show');
         } finally {
           btn.disabled = false;
@@ -1026,7 +1020,7 @@
       });
 
       logoutBtn?.addEventListener('click', async () => {
-        await admApi('/api/admin-auth', { method: 'DELETE' }).catch(() => {});
+        await admApi('/api/admin-auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
         admState.auth = false;
         admState.csrf = '';
         showToast('Signed out.');
@@ -1113,14 +1107,14 @@
         }));
         outlet.querySelectorAll('[data-ptog]').forEach((b) => b.addEventListener('click', async () => {
           await admApi('/api/admin-projects', { method: 'PUT', body: JSON.stringify({ id: b.dataset.ptog, quickToggle: true, status: b.dataset.next }) });
-          toast('Publication status updated.');
+          showToast('Publication status updated.');
           loadPublicSite();
           loadAdmProjects();
         }));
         outlet.querySelectorAll('[data-pdel]').forEach((b) => b.addEventListener('click', async () => {
           if (!confirm('Delete this project permanently?')) return;
           await admApi(`/api/admin-projects?id=${encodeURIComponent(b.dataset.pdel)}`, { method: 'DELETE' });
-          toast('Project deleted.');
+          showToast('Project deleted.');
           loadPublicSite();
           loadAdmProjects();
         }));
@@ -1362,9 +1356,9 @@
           </div>`;
         document.getElementById('asPassForm').addEventListener('submit', async (e) => {
           e.preventDefault();
-          await admApi('/api/admin-settings?action=password', { method: 'POST', body: JSON.stringify({ currentPassword: document.getElementById('asCur').value, newPassword: document.getElementById('asNew').value }) });
+          await admApi('/api/admin-auth/change-password', { method: 'POST', body: JSON.stringify({ currentPassword: document.getElementById('asCur').value, newPassword: document.getElementById('asNew').value }) });
           e.target.reset();
-          showToast('Password updated.');
+          showToast('Password updated and other sessions revoked.');
         });
         document.getElementById('asBackup').addEventListener('click', async () => {
           const data = await admApi('/api/admin-settings?action=backup');
