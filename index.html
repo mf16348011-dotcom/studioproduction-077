@@ -239,7 +239,7 @@
     }
 
     /* ==========================================================================
-       4. FLOATING CAPSULE NAVIGATION + THEME SWITCHER
+       4. FLOATING CAPSULE NAVIGATION + THEME SWITCHER (PRIVATE ROUTES EXCLUDED)
        ========================================================================== */
     .floating-nav-wrap {
       position: fixed;
@@ -1176,6 +1176,13 @@
     .channel-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
     .channel-sub { font-family: 'Fira Code', monospace; font-size: 11.5px; color: var(--text-secondary); }
 
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
     .dispatch-panel {
       background: var(--bg-elevated);
       border: 1px solid var(--border-color);
@@ -1391,7 +1398,7 @@
     <div class="studio-scroll-glow" id="studioScrollGlow"></div>
   </div>
 
-  <!-- FLOATING CAPSULE NAVIGATION -->
+  <!-- FLOATING CAPSULE NAVIGATION (PRIVATE ADMIN ROUTES EXCLUDED) -->
   <header class="floating-nav-wrap">
     <nav class="floating-capsule" id="floatingNav" aria-label="Primary Navigation">
       <a href="/" class="brand-logo">
@@ -1444,24 +1451,24 @@
           <div>
             <div class="hero-eyebrow hero-stagger d1">
               <span class="eyebrow-dot"></span>
-              <span>CREATIVE ENGINEERING &amp; MOTION LAB</span>
+              <span id="cmsHeroEyebrow">CREATIVE ENGINEERING &amp; MOTION LAB</span>
             </div>
 
-            <h1 class="hero-title hero-stagger d2">
+            <h1 class="hero-title hero-stagger d2" id="cmsHeroHeadline">
               We Create Digital<br>
               Experiences<br>
               <span class="text-gradient-purple">That Matter.</span>
             </h1>
 
-            <p class="hero-copy hero-stagger d3">
+            <p class="hero-copy hero-stagger d3" id="cmsHeroDesc">
               Creative ideas. Powerful design. Innovative digital solutions. We craft bespoke web systems, motion architectures, and custom tools built with precision.
             </p>
 
             <div class="hero-cta-group hero-stagger d4">
-              <a href="#featured" class="btn btn-primary">
+              <a href="#featured" class="btn btn-primary" id="cmsHeroCta1">
                 Explore Our Work <i class="fas fa-arrow-down" style="font-size: 11.5px;"></i>
               </a>
-              <a href="#contact" class="btn btn-secondary">
+              <a href="#contact" class="btn btn-secondary" id="cmsHeroCta2">
                 Let's Talk <i class="fas fa-arrow-up-right-from-square" style="font-size: 11.5px; color: var(--accent-primary);"></i>
               </a>
             </div>
@@ -1537,7 +1544,7 @@
           </p>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid" id="cmsServicesGrid">
           <article class="service-card reveal">
             <div>
               <div class="service-head"><span class="service-num">01</span><span class="service-orb"></span></div>
@@ -1667,13 +1674,13 @@
             <div class="section-kicker">
               <i class="fas fa-compass"></i> 04 / ABOUT STUDIO
             </div>
-            <h2 class="section-heading" style="margin-bottom: 20px;">
+            <h2 class="section-heading" id="cmsAboutHeading" style="margin-bottom: 20px;">
               Built Where <span class="text-gradient-purple">Design &amp; Code</span> Converge.
             </h2>
-            <p style="color: var(--text-secondary); font-size: 15.5px; line-height: 1.8; margin-bottom: 20px;">
+            <p id="cmsAboutP1" style="color: var(--text-secondary); font-size: 15.5px; line-height: 1.8; margin-bottom: 20px;">
               Studio Production is an independent creative digital studio crafting thoughtful web experiences, custom tools, brand graphics, and motion systems.
             </p>
-            <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8; margin-bottom: 28px;">
+            <p id="cmsAboutP2" style="color: var(--text-secondary); font-size: 15px; line-height: 1.8; margin-bottom: 28px;">
               Every completed project is documented as a detailed case study—highlighting the real challenge, creative solution, development process, and final outcome.
             </p>
             <a href="/projects" class="btn btn-secondary">
@@ -1724,12 +1731,12 @@
               </p>
 
               <div class="contact-actions">
-                <a href="https://wa.me/8801333345207" target="_blank" rel="noopener noreferrer" class="channel-item">
+                <a href="https://wa.me/8801333345207" id="cmsWhatsappLink" target="_blank" rel="noopener noreferrer" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-icon"><i class="fab fa-whatsapp"></i></div>
                     <div>
                       <div class="channel-title">WhatsApp Direct</div>
-                      <div class="channel-sub">+880 1333-345207</div>
+                      <div class="channel-sub" id="cmsWhatsappText">+880 1333-345207</div>
                     </div>
                   </div>
                   <i class="fas fa-arrow-up-right-from-square" style="color: var(--text-muted); font-size: 12px;"></i>
@@ -1740,12 +1747,14 @@
                     <div class="channel-icon"><i class="fas fa-copy"></i></div>
                     <div>
                       <div class="channel-title">Studio Email</div>
-                      <div class="channel-sub">studioproduction077@gmail.com</div>
+                      <div class="channel-sub" id="cmsContactEmail">studioproduction077@gmail.com</div>
                     </div>
                   </div>
                   <i class="fas fa-copy" style="color: var(--text-muted); font-size: 12px;"></i>
                 </div>
               </div>
+
+              <div class="social-row" id="cmsSocialLinks" aria-label="Studio Social Links"></div>
             </div>
 
             <div class="dispatch-panel">
@@ -1806,7 +1815,7 @@
         <span class="brand-mark">SP</span>
         STUDIO<span class="dot">.</span>PRODUCTION
       </a>
-      <p class="footer-copy">&copy; 2026 Studio Production. All rights reserved.</p>
+      <p class="footer-copy" id="cmsFooterText">&copy; 2026 Studio Production. All rights reserved.</p>
       <div class="footer-nav">
         <a href="/">Home</a>
         <a href="/projects">Projects</a>
@@ -1826,6 +1835,8 @@
 
   <script>
     (function () {
+      let currentContactEmail = 'studioproduction077@gmail.com';
+
       const escapeHtml = (str) =>
         String(str ?? '')
           .replace(/&/g, '&amp;')
@@ -1843,6 +1854,13 @@
           }
         } catch (e) {}
         return '';
+      };
+
+      const safeCtaUrl = (url, fallback) => {
+        const s = String(url || '').trim();
+        if (!s) return fallback;
+        if (s.startsWith('#') || s.startsWith('/')) return s;
+        return safeUrl(s) || fallback;
       };
 
       const formatDate = (dateStr) => {
@@ -2034,11 +2052,11 @@
         }
       }
 
-      /* 6. Featured Projects Loader */
+      /* 6. Live CMS Content & Featured Projects Loader (/api/public-site) */
       const renderProjectCard = (project, wide = false) => {
         const slug = encodeURIComponent(project.slug);
         const title = escapeHtml(project.title);
-        const category = escapeHtml(project.category);
+        const category = escapeHtml(project.categories?.name || project.category || 'Case Study');
         const desc = escapeHtml(project.short_description);
         const dateStr = formatDate(project.completion_date);
         const cover = safeUrl(project.cover_image);
@@ -2070,15 +2088,90 @@
       };
 
       const featuredContainer = document.getElementById('featuredProjectsGrid');
-      if (featuredContainer) {
-        (async () => {
-          try {
-            const res = await fetch('/api/projects?featured=true&limit=3');
-            if (!res.ok) throw new Error('Unable to fetch projects');
-            const data = await res.json();
-            const projects = Array.isArray(data.projects) ? data.projects : [];
+      (async () => {
+        try {
+          const res = await fetch('/api/public-site?featured=true&limit=3');
+          if (!res.ok) throw new Error('Unable to fetch public site data');
+          const { content, projects } = await res.json();
 
-            if (projects.length === 0) {
+          if (content) {
+            const setTxt = (id, val) => {
+              const el = document.getElementById(id);
+              if (el && val) el.textContent = val;
+            };
+
+            setTxt('cmsHeroEyebrow', content.hero_eyebrow);
+            setTxt('cmsHeroHeadline', content.hero_headline);
+            setTxt('cmsHeroDesc', content.hero_description);
+            setTxt('cmsAboutHeading', content.about_heading);
+            setTxt('cmsAboutP1', content.about_paragraph_1);
+            setTxt('cmsAboutP2', content.about_paragraph_2);
+            setTxt('cmsFooterText', content.footer_text);
+
+            if (content.contact_email) {
+              currentContactEmail = content.contact_email;
+              setTxt('cmsContactEmail', content.contact_email);
+            }
+
+            if (content.whatsapp_number) {
+              setTxt('cmsWhatsappText', content.whatsapp_number);
+              const digits = String(content.whatsapp_number).replace(/\D+/g, '');
+              const waLink = document.getElementById('cmsWhatsappLink');
+              if (waLink && digits) waLink.setAttribute('href', `https://wa.me/${digits}`);
+            }
+
+            const cta1 = document.getElementById('cmsHeroCta1');
+            if (cta1 && content.hero_primary_cta_text) {
+              cta1.innerHTML = `${escapeHtml(content.hero_primary_cta_text)} <i class="fas fa-arrow-down" style="font-size: 11.5px;"></i>`;
+              cta1.setAttribute('href', safeCtaUrl(content.hero_primary_cta_link, '#featured'));
+            }
+
+            const cta2 = document.getElementById('cmsHeroCta2');
+            if (cta2 && content.hero_secondary_cta_text) {
+              cta2.innerHTML = `${escapeHtml(content.hero_secondary_cta_text)} <i class="fas fa-arrow-up-right-from-square" style="font-size: 11.5px; color: var(--accent-primary);"></i>`;
+              cta2.setAttribute('href', safeCtaUrl(content.hero_secondary_cta_link, '#contact'));
+            }
+
+            const srvGrid = document.getElementById('cmsServicesGrid');
+            if (srvGrid && Array.isArray(content.services) && content.services.length > 0) {
+              srvGrid.innerHTML = content.services.map((s, idx) => `
+                <article class="service-card reveal visible">
+                  <div>
+                    <div class="service-head">
+                      <span class="service-num">${escapeHtml(s.num || String(idx + 1).padStart(2, '0'))}</span>
+                      <span class="service-orb ${idx % 3 === 1 ? 'alt' : ''}"></span>
+                    </div>
+                    <h3>${escapeHtml(s.title)}</h3>
+                    <p>${escapeHtml(s.description)}</p>
+                  </div>
+                  <ul class="service-list">
+                    ${(s.bullets || []).map((b) => `<li><i class="fas fa-check"></i> ${escapeHtml(b)}</li>`).join('')}
+                  </ul>
+                </article>
+              `).join('');
+            }
+
+            const socWrap = document.getElementById('cmsSocialLinks');
+            if (socWrap && content.social_links) {
+              const iconMap = {
+                github: 'fab fa-github',
+                linkedin: 'fab fa-linkedin-in',
+                behance: 'fab fa-behance',
+                dribbble: 'fab fa-dribbble',
+                instagram: 'fab fa-instagram',
+                youtube: 'fab fa-youtube',
+                x: 'fab fa-x-twitter'
+              };
+              socWrap.innerHTML = Object.entries(content.social_links)
+                .filter(([, url]) => safeUrl(url))
+                .map(([k, url]) => `<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="${escapeHtml(k)}"><i class="${iconMap[k] || 'fas fa-link'}"></i></a>`)
+                .join('');
+            }
+          }
+
+          if (featuredContainer) {
+            const list = Array.isArray(projects) ? projects : [];
+            if (list.length === 0) {
               featuredContainer.innerHTML = `
                 <div class="empty-showcase-state">
                   <div class="empty-showcase-inner">
@@ -2091,13 +2184,14 @@
                   </div>
                 </div>
               `;
-              return;
+            } else {
+              featuredContainer.innerHTML = list
+                .map((project, index) => renderProjectCard(project, index === 0 && list.length % 2 === 1))
+                .join('');
             }
-
-            featuredContainer.innerHTML = projects
-              .map((project, index) => renderProjectCard(project, index === 0 && projects.length % 2 === 1))
-              .join('');
-          } catch (e) {
+          }
+        } catch (e) {
+          if (featuredContainer) {
             featuredContainer.innerHTML = `
               <div class="empty-showcase-state">
                 <div class="empty-showcase-inner">
@@ -2108,16 +2202,16 @@
               </div>
             `;
           }
-        })();
-      }
+        }
+      })();
 
       /* 7. Copy Studio Email */
       const copyBtn = document.getElementById('copyEmailBtn');
       if (copyBtn) {
         const copyEmail = () => {
-          navigator.clipboard?.writeText('studioproduction077@gmail.com')
+          navigator.clipboard?.writeText(currentContactEmail)
             .then(() => showToast('Studio email copied to clipboard!'))
-            .catch(() => showToast('Email: studioproduction077@gmail.com'));
+            .catch(() => showToast(`Email: ${currentContactEmail}`));
         };
         copyBtn.addEventListener('click', copyEmail);
         copyBtn.addEventListener('keydown', (e) => {
