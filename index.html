@@ -26,1361 +26,284 @@
     })();
   </script>
 
-  <!-- Fonts: Space Grotesk, DM Sans & Fira Code -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    /* ==========================================================================
-       1. CENTRALIZED BRAND DESIGN TOKENS — PURPLE, BLACK & WHITE ONLY
-       ========================================================================== */
-    :root {
-      --pure-white: #FFFFFF;
-      --pure-black: #000000;
-      --transition-theme: 0.3s ease;
-    }
+    :root { --pure-white: #FFFFFF; --pure-black: #000000; --transition-theme: 0.3s ease; }
 
     html[data-theme="dark"] {
-      --bg-primary: #080808;
-      --bg-secondary: #111111;
-      --bg-card: #171717;
-      --bg-elevated: #202020;
-
-      --accent-primary: #A855F7;
-      --accent-secondary: #7E22CE;
-      --accent-soft: rgba(168, 85, 247, 0.14);
-
-      --text-primary: #FFFFFF;
-      --text-secondary: #B8B8B8;
-      --text-muted: #858585;
-
-      --border-color: rgba(255, 255, 255, 0.10);
-      --border-accent: rgba(168, 85, 247, 0.42);
-
-      --glass-nav: rgba(17, 17, 17, 0.80);
-      --glass-nav-scrolled: rgba(17, 17, 17, 0.95);
-      --glass-drawer: rgba(17, 17, 17, 0.97);
-
-      --shadow-capsule: 0 18px 44px rgba(0, 0, 0, 0.75);
-      --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.6);
+      --bg-primary: #080808; --bg-secondary: #111111; --bg-card: #171717; --bg-elevated: #202020;
+      --accent-primary: #A855F7; --accent-secondary: #7E22CE; --accent-soft: rgba(168, 85, 247, 0.14);
+      --text-primary: #FFFFFF; --text-secondary: #B8B8B8; --text-muted: #858585;
+      --border-color: rgba(255, 255, 255, 0.10); --border-accent: rgba(168, 85, 247, 0.42);
+      --glass-nav: rgba(17, 17, 17, 0.80); --glass-nav-scrolled: rgba(17, 17, 17, 0.95); --glass-drawer: rgba(17, 17, 17, 0.97);
+      --modal-backdrop: rgba(8, 8, 8, 0.88);
+      --shadow-capsule: 0 18px 44px rgba(0, 0, 0, 0.75); --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.6);
       --shadow-card-hover: 0 22px 54px rgba(0, 0, 0, 0.85), 0 0 28px rgba(168, 85, 247, 0.18);
-      --shadow-accent: 0 10px 28px rgba(168, 85, 247, 0.28);
-      --shadow-accent-hover: 0 14px 36px rgba(168, 85, 247, 0.45);
+      --shadow-accent: 0 10px 28px rgba(168, 85, 247, 0.28); --shadow-accent-hover: 0 14px 36px rgba(168, 85, 247, 0.45);
       --shadow-editor: 0 26px 70px rgba(0, 0, 0, 0.85), 0 0 46px rgba(168, 85, 247, 0.22);
-
       --gradient-accent: linear-gradient(125deg, #A855F7 0%, #7E22CE 100%);
       --gradient-purple-text: linear-gradient(120deg, #A855F7 0%, #FFFFFF 140%);
-
-      --bg-grid-line: rgba(168, 85, 247, 0.055);
-      --grid-line: rgba(168, 85, 247, 0.08);
-      --hero-glow-left: rgba(168, 85, 247, 0.11);
-      --hero-glow-right: rgba(126, 34, 206, 0.14);
-      --section-glow-1: rgba(168, 85, 247, 0.07);
-      --section-glow-2: rgba(126, 34, 206, 0.06);
+      --bg-grid-line: rgba(168, 85, 247, 0.055); --grid-line: rgba(168, 85, 247, 0.08);
+      --hero-glow-left: rgba(168, 85, 247, 0.11); --hero-glow-right: rgba(126, 34, 206, 0.14);
+      --section-glow-1: rgba(168, 85, 247, 0.07); --section-glow-2: rgba(126, 34, 206, 0.06);
       --surface-tint: linear-gradient(180deg, rgba(17, 17, 17, 0.72) 0%, rgba(8, 8, 8, 0.35) 100%);
     }
 
     html[data-theme="light"] {
-      --bg-primary: #FFFFFF;
-      --bg-secondary: #F8F7FA;
-      --bg-card: #F3F0F7;
-      --bg-elevated: #FFFFFF;
-
-      --accent-primary: #7E22CE;
-      --accent-secondary: #9333EA;
-      --accent-soft: rgba(126, 34, 206, 0.10);
-
-      --text-primary: #111111;
-      --text-secondary: #555555;
-      --text-muted: #777777;
-
-      --border-color: rgba(0, 0, 0, 0.10);
-      --border-accent: rgba(126, 34, 206, 0.38);
-
-      --glass-nav: rgba(255, 255, 255, 0.88);
-      --glass-nav-scrolled: rgba(255, 255, 255, 0.97);
-      --glass-drawer: rgba(255, 255, 255, 0.98);
-
-      --shadow-capsule: 0 12px 34px rgba(0, 0, 0, 0.08);
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.05);
+      --bg-primary: #FFFFFF; --bg-secondary: #F8F7FA; --bg-card: #F3F0F7; --bg-elevated: #FFFFFF;
+      --accent-primary: #7E22CE; --accent-secondary: #9333EA; --accent-soft: rgba(126, 34, 206, 0.10);
+      --text-primary: #111111; --text-secondary: #555555; --text-muted: #777777;
+      --border-color: rgba(0, 0, 0, 0.10); --border-accent: rgba(126, 34, 206, 0.38);
+      --glass-nav: rgba(255, 255, 255, 0.88); --glass-nav-scrolled: rgba(255, 255, 255, 0.97); --glass-drawer: rgba(255, 255, 255, 0.98);
+      --modal-backdrop: rgba(17, 17, 17, 0.55);
+      --shadow-capsule: 0 12px 34px rgba(0, 0, 0, 0.08); --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.05);
       --shadow-card-hover: 0 18px 40px rgba(126, 34, 206, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
-      --shadow-accent: 0 10px 26px rgba(126, 34, 206, 0.24);
-      --shadow-accent-hover: 0 14px 34px rgba(126, 34, 206, 0.36);
+      --shadow-accent: 0 10px 26px rgba(126, 34, 206, 0.24); --shadow-accent-hover: 0 14px 34px rgba(126, 34, 206, 0.36);
       --shadow-editor: 0 26px 65px rgba(17, 17, 17, 0.16), 0 0 48px rgba(126, 34, 206, 0.16);
-
       --gradient-accent: linear-gradient(125deg, #7E22CE 0%, #9333EA 100%);
       --gradient-purple-text: linear-gradient(120deg, #9333EA 0%, #7E22CE 100%);
-
-      --bg-grid-line: rgba(126, 34, 206, 0.045);
-      --grid-line: rgba(126, 34, 206, 0.07);
-      --hero-glow-left: rgba(147, 51, 234, 0.09);
-      --hero-glow-right: rgba(126, 34, 206, 0.11);
-      --section-glow-1: rgba(126, 34, 206, 0.05);
-      --section-glow-2: rgba(147, 51, 234, 0.04);
+      --bg-grid-line: rgba(126, 34, 206, 0.045); --grid-line: rgba(126, 34, 206, 0.07);
+      --hero-glow-left: rgba(147, 51, 234, 0.09); --hero-glow-right: rgba(126, 34, 206, 0.11);
+      --section-glow-1: rgba(126, 34, 206, 0.05); --section-glow-2: rgba(147, 51, 234, 0.04);
       --surface-tint: linear-gradient(180deg, rgba(248, 247, 250, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%);
     }
 
-    /* ==========================================================================
-       2. BASE & TYPOGRAPHY
-       ========================================================================== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-      position: relative;
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-primary); color: var(--text-primary);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65;
+      overflow-x: hidden; position: relative; -webkit-font-smoothing: antialiased;
       transition: background-color var(--transition-theme), color var(--transition-theme);
     }
-
-    ::selection {
-      background: var(--accent-soft);
-      color: var(--text-primary);
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-    }
-
+    ::selection { background: var(--accent-soft); color: var(--text-primary); }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; color: var(--text-primary); }
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font-family: inherit; }
     img { max-width: 100%; display: block; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+    .container { width: min(1240px, 90%); margin: 0 auto; position: relative; z-index: 3; }
+    .text-gradient-purple { background: var(--gradient-purple-text); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
 
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible,
-    select:focus-visible {
-      outline: 2px solid var(--accent-primary);
-      outline-offset: 2px;
-    }
+    #scrollProgress { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: var(--gradient-accent); z-index: 1000; transition: width 0.08s linear; }
+    .studio-bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-color: var(--bg-primary); overflow: hidden; transition: background-color var(--transition-theme); }
+    .studio-grid-pattern { position: absolute; inset: 0; background-image: linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px); background-size: 54px 54px; }
+    .studio-ambient-glow { position: absolute; inset: -10%; background: radial-gradient(ellipse 46% 52% at 14% 26%, var(--hero-glow-left) 0%, transparent 72%), radial-gradient(ellipse 46% 52% at 86% 62%, var(--hero-glow-right) 0%, transparent 74%), radial-gradient(ellipse 50% 45% at 50% 92%, var(--section-glow-2) 0%, transparent 72%); animation: ambientDrift 16s ease-in-out infinite alternate; }
+    .studio-scroll-glow { position: absolute; inset: 0; transition: background 0.8s ease; background: radial-gradient(circle 660px at 72% 40%, var(--section-glow-1), transparent 72%); }
+    @keyframes ambientDrift { 0% { opacity: 0.88; transform: scale(1); } 100% { opacity: 1; transform: scale(1.03); } }
 
-    .container {
-      width: min(1240px, 90%);
-      margin: 0 auto;
-      position: relative;
-      z-index: 3;
-    }
-
-    .text-gradient-purple {
-      background: var(--gradient-purple-text);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      display: inline-block;
-    }
-
-    #scrollProgress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: var(--gradient-accent);
-      z-index: 1000;
-      transition: width 0.08s linear;
-    }
-
-    /* ==========================================================================
-       3. STUDIO GEOMETRIC GRID & AMBIENT PURPLE LIGHTING
-       ========================================================================== */
-    .studio-bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-color: var(--bg-primary);
-      overflow: hidden;
-      transition: background-color var(--transition-theme);
-    }
-
-    .studio-grid-pattern {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
-      background-size: 54px 54px;
-    }
-
-    .studio-ambient-glow {
-      position: absolute;
-      inset: -10%;
-      background:
-        radial-gradient(ellipse 46% 52% at 14% 26%, var(--hero-glow-left) 0%, transparent 72%),
-        radial-gradient(ellipse 46% 52% at 86% 62%, var(--hero-glow-right) 0%, transparent 74%),
-        radial-gradient(ellipse 50% 45% at 50% 92%, var(--section-glow-2) 0%, transparent 72%);
-      animation: ambientDrift 16s ease-in-out infinite alternate;
-    }
-
-    .studio-scroll-glow {
-      position: absolute;
-      inset: 0;
-      transition: background 0.8s ease;
-      background: radial-gradient(circle 660px at 72% 40%, var(--section-glow-1), transparent 72%);
-    }
-
-    @keyframes ambientDrift {
-      0% { opacity: 0.88; transform: scale(1) translate3d(0, 0, 0); }
-      100% { opacity: 1; transform: scale(1.03) translate3d(-0.5%, 0.5%, 0); }
-    }
-
-    /* ==========================================================================
-       4. FLOATING CAPSULE NAVIGATION + THEME SWITCHER (PRIVATE ROUTES EXCLUDED)
-       ========================================================================== */
-    .floating-nav-wrap {
-      position: fixed;
-      top: 20px;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      padding: 0 16px;
-      pointer-events: none;
-    }
-
-    .floating-capsule {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 8px 10px 8px 16px;
-      background: var(--glass-nav);
-      border: 1px solid var(--border-color);
-      border-radius: 9999px;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: var(--shadow-capsule);
-      max-width: 980px;
-      width: 100%;
-      transition: border-color var(--transition-theme), background-color var(--transition-theme), box-shadow var(--transition-theme);
-    }
-
-    .floating-capsule.scrolled {
-      background: var(--glass-nav-scrolled);
-      border-color: var(--border-accent);
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--accent-primary);
-    }
-
+    .floating-nav-wrap { position: fixed; top: 20px; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+    .floating-capsule { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 8px 10px 8px 16px; background: var(--glass-nav); border: 1px solid var(--border-color); border-radius: 9999px; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: var(--shadow-capsule); max-width: 980px; width: 100%; transition: all var(--transition-theme); }
+    .floating-capsule.scrolled { background: var(--glass-nav-scrolled); border-color: var(--border-accent); }
+    .brand-logo { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); white-space: nowrap; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--border-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: var(--accent-primary); }
     .brand-logo span.dot { color: var(--accent-primary); }
-
-    .capsule-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      list-style: none;
-    }
-
-    .capsule-links a {
-      display: inline-block;
-      padding: 6px 13px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      border-radius: 9999px;
-      transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .capsule-links a:hover,
-    .capsule-links a.active {
-      color: var(--text-primary);
-      background: var(--accent-soft);
-    }
-
-    .capsule-links a.active {
-      box-shadow: inset 0 0 0 1px var(--border-accent);
-    }
-
-    .capsule-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .theme-toggle-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--accent-primary);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13.5px;
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-      flex-shrink: 0;
-    }
-
-    .theme-toggle-btn:hover {
-      border-color: var(--border-accent);
-      background: var(--accent-soft);
-      transform: translateY(-1px);
-    }
-
-    .capsule-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 17px;
-      border-radius: 9999px;
-      background: var(--gradient-accent);
-      color: var(--pure-white);
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: var(--shadow-accent);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .capsule-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-accent-hover);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-
-    .mobile-drawer {
-      display: none;
-      position: fixed;
-      top: 78px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(380px, 90%);
-      background: var(--glass-drawer);
-      border: 1px solid var(--border-color);
-      border-radius: 22px;
-      padding: 18px;
-      backdrop-filter: blur(24px);
-      box-shadow: var(--shadow-capsule);
-      z-index: 99;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .capsule-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .capsule-links a { display: inline-block; padding: 6px 13px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border-radius: 9999px; transition: all 0.25s ease; }
+    .capsule-links a:hover, .capsule-links a.active { color: var(--text-primary); background: var(--accent-soft); }
+    .capsule-links a.active { box-shadow: inset 0 0 0 1px var(--border-accent); }
+    .capsule-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-toggle-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--accent-primary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 13.5px; transition: all 0.25s ease; flex-shrink: 0; }
+    .theme-toggle-btn:hover { border-color: var(--border-accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .capsule-cta { display: inline-flex; align-items: center; gap: 7px; padding: 8px 17px; border-radius: 9999px; background: var(--gradient-accent); color: var(--pure-white); font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-accent); transition: all 0.25s ease; }
+    .capsule-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-accent-hover); }
+    .mobile-menu-btn { display: none; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .mobile-drawer { display: none; position: fixed; top: 78px; left: 50%; transform: translateX(-50%); width: min(380px, 90%); background: var(--glass-drawer); border: 1px solid var(--border-color); border-radius: 22px; padding: 18px; backdrop-filter: blur(24px); box-shadow: var(--shadow-capsule); z-index: 99; flex-direction: column; gap: 6px; }
     .mobile-drawer.open { display: flex; }
+    .mobile-drawer a, .mobile-drawer button.drawer-theme-row { padding: 11px 14px; border-radius: 12px; font-size: 14px; color: var(--text-secondary); background: none; border: 0; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+    .mobile-drawer a:hover, .mobile-drawer button.drawer-theme-row:hover { background: var(--accent-soft); color: var(--text-primary); }
 
-    .mobile-drawer a,
-    .mobile-drawer button.drawer-theme-row {
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      background: none;
-      border: 0;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background-color 0.2s, color 0.2s;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 26px; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.28s ease; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 8px 15px; font-size: 12.5px; border-radius: 10px; }
+    .btn-primary { background: var(--gradient-accent); color: var(--pure-white); font-weight: 700; box-shadow: var(--shadow-accent); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-accent-hover); }
+    .btn-secondary { background: var(--bg-elevated); border-color: var(--border-color); color: var(--text-primary); box-shadow: var(--shadow-card); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-card); border-color: var(--border-accent); transform: translateY(-2px); }
 
-    .mobile-drawer a:hover,
-    .mobile-drawer button.drawer-theme-row:hover {
-      background: var(--accent-soft);
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       5. BUTTONS
-       ========================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 26px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    .btn-sm {
-      padding: 8px 15px;
-      font-size: 12.5px;
-      border-radius: 10px;
-    }
-
-    .btn-primary {
-      background: var(--gradient-accent);
-      color: var(--pure-white);
-      font-weight: 700;
-      box-shadow: var(--shadow-accent);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--bg-elevated);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-      box-shadow: var(--shadow-card);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--bg-card);
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    /* ==========================================================================
-       6. HERO SECTION (LEFT COPY + RIGHT FLOATING CODE EDITOR)
-       ========================================================================== */
-    .hero-section {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 124px 0 84px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 54px;
-      align-items: center;
-    }
-
+    .hero-section { min-height: 100vh; display: flex; align-items: center; padding: 124px 0 84px; position: relative; z-index: 2; }
+    .hero-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 54px; align-items: center; }
     .hero-grid > * { min-width: 0; }
+    .hero-stagger { opacity: 0; transform: translateY(18px); animation: heroEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-stagger.d1 { animation-delay: 0.06s; } .hero-stagger.d2 { animation-delay: 0.16s; } .hero-stagger.d3 { animation-delay: 0.28s; } .hero-stagger.d4 { animation-delay: 0.40s; }
+    @keyframes heroEnter { to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 9999px; background: var(--accent-soft); border: 1px solid var(--border-accent); font-family: 'Fira Code', monospace; font-size: 10.5px; letter-spacing: 0.16em; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 24px; }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 10px var(--accent-primary); animation: pulseSoft 2.6s ease-in-out infinite; }
+    @keyframes pulseSoft { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+    .hero-title { font-size: clamp(38px, 5vw, 68px); line-height: 1.06; font-weight: 700; letter-spacing: -0.035em; margin-bottom: 22px; }
+    .hero-copy { font-size: 16.5px; line-height: 1.75; color: var(--text-secondary); max-width: 530px; margin-bottom: 34px; }
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 14px; }
 
-    .hero-stagger {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: heroEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .hero-stagger.d1 { animation-delay: 0.06s; }
-    .hero-stagger.d2 { animation-delay: 0.16s; }
-    .hero-stagger.d3 { animation-delay: 0.28s; }
-    .hero-stagger.d4 { animation-delay: 0.40s; }
+    .editor-stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .editor-ambient-glow { position: absolute; width: 92%; height: 92%; border-radius: 28px; background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.22) 0%, rgba(126, 34, 206, 0.12) 45%, transparent 75%); filter: blur(34px); pointer-events: none; }
+    .code-editor-window { position: relative; z-index: 1; width: 100%; background: #111111; border: 1px solid rgba(168, 85, 247, 0.34); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-editor); animation: editorFloat 7s ease-in-out infinite; }
+    @keyframes editorFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    .editor-header { background: #171717; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .editor-dots { display: flex; align-items: center; gap: 7px; }
+    .editor-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .editor-dot.d1 { background: #7E22CE; } .editor-dot.d2 { background: #A855F7; } .editor-dot.d3 { background: #FFFFFF; opacity: 0.78; }
+    .editor-filename { font-family: 'Fira Code', monospace; font-size: 11px; color: #B8B8B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .editor-status { font-family: 'Fira Code', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: #A855F7; display: inline-flex; align-items: center; gap: 6px; }
+    .editor-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #A855F7; box-shadow: 0 0 10px #A855F7; }
+    .editor-body { padding: 24px 24px 26px; font-family: 'Fira Code', monospace; font-size: 12.5px; line-height: 1.85; color: #FFFFFF; background: linear-gradient(180deg, #111111 0%, #080808 100%); overflow-x: auto; min-height: 295px; }
+    .editor-body pre { margin: 0; white-space: pre; font-family: inherit; }
+    .editor-cursor { display: inline-block; width: 8px; height: 14px; background: #A855F7; vertical-align: middle; margin-left: 2px; animation: blinkCursor 1s steps(2, start) infinite; }
+    @keyframes blinkCursor { to { visibility: hidden; } }
+    .syn-cm { color: #858585; font-style: italic; } .syn-kw { color: #A855F7; font-weight: 600; } .syn-fn { color: #FFFFFF; font-weight: 600; } .syn-st { color: #B8B8B8; } .syn-op { color: #A855F7; }
 
-    @keyframes heroEnter {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    section.portfolio-section { padding: 100px 0; position: relative; z-index: 2; }
+    .section-surface { background: var(--surface-tint); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 44px; }
+    .section-kicker { font-family: 'Fira Code', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-primary); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .section-heading { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; }
+    .section-lead { max-width: 470px; font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 16px;
-      border-radius: 9999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      font-family: 'Fira Code', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      color: var(--accent-primary);
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      box-shadow: 0 0 10px var(--accent-primary);
-      animation: pulseSoft 2.6s ease-in-out infinite;
-    }
-
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.75); }
-    }
-
-    .hero-title {
-      font-size: clamp(38px, 5vw, 68px);
-      line-height: 1.06;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      margin-bottom: 22px;
-    }
-
-    .hero-copy {
-      font-size: 16.5px;
-      line-height: 1.75;
-      color: var(--text-secondary);
-      max-width: 530px;
-      margin-bottom: 34px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .editor-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-    }
-
-    .editor-ambient-glow {
-      position: absolute;
-      width: 92%;
-      height: 92%;
-      border-radius: 28px;
-      background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.22) 0%, rgba(126, 34, 206, 0.12) 45%, transparent 75%);
-      filter: blur(34px);
-      pointer-events: none;
-    }
-
-    .code-editor-window {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      background: #111111;
-      border: 1px solid rgba(168, 85, 247, 0.34);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow-editor);
-      animation: editorFloat 7s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    @keyframes editorFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
-    }
-
-    .editor-header {
-      background: #171717;
-      padding: 13px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .editor-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .editor-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-    .editor-dot.d1 { background: #7E22CE; }
-    .editor-dot.d2 { background: #A855F7; }
-    .editor-dot.d3 { background: #FFFFFF; opacity: 0.78; }
-
-    .editor-filename {
-      font-family: 'Fira Code', monospace;
-      font-size: 11px;
-      color: #B8B8B8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .editor-status {
-      font-family: 'Fira Code', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #A855F7;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .editor-status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #A855F7;
-      box-shadow: 0 0 10px #A855F7;
-    }
-
-    .editor-body {
-      padding: 24px 24px 26px;
-      font-family: 'Fira Code', monospace;
-      font-size: 12.5px;
-      line-height: 1.85;
-      color: #FFFFFF;
-      background: linear-gradient(180deg, #111111 0%, #080808 100%);
-      overflow-x: auto;
-      min-height: 295px;
-    }
-
-    .editor-body pre {
-      margin: 0;
-      white-space: pre;
-      font-family: inherit;
-    }
-
-    .editor-cursor {
-      display: inline-block;
-      width: 8px;
-      height: 14px;
-      background: #A855F7;
-      vertical-align: middle;
-      margin-left: 2px;
-      animation: blinkCursor 1s steps(2, start) infinite;
-    }
-
-    @keyframes blinkCursor {
-      to { visibility: hidden; }
-    }
-
-    .syn-cm { color: #858585; font-style: italic; }
-    .syn-kw { color: #A855F7; font-weight: 600; }
-    .syn-fn { color: #FFFFFF; font-weight: 600; }
-    .syn-st { color: #B8B8B8; }
-    .syn-op { color: #A855F7; }
-
-    /* ==========================================================================
-       7. SHARED SECTIONS & FEATURED PROJECTS
-       ========================================================================== */
-    section.portfolio-section {
-      padding: 100px 0;
-      position: relative;
-      z-index: 2;
-    }
-
-    .section-surface {
-      background: var(--surface-tint);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      transition: background var(--transition-theme), border-color var(--transition-theme);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      margin-bottom: 44px;
-    }
-
-    .section-kicker {
-      font-family: 'Fira Code', monospace;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .section-heading {
-      font-size: clamp(30px, 4vw, 46px);
-      line-height: 1.1;
-    }
-
-    .section-lead {
-      max-width: 470px;
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 26px;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-accent);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .project-card.is-featured-wide {
-      grid-column: span 2;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-    }
-
-    .project-cover-wrap {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background:
-        radial-gradient(circle at 25% 25%, var(--accent-soft), transparent 65%),
-        var(--bg-secondary);
-      border-bottom: 1px solid var(--border-color);
-      overflow: hidden;
-    }
-
-    .project-card.is-featured-wide .project-cover-wrap {
-      aspect-ratio: auto;
-      min-height: 310px;
-      border-bottom: 0;
-      border-right: 1px solid var(--border-color);
-    }
-
-    .project-cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .project-card:hover .project-cover-img {
-      transform: scale(1.04);
-    }
-
-    .project-cover-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-primary);
-      font-size: 30px;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    .project-badges {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .project-cat-badge,
-    .project-featured-badge {
-      font-family: 'Fira Code', monospace;
-      font-size: 10px;
-      padding: 5px 11px;
-      border-radius: 9999px;
-      backdrop-filter: blur(12px);
-    }
-
-    .project-cat-badge {
-      background: rgba(8, 8, 8, 0.78);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .project-featured-badge {
-      background: var(--gradient-accent);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    .project-card-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .project-card-body h3 {
-      font-size: 20px;
-      line-height: 1.28;
-      margin-bottom: 10px;
-    }
-
-    .project-card-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      margin-bottom: 20px;
-      flex-grow: 1;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .project-card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .project-date {
-      font-family: 'Fira Code', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .project-view-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 15px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      color: var(--accent-primary);
-      transition: all 0.25s ease;
-    }
-
-    .project-view-btn:hover {
-      background: var(--gradient-accent);
-      border-color: transparent;
-      color: var(--pure-white);
-      box-shadow: var(--shadow-accent);
-    }
-
-    .empty-showcase-state {
-      grid-column: 1 / -1;
-      background:
-        radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%),
-        var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 22px;
-      padding: 68px 28px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-
-    .empty-showcase-state::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-    }
-
-    .empty-showcase-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .empty-showcase-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      margin: 0 auto 18px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-primary);
-      font-size: 20px;
-    }
-
+    .featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .project-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: all 0.35s ease; }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--border-accent); box-shadow: var(--shadow-card-hover); }
+    .project-card.is-featured-wide { grid-column: span 2; display: grid; grid-template-columns: 1.15fr 0.85fr; }
+    .project-cover-wrap { position: relative; aspect-ratio: 16 / 10; background: radial-gradient(circle at 25% 25%, var(--accent-soft), transparent 65%), var(--bg-secondary); border-bottom: 1px solid var(--border-color); overflow: hidden; }
+    .project-card.is-featured-wide .project-cover-wrap { aspect-ratio: auto; min-height: 310px; border-bottom: 0; border-right: 1px solid var(--border-color); }
+    .project-cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .project-card:hover .project-cover-img { transform: scale(1.04); }
+    .project-cover-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent-primary); font-size: 30px; background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size: 24px 24px; }
+    .project-badges { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
+    .project-cat-badge, .project-featured-badge { font-family: 'Fira Code', monospace; font-size: 10px; padding: 5px 11px; border-radius: 9999px; backdrop-filter: blur(12px); }
+    .project-cat-badge { background: rgba(8, 8, 8, 0.78); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .project-featured-badge { background: var(--gradient-accent); color: #FFFFFF; font-weight: 600; }
+    .project-card-body { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
+    .project-card-body h3 { font-size: 20px; line-height: 1.28; margin-bottom: 10px; }
+    .project-card-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 20px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .project-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-color); }
+    .project-date { font-family: 'Fira Code', monospace; font-size: 11px; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+    .project-view-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 9999px; font-size: 12px; font-weight: 600; background: var(--accent-soft); border: 1px solid var(--border-accent); color: var(--accent-primary); transition: all 0.25s ease; }
+    .project-view-btn:hover { background: var(--gradient-accent); border-color: transparent; color: var(--pure-white); box-shadow: var(--shadow-accent); }
+    .empty-showcase-state { grid-column: 1 / -1; background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%), var(--bg-card); border: 1px solid var(--border-color); border-radius: 22px; padding: 68px 28px; text-align: center; position: relative; overflow: hidden; box-shadow: var(--shadow-card); }
+    .empty-showcase-state::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size: 28px 28px; pointer-events: none; }
+    .empty-showcase-inner { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; }
+    .empty-showcase-icon { width: 54px; height: 54px; border-radius: 16px; margin: 0 auto 18px; background: var(--accent-soft); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-primary); font-size: 20px; }
     .empty-showcase-inner h3 { font-size: 22px; margin-bottom: 8px; }
     .empty-showcase-inner p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
 
-    /* ==========================================================================
-       8. SERVICES, PROCESS & ABOUT
-       ========================================================================== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 30px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-accent);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .service-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .service-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 30px 26px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--border-accent); box-shadow: var(--shadow-card-hover); }
+    .service-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .service-num { font-family: 'Fira Code', monospace; font-size: 11px; color: var(--text-muted); }
-    .service-orb {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      box-shadow: 0 0 10px var(--accent-primary);
-    }
+    .service-orb { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 10px var(--accent-primary); }
     .service-orb.alt { background: var(--accent-secondary); box-shadow: 0 0 10px var(--accent-secondary); }
-
     .service-card h3 { font-size: 19.5px; margin-bottom: 10px; }
     .service-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
-
-    .service-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-color);
-    }
-    .service-list li {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .service-list { list-style: none; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+    .service-list li { font-size: 12.5px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
     .service-list i { color: var(--accent-primary); font-size: 11px; }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .about-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 22px;
-      padding: 34px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .about-pillars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .pillar-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 20px;
-      transition: border-color 0.25s ease;
-    }
+    .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
+    .about-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 22px; padding: 34px; box-shadow: var(--shadow-card); }
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pillar-box { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; }
     .pillar-box:hover { border-color: var(--border-accent); }
     .pillar-box i { color: var(--accent-primary); font-size: 16px; margin-bottom: 10px; }
     .pillar-box h4 { font-size: 15px; margin-bottom: 6px; }
     .pillar-box p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
 
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .process-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .process-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card-hover);
-    }
-    .process-step {
-      font-family: 'Fira Code', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-primary);
-      margin-bottom: 12px;
-    }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .process-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 28px 24px; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
+    .process-card:hover { border-color: var(--border-accent); transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+    .process-step { font-family: 'Fira Code', monospace; font-size: 11px; font-weight: 700; color: var(--accent-primary); margin-bottom: 12px; }
     .process-card h4 { font-size: 18px; margin-bottom: 10px; }
     .process-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
 
-    /* ==========================================================================
-       9. CONTACT SECTION
-       ========================================================================== */
-    .contact-shell {
-      background:
-        radial-gradient(ellipse 65% 55% at 50% 0%, var(--accent-soft), transparent 75%),
-        var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 26px;
-      padding: 60px 40px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .contact-split {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 44px;
-      align-items: start;
-    }
-
-    .contact-copy h2 {
-      font-size: clamp(32px, 4.2vw, 48px);
-      line-height: 1.08;
-      margin-bottom: 18px;
-    }
-
-    .contact-copy > p {
-      color: var(--text-secondary);
-      font-size: 15px;
-      line-height: 1.75;
-      margin-bottom: 28px;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .channel-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-color);
-      cursor: pointer;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .channel-item:hover {
-      border-color: var(--border-accent);
-      transform: translateX(4px);
-    }
-
+    .contact-shell { background: radial-gradient(ellipse 65% 55% at 50% 0%, var(--accent-soft), transparent 75%), var(--bg-card); border: 1px solid var(--border-color); border-radius: 26px; padding: 60px 40px; box-shadow: var(--shadow-card); }
+    .contact-split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: start; }
+    .contact-copy h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.08; margin-bottom: 18px; }
+    .contact-copy > p { color: var(--text-secondary); font-size: 15px; line-height: 1.75; margin-bottom: 28px; }
+    .contact-actions { display: flex; flex-direction: column; gap: 12px; }
+    .channel-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 14px; background: var(--bg-elevated); border: 1px solid var(--border-color); cursor: pointer; transition: all 0.25s ease; }
+    .channel-item:hover { border-color: var(--border-accent); transform: translateX(4px); }
     .channel-left { display: flex; align-items: center; gap: 14px; }
-    .channel-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-primary);
-      font-size: 14px;
-    }
-    .channel-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+    .channel-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-primary); font-size: 14px; }
+    .channel-title { font-size: 13.5px; font-weight: 600; }
     .channel-sub { font-family: 'Fira Code', monospace; font-size: 11.5px; color: var(--text-secondary); }
-
-    .social-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .dispatch-panel {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 30px 26px;
-    }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .dispatch-panel { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 20px; padding: 30px 26px; }
     .dispatch-panel h4 { font-size: 19px; margin-bottom: 6px; }
     .dispatch-panel > p { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-group { margin-bottom: 16px; }
-    .form-group label {
-      display: block;
-      font-family: 'Fira Code', monospace;
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-bottom: 7px;
-      text-transform: uppercase;
-    }
-
-    .form-input, .form-textarea, .form-select {
-      width: 100%;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px 15px;
-      color: var(--text-primary);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color var(--transition-theme);
-    }
-
-    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
-    .form-input:focus, .form-textarea:focus, .form-select:focus {
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
+    .form-group label { display: block; font-family: 'Fira Code', monospace; font-size: 11px; color: var(--text-secondary); margin-bottom: 7px; text-transform: uppercase; }
+    .form-input, .form-textarea, .form-select { width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 15px; color: var(--text-primary); font-size: 13.5px; outline: none; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px var(--accent-soft); }
     .form-textarea { resize: vertical; min-height: 105px; }
-
-    .form-status-banner {
-      margin-top: 14px;
-      padding: 12px 15px;
-      border-radius: 12px;
-      font-size: 13px;
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
+    .form-status-banner { margin-top: 14px; padding: 12px 15px; border-radius: 12px; font-size: 13px; display: none; align-items: center; gap: 10px; }
     .form-status-banner.show { display: flex; }
-    .form-status-banner.success {
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      color: var(--text-primary);
-    }
-    .form-status-banner.error {
-      background: var(--bg-card);
-      border: 1px solid var(--border-accent);
-      color: var(--accent-primary);
-    }
+    .form-status-banner.success { background: var(--accent-soft); border: 1px solid var(--border-accent); }
+    .form-status-banner.error { background: var(--bg-card); border: 1px solid var(--border-accent); color: var(--accent-primary); }
 
-    /* ==========================================================================
-       10. FOOTER, BACK TO TOP & TOAST
-       ========================================================================== */
-    footer {
-      border-top: 1px solid var(--border-color);
-      padding: 42px 0;
-      background: var(--bg-secondary);
-      position: relative;
-      z-index: 2;
-      transition: background-color var(--transition-theme), border-color var(--transition-theme);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
+    footer { border-top: 1px solid var(--border-color); padding: 42px 0; background: var(--bg-secondary); position: relative; z-index: 2; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
     .footer-copy { font-family: 'Fira Code', monospace; font-size: 12px; color: var(--text-muted); }
     .footer-nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; color: var(--text-secondary); }
     .footer-nav a:hover { color: var(--accent-primary); }
 
-    #backToTop {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      z-index: 90;
-      box-shadow: var(--shadow-card);
-      transition: all 0.3s ease;
-    }
+    #backToTop { position: fixed; bottom: 24px; right: 24px; width: 42px; height: 42px; border-radius: 50%; background: var(--bg-elevated); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; z-index: 90; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
     #backToTop.show { opacity: 1; visibility: visible; }
-    #backToTop:hover {
-      border-color: var(--border-accent);
-      color: var(--accent-primary);
-      transform: translateY(-3px);
-    }
-
-    #toastNotification {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-accent);
-      color: var(--text-primary);
-      padding: 12px 24px;
-      border-radius: 9999px;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow-capsule);
-      opacity: 0;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 10001;
-    }
-    #toastNotification.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    #backToTop:hover { border-color: var(--border-accent); color: var(--accent-primary); transform: translateY(-3px); }
+    #toastNotification { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(90px); background: var(--bg-elevated); border: 1px solid var(--border-accent); color: var(--text-primary); padding: 12px 24px; border-radius: 9999px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-capsule); opacity: 0; transition: all 0.35s ease; z-index: 10002; }
+    #toastNotification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     /* ==========================================================================
-       11. REDUCED MOTION & RESPONSIVE
+       PRIVATE OWNER CONTROL PANEL MODAL (PURPLE + BLACK + WHITE)
        ========================================================================== */
+    .admin-overlay { position: fixed; inset: 0; background: var(--modal-backdrop); backdrop-filter: blur(18px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .admin-overlay.open { display: flex; }
+    .admin-window { width: min(1160px, 98%); height: min(90vh, 840px); background: var(--bg-secondary); border: 1px solid var(--border-accent); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-capsule); }
+    .admin-topbar { background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .admin-body { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+    .admin-sidebar { width: 220px; background: var(--bg-primary); border-right: 1px solid var(--border-color); padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex-shrink: 0; }
+    .admin-nav-btn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 0; background: none; color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; }
+    .admin-nav-btn:hover { background: var(--accent-soft); color: var(--text-primary); }
+    .admin-nav-btn.active { background: var(--accent-soft); color: var(--text-primary); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border-accent); }
+    .admin-nav-btn.active i { color: var(--accent-primary); }
+    .admin-main { flex: 1; padding: 24px; overflow-y: auto; }
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .admin-stat { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; }
+    .admin-stat-lbl { font-family: 'Fira Code', monospace; font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; }
+    .admin-stat-val { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; margin-top: 2px; }
+    .admin-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .admin-table th, .admin-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+    .admin-table th { font-family: 'Fira Code', monospace; font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; }
+    .admin-badge { font-family: 'Fira Code', monospace; font-size: 10.5px; padding: 3px 9px; border-radius: 9999px; display: inline-block; }
+    .admin-badge.pub { background: var(--accent-soft); border: 1px solid var(--border-accent); color: var(--accent-primary); }
+    .admin-badge.drf { background: var(--bg-elevated); border: 1px solid var(--border-color); color: var(--text-secondary); }
+    .admin-media-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .admin-media-item { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
+    .admin-media-item img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
     @media (prefers-reduced-motion: reduce) {
-      .studio-ambient-glow,
-      .code-editor-window,
-      .eyebrow-dot,
-      .editor-cursor {
-        animation: none !important;
-      }
-      .hero-stagger,
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
-      }
+      .studio-ambient-glow, .code-editor-window, .eyebrow-dot, .editor-cursor { animation: none !important; }
+      .hero-stagger, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
     }
-
     @media (max-width: 900px) {
-      .hero-grid,
-      .about-grid,
-      .contact-split,
-      .featured-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .project-card.is-featured-wide {
-        grid-column: span 1;
-        grid-template-columns: 1fr;
-      }
-      .project-card.is-featured-wide .project-cover-wrap {
-        aspect-ratio: 16 / 10;
-        min-height: 0;
-        border-right: 0;
-        border-bottom: 1px solid var(--border-color);
-      }
-      .hero-section {
-        min-height: auto;
-        padding: 112px 0 72px;
-      }
-      .services-grid,
-      .process-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .hero-grid, .about-grid, .contact-split, .featured-grid { grid-template-columns: 1fr; gap: 32px; }
+      .project-card.is-featured-wide { grid-column: span 1; grid-template-columns: 1fr; }
+      .project-card.is-featured-wide .project-cover-wrap { aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--border-color); }
+      .hero-section { min-height: auto; padding: 112px 0 72px; }
+      .services-grid, .process-grid, .admin-stats, .admin-media-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-body { flex-direction: column; }
+      .admin-sidebar { width: 100%; flex-direction: row; border-right: 0; border-bottom: 1px solid var(--border-color); overflow-x: auto; }
     }
-
     @media (max-width: 768px) {
       .capsule-links, .capsule-cta { display: none; }
       .mobile-menu-btn { display: inline-flex; }
       .section-header { flex-direction: column; align-items: flex-start; }
-      .services-grid,
-      .process-grid,
-      .about-pillars,
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .services-grid, .process-grid, .about-pillars, .form-grid-2, .admin-stats, .admin-media-grid { grid-template-columns: 1fr; }
       .editor-body { padding: 18px 16px; font-size: 11.5px; }
       .contact-shell { padding: 36px 20px; }
       .footer-inner { flex-direction: column; text-align: center; }
@@ -1391,7 +314,6 @@
 <body>
   <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- BACKGROUND: GEOMETRIC GRID & SUBTLE PURPLE AMBIENCE -->
   <div class="studio-bg-layer" aria-hidden="true">
     <div class="studio-grid-pattern"></div>
     <div class="studio-ambient-glow"></div>
@@ -1401,10 +323,7 @@
   <!-- FLOATING CAPSULE NAVIGATION (PRIVATE ADMIN ROUTES EXCLUDED) -->
   <header class="floating-nav-wrap">
     <nav class="floating-capsule" id="floatingNav" aria-label="Primary Navigation">
-      <a href="/" class="brand-logo">
-        <span class="brand-mark">SP</span>
-        STUDIO<span class="dot">.</span>PRODUCTION
-      </a>
+      <a href="/" class="brand-logo"><span class="brand-mark">SP</span>STUDIO<span class="dot">.</span>PRODUCTION</a>
 
       <ul class="capsule-links" id="capsuleLinks">
         <li><a href="#home" class="active">Home</a></li>
@@ -1418,14 +337,8 @@
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Light or Dark Mode" title="Toggle Theme">
           <i class="fas fa-moon" id="themeToggleIcon"></i>
         </button>
-
-        <a href="#contact" class="capsule-cta">
-          Let's Talk <i class="fas fa-arrow-right" style="font-size: 10.5px;"></i>
-        </a>
-
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
-          <i class="fas fa-bars"></i>
-        </button>
+        <a href="#contact" class="capsule-cta">Let's Talk <i class="fas fa-arrow-right" style="font-size: 10.5px;"></i></a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
       </div>
     </nav>
   </header>
@@ -1453,24 +366,15 @@
               <span class="eyebrow-dot"></span>
               <span id="cmsHeroEyebrow">CREATIVE ENGINEERING &amp; MOTION LAB</span>
             </div>
-
             <h1 class="hero-title hero-stagger d2" id="cmsHeroHeadline">
-              We Create Digital<br>
-              Experiences<br>
-              <span class="text-gradient-purple">That Matter.</span>
+              We Create Digital Experiences <span class="text-gradient-purple">That Matter.</span>
             </h1>
-
             <p class="hero-copy hero-stagger d3" id="cmsHeroDesc">
               Creative ideas. Powerful design. Innovative digital solutions. We craft bespoke web systems, motion architectures, and custom tools built with precision.
             </p>
-
             <div class="hero-cta-group hero-stagger d4">
-              <a href="#featured" class="btn btn-primary" id="cmsHeroCta1">
-                Explore Our Work <i class="fas fa-arrow-down" style="font-size: 11.5px;"></i>
-              </a>
-              <a href="#contact" class="btn btn-secondary" id="cmsHeroCta2">
-                Let's Talk <i class="fas fa-arrow-up-right-from-square" style="font-size: 11.5px; color: var(--accent-primary);"></i>
-              </a>
+              <a href="#featured" class="btn btn-primary" id="cmsHeroCta1">Explore Our Work <i class="fas fa-arrow-down" style="font-size: 11.5px;"></i></a>
+              <a href="#contact" class="btn btn-secondary" id="cmsHeroCta2">Let's Talk <i class="fas fa-arrow-up-right-from-square" style="font-size: 11.5px; color: var(--accent-primary);"></i></a>
             </div>
           </div>
 
@@ -1478,19 +382,11 @@
             <div class="editor-ambient-glow" aria-hidden="true"></div>
             <div class="code-editor-window" aria-label="Studio Production Build Preview">
               <div class="editor-header">
-                <div class="editor-dots" aria-hidden="true">
-                  <span class="editor-dot d1"></span>
-                  <span class="editor-dot d2"></span>
-                  <span class="editor-dot d3"></span>
-                </div>
+                <div class="editor-dots" aria-hidden="true"><span class="editor-dot d1"></span><span class="editor-dot d2"></span><span class="editor-dot d3"></span></div>
                 <div class="editor-filename">studioEngine.ts — Production Architecture</div>
-                <div class="editor-status">
-                  <span class="editor-status-dot"></span> COMPILED
-                </div>
+                <div class="editor-status"><span class="editor-status-dot"></span> COMPILED</div>
               </div>
-              <div class="editor-body">
-                <pre id="heroTypedCode"></pre>
-              </div>
+              <div class="editor-body"><pre id="heroTypedCode"></pre></div>
             </div>
           </div>
         </div>
@@ -1502,18 +398,12 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-kicker">
-              <i class="fas fa-sparkles"></i> 01 / FEATURED WORK
-            </div>
+            <div class="section-kicker"><i class="fas fa-sparkles"></i> 01 / FEATURED WORK</div>
             <h2 class="section-heading">Selected <span class="text-gradient-purple">Projects.</span></h2>
           </div>
           <div>
-            <p class="section-lead" style="margin-bottom: 14px;">
-              Completed design, engineering, and motion case studies crafted at Studio Production.
-            </p>
-            <a href="/projects" class="btn btn-secondary btn-sm">
-              View All Projects <i class="fas fa-arrow-right" style="font-size: 11px; color: var(--accent-primary);"></i>
-            </a>
+            <p class="section-lead" style="margin-bottom: 14px;">Completed design, engineering, and motion case studies crafted at Studio Production.</p>
+            <a href="/projects" class="btn btn-secondary btn-sm">View All Projects <i class="fas fa-arrow-right" style="font-size: 11px; color: var(--accent-primary);"></i></a>
           </div>
         </div>
 
@@ -1534,93 +424,36 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-kicker">
-              <i class="fas fa-sliders"></i> 02 / SERVICES
-            </div>
+            <div class="section-kicker"><i class="fas fa-sliders"></i> 02 / SERVICES</div>
             <h2 class="section-heading">Creative <span class="text-gradient-purple">Capabilities.</span></h2>
           </div>
-          <p class="section-lead">
-            Bridging technical code execution with high-discipline visual design and motion systems.
-          </p>
+          <p class="section-lead">Bridging technical code execution with high-discipline visual design and motion systems.</p>
         </div>
 
         <div class="services-grid" id="cmsServicesGrid">
           <article class="service-card reveal">
-            <div>
-              <div class="service-head"><span class="service-num">01</span><span class="service-orb"></span></div>
-              <h3>Digital Product Development</h3>
-              <p>Production-ready digital tools, interactive interfaces, and modular design systems built to solve real operational challenges.</p>
-            </div>
-            <ul class="service-list">
-              <li><i class="fas fa-check"></i> Interactive Web Applications</li>
-              <li><i class="fas fa-check"></i> Scalable Design Systems</li>
-              <li><i class="fas fa-check"></i> Full-Stack Architecture</li>
-            </ul>
+            <div><div class="service-head"><span class="service-num">01</span><span class="service-orb"></span></div><h3>Digital Product Development</h3><p>Production-ready digital tools, interactive interfaces, and modular design systems built to solve real operational challenges.</p></div>
+            <ul class="service-list"><li><i class="fas fa-check"></i> Interactive Web Applications</li><li><i class="fas fa-check"></i> Scalable Design Systems</li><li><i class="fas fa-check"></i> Full-Stack Architecture</li></ul>
           </article>
-
           <article class="service-card reveal">
-            <div>
-              <div class="service-head"><span class="service-num">02</span><span class="service-orb alt"></span></div>
-              <h3>Custom Tool &amp; Script Engineering</h3>
-              <p>Custom automation scripts and creative pipeline utilities that transform repetitive manual workflows into fast, reliable tools.</p>
-            </div>
-            <ul class="service-list">
-              <li><i class="fas fa-check"></i> Creative Software Scripting</li>
-              <li><i class="fas fa-check"></i> Batch Pipeline Automation</li>
-              <li><i class="fas fa-check"></i> Custom Studio Tooling</li>
-            </ul>
+            <div><div class="service-head"><span class="service-num">02</span><span class="service-orb alt"></span></div><h3>Custom Tool &amp; Script Engineering</h3><p>Custom automation scripts and creative pipeline utilities that transform repetitive manual workflows into fast, reliable tools.</p></div>
+            <ul class="service-list"><li><i class="fas fa-check"></i> Creative Software Scripting</li><li><i class="fas fa-check"></i> Batch Pipeline Automation</li><li><i class="fas fa-check"></i> Custom Studio Tooling</li></ul>
           </article>
-
           <article class="service-card reveal">
-            <div>
-              <div class="service-head"><span class="service-num">03</span><span class="service-orb"></span></div>
-              <h3>Graphic Design</h3>
-              <p>Editorial, structural graphic systems featuring clean visual hierarchy, crisp typography, and cohesive brand identity.</p>
-            </div>
-            <ul class="service-list">
-              <li><i class="fas fa-check"></i> Visual Identity Systems</li>
-              <li><i class="fas fa-check"></i> Precision Vector Graphics</li>
-              <li><i class="fas fa-check"></i> Technical Brand Guidelines</li>
-            </ul>
+            <div><div class="service-head"><span class="service-num">03</span><span class="service-orb"></span></div><h3>Graphic Design</h3><p>Editorial, structural graphic systems featuring clean visual hierarchy, crisp typography, and cohesive brand identity.</p></div>
+            <ul class="service-list"><li><i class="fas fa-check"></i> Visual Identity Systems</li><li><i class="fas fa-check"></i> Precision Vector Graphics</li><li><i class="fas fa-check"></i> Technical Brand Guidelines</li></ul>
           </article>
-
           <article class="service-card reveal">
-            <div>
-              <div class="service-head"><span class="service-num">04</span><span class="service-orb"></span></div>
-              <h3>Motion Graphics</h3>
-              <p>Calculated, cinematic motion systems driven by expressive easing curves, rhythmic typography, and UI choreography.</p>
-            </div>
-            <ul class="service-list">
-              <li><i class="fas fa-check"></i> Expression-Driven Motion Rigs</li>
-              <li><i class="fas fa-check"></i> UI Interaction Choreography</li>
-              <li><i class="fas fa-check"></i> Brand Systems in Motion</li>
-            </ul>
+            <div><div class="service-head"><span class="service-num">04</span><span class="service-orb"></span></div><h3>Motion Graphics</h3><p>Calculated, cinematic motion systems driven by expressive easing curves, rhythmic typography, and UI choreography.</p></div>
+            <ul class="service-list"><li><i class="fas fa-check"></i> Expression-Driven Motion Rigs</li><li><i class="fas fa-check"></i> UI Interaction Choreography</li><li><i class="fas fa-check"></i> Brand Systems in Motion</li></ul>
           </article>
-
           <article class="service-card reveal">
-            <div>
-              <div class="service-head"><span class="service-num">05</span><span class="service-orb alt"></span></div>
-              <h3>Web Design &amp; Development</h3>
-              <p>Fast, semantic, responsive websites engineered with modern accessibility standards and zero visual clutter.</p>
-            </div>
-            <ul class="service-list">
-              <li><i class="fas fa-check"></i> Responsive Architectural Layouts</li>
-              <li><i class="fas fa-check"></i> Fluid Micro-Interactions</li>
-              <li><i class="fas fa-check"></i> SEO &amp; Performance Optimization</li>
-            </ul>
+            <div><div class="service-head"><span class="service-num">05</span><span class="service-orb alt"></span></div><h3>Web Design &amp; Development</h3><p>Fast, semantic, responsive websites engineered with modern accessibility standards and zero visual clutter.</p></div>
+            <ul class="service-list"><li><i class="fas fa-check"></i> Responsive Architectural Layouts</li><li><i class="fas fa-check"></i> Fluid Micro-Interactions</li><li><i class="fas fa-check"></i> SEO &amp; Performance Optimization</li></ul>
           </article>
-
           <article class="service-card reveal">
-            <div>
-              <div class="service-head"><span class="service-num">06</span><span class="service-orb"></span></div>
-              <h3>Creative Systems</h3>
-              <p>Cross-disciplinary R&amp;D connecting visual design, software engineering, and technical problem-solving.</p>
-            </div>
-            <ul class="service-list">
-              <li><i class="fas fa-check"></i> Workflow Auditing &amp; Architecture</li>
-              <li><i class="fas fa-check"></i> Technical Prototyping</li>
-              <li><i class="fas fa-check"></i> Production Pipeline Consulting</li>
-            </ul>
+            <div><div class="service-head"><span class="service-num">06</span><span class="service-orb"></span></div><h3>Creative Systems</h3><p>Cross-disciplinary R&amp;D connecting visual design, software engineering, and technical problem-solving.</p></div>
+            <ul class="service-list"><li><i class="fas fa-check"></i> Workflow Auditing &amp; Architecture</li><li><i class="fas fa-check"></i> Technical Prototyping</li><li><i class="fas fa-check"></i> Production Pipeline Consulting</li></ul>
           </article>
         </div>
       </div>
@@ -1631,37 +464,16 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-kicker">
-              <i class="fas fa-code-branch"></i> 03 / OUR PROCESS
-            </div>
+            <div class="section-kicker"><i class="fas fa-code-branch"></i> 03 / OUR PROCESS</div>
             <h2 class="section-heading">The Execution <span class="text-gradient-purple">Pipeline.</span></h2>
           </div>
-          <p class="section-lead">
-            A structured four-stage workflow turning complex creative goals into reliable digital deliverables.
-          </p>
+          <p class="section-lead">A structured four-stage workflow turning complex creative goals into reliable digital deliverables.</p>
         </div>
-
         <div class="process-grid">
-          <div class="process-card reveal">
-            <div class="process-step">STEP 01</div>
-            <h4>Discovery &amp; Strategy</h4>
-            <p>Defining project objectives, creative direction, technical constraints, and measurable outcomes.</p>
-          </div>
-          <div class="process-card reveal">
-            <div class="process-step">STEP 02</div>
-            <h4>Design &amp; Architecture</h4>
-            <p>Structuring visual language, motion timing, and clean technical systems before implementation.</p>
-          </div>
-          <div class="process-card reveal">
-            <div class="process-step">STEP 03</div>
-            <h4>Engineering &amp; QA</h4>
-            <p>Building responsive, accessible deliverables tested across desktop, tablet, and mobile devices.</p>
-          </div>
-          <div class="process-card reveal">
-            <div class="process-step">STEP 04</div>
-            <h4>Launch &amp; Case Study</h4>
-            <p>Deploying to production with clean documentation, optimized performance, and long-term maintainability.</p>
-          </div>
+          <div class="process-card reveal"><div class="process-step">STEP 01</div><h4>Discovery &amp; Strategy</h4><p>Defining project objectives, creative direction, technical constraints, and measurable outcomes.</p></div>
+          <div class="process-card reveal"><div class="process-step">STEP 02</div><h4>Design &amp; Architecture</h4><p>Structuring visual language, motion timing, and clean technical systems before implementation.</p></div>
+          <div class="process-card reveal"><div class="process-step">STEP 03</div><h4>Engineering &amp; QA</h4><p>Building responsive, accessible deliverables tested across desktop, tablet, and mobile devices.</p></div>
+          <div class="process-card reveal"><div class="process-step">STEP 04</div><h4>Launch &amp; Case Study</h4><p>Deploying to production with clean documentation, optimized performance, and long-term maintainability.</p></div>
         </div>
       </div>
     </section>
@@ -1671,9 +483,7 @@
       <div class="container">
         <div class="about-grid">
           <div class="reveal">
-            <div class="section-kicker">
-              <i class="fas fa-compass"></i> 04 / ABOUT STUDIO
-            </div>
+            <div class="section-kicker"><i class="fas fa-compass"></i> 04 / ABOUT STUDIO</div>
             <h2 class="section-heading" id="cmsAboutHeading" style="margin-bottom: 20px;">
               Built Where <span class="text-gradient-purple">Design &amp; Code</span> Converge.
             </h2>
@@ -1683,33 +493,14 @@
             <p id="cmsAboutP2" style="color: var(--text-secondary); font-size: 15px; line-height: 1.8; margin-bottom: 28px;">
               Every completed project is documented as a detailed case study—highlighting the real challenge, creative solution, development process, and final outcome.
             </p>
-            <a href="/projects" class="btn btn-secondary">
-              Explore Project Archive <i class="fas fa-arrow-right" style="font-size: 11px; color: var(--accent-primary);"></i>
-            </a>
+            <a href="/projects" class="btn btn-secondary">Explore Project Archive <i class="fas fa-arrow-right" style="font-size: 11px; color: var(--accent-primary);"></i></a>
           </div>
-
           <div class="about-panel reveal">
             <div class="about-pillars">
-              <div class="pillar-box">
-                <i class="fas fa-layer-group"></i>
-                <h4>Design Discipline</h4>
-                <p>Clean hierarchy, intentional spacing, and refined visual contrast.</p>
-              </div>
-              <div class="pillar-box">
-                <i class="fas fa-terminal"></i>
-                <h4>Technical Precision</h4>
-                <p>Modular code architectures engineered for speed and security.</p>
-              </div>
-              <div class="pillar-box">
-                <i class="fas fa-laptop"></i>
-                <h4>Cross-Platform</h4>
-                <p>Responsive craftsmanship across desktop, tablet, and mobile screens.</p>
-              </div>
-              <div class="pillar-box">
-                <i class="fas fa-book-open"></i>
-                <h4>Documented Craft</h4>
-                <p>Transparent case studies covering goals, hurdles, and solutions.</p>
-              </div>
+              <div class="pillar-box"><i class="fas fa-layer-group"></i><h4>Design Discipline</h4><p>Clean hierarchy, intentional spacing, and refined visual contrast.</p></div>
+              <div class="pillar-box"><i class="fas fa-terminal"></i><h4>Technical Precision</h4><p>Modular code architectures engineered for speed and security.</p></div>
+              <div class="pillar-box"><i class="fas fa-laptop"></i><h4>Cross-Platform</h4><p>Responsive craftsmanship across desktop, tablet, and mobile screens.</p></div>
+              <div class="pillar-box"><i class="fas fa-book-open"></i><h4>Documented Craft</h4><p>Transparent case studies covering goals, hurdles, and solutions.</p></div>
             </div>
           </div>
         </div>
@@ -1722,57 +513,36 @@
         <div class="contact-shell reveal">
           <div class="contact-split">
             <div class="contact-copy">
-              <div class="section-kicker">
-                <i class="fas fa-paper-plane"></i> 05 / CONTACT
-              </div>
+              <div class="section-kicker"><i class="fas fa-paper-plane"></i> 05 / CONTACT</div>
               <h2>Let's Create Something <span class="text-gradient-purple">Extraordinary.</span></h2>
-              <p>
-                Have a project in mind, a creative collaboration, or a technical challenge? Reach out through the form or connect directly.
-              </p>
-
+              <p>Have a project in mind, a creative collaboration, or a technical challenge? Reach out through the form or connect directly.</p>
               <div class="contact-actions">
                 <a href="https://wa.me/8801333345207" id="cmsWhatsappLink" target="_blank" rel="noopener noreferrer" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-icon"><i class="fab fa-whatsapp"></i></div>
-                    <div>
-                      <div class="channel-title">WhatsApp Direct</div>
-                      <div class="channel-sub" id="cmsWhatsappText">+880 1333-345207</div>
-                    </div>
+                    <div><div class="channel-title">WhatsApp Direct</div><div class="channel-sub" id="cmsWhatsappText">+880 1333-345207</div></div>
                   </div>
                   <i class="fas fa-arrow-up-right-from-square" style="color: var(--text-muted); font-size: 12px;"></i>
                 </a>
-
                 <div class="channel-item" id="copyEmailBtn" role="button" tabindex="0">
                   <div class="channel-left">
                     <div class="channel-icon"><i class="fas fa-copy"></i></div>
-                    <div>
-                      <div class="channel-title">Studio Email</div>
-                      <div class="channel-sub" id="cmsContactEmail">studioproduction077@gmail.com</div>
-                    </div>
+                    <div><div class="channel-title">Studio Email</div><div class="channel-sub" id="cmsContactEmail">studioproduction077@gmail.com</div></div>
                   </div>
                   <i class="fas fa-copy" style="color: var(--text-muted); font-size: 12px;"></i>
                 </div>
               </div>
-
               <div class="social-row" id="cmsSocialLinks" aria-label="Studio Social Links"></div>
             </div>
 
             <div class="dispatch-panel">
               <h4>Start a Project Inquiry</h4>
               <p>Tell us about your scope, timeline, and goals.</p>
-
               <form id="publicInquiryForm" novalidate>
                 <div class="form-grid-2">
-                  <div class="form-group">
-                    <label for="inqName">Name *</label>
-                    <input type="text" id="inqName" required class="form-input" placeholder="Your name or studio">
-                  </div>
-                  <div class="form-group">
-                    <label for="inqEmail">Email *</label>
-                    <input type="email" id="inqEmail" required class="form-input" placeholder="name@company.com">
-                  </div>
+                  <div class="form-group"><label for="inqName">Name *</label><input type="text" id="inqName" required class="form-input" placeholder="Your name or studio"></div>
+                  <div class="form-group"><label for="inqEmail">Email *</label><input type="email" id="inqEmail" required class="form-input" placeholder="name@company.com"></div>
                 </div>
-
                 <div class="form-grid-2">
                   <div class="form-group">
                     <label for="inqType">Project Type *</label>
@@ -1785,21 +555,10 @@
                       <option value="Other Creative Collaboration">Other Creative Collaboration</option>
                     </select>
                   </div>
-                  <div class="form-group">
-                    <label for="inqBudget">Budget (Optional)</label>
-                    <input type="text" id="inqBudget" class="form-input" placeholder="e.g. $1,500 – $5,000">
-                  </div>
+                  <div class="form-group"><label for="inqBudget">Budget (Optional)</label><input type="text" id="inqBudget" class="form-input" placeholder="e.g. $1,500 – $5,000"></div>
                 </div>
-
-                <div class="form-group">
-                  <label for="inqMessage">Message *</label>
-                  <textarea id="inqMessage" required class="form-textarea" placeholder="Describe your project goals, deliverables, and timeline..."></textarea>
-                </div>
-
-                <button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="width: 100%;">
-                  Dispatch Inquiry <i class="fas fa-paper-plane"></i>
-                </button>
-
+                <div class="form-group"><label for="inqMessage">Message *</label><textarea id="inqMessage" required class="form-textarea" placeholder="Describe your project goals, deliverables, and timeline..."></textarea></div>
+                <button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="width: 100%;">Dispatch Inquiry <i class="fas fa-paper-plane"></i></button>
                 <div class="form-status-banner" id="contactFormStatus" role="status" aria-live="polite"></div>
               </form>
             </div>
@@ -1811,63 +570,88 @@
 
   <footer>
     <div class="container footer-inner">
-      <a href="/" class="brand-logo">
-        <span class="brand-mark">SP</span>
-        STUDIO<span class="dot">.</span>PRODUCTION
-      </a>
+      <a href="/" class="brand-logo"><span class="brand-mark">SP</span>STUDIO<span class="dot">.</span>PRODUCTION</a>
       <p class="footer-copy" id="cmsFooterText">&copy; 2026 Studio Production. All rights reserved.</p>
-      <div class="footer-nav">
-        <a href="/">Home</a>
-        <a href="/projects">Projects</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <div class="footer-nav"><a href="/">Home</a><a href="/projects">Projects</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     </div>
   </footer>
 
-  <button id="backToTop" aria-label="Back to Top"><i class="fas fa-chevron-up"></i></button>
+  <!-- ======================================================================
+       PRIVATE OWNER CONTROL PANEL OVERLAY (Ctrl+Shift+A / Cmd+Shift+A / #admin)
+       Authenticated strictly on the server (/api/admin-auth). No hardcoded keys.
+       ====================================================================== -->
+  <div class="admin-overlay" id="ownerAdminOverlay" role="dialog" aria-modal="true" aria-label="Studio Production Owner Control Panel">
+    <div class="admin-window">
+      <div class="admin-topbar">
+        <div class="brand-logo"><span class="brand-mark">SP</span>OWNER<span class="dot">.</span>CONTROL PANEL</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" id="adminLogoutBtn" class="btn btn-secondary btn-sm" style="display:none;"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+          <button type="button" id="adminCloseBtn" class="theme-toggle-btn" aria-label="Close Control Panel"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
 
-  <div id="toastNotification" role="status" aria-live="polite">
-    <i class="fas fa-check-circle" style="color: var(--accent-primary);"></i>
-    <span id="toastMsg">Ready</span>
+      <!-- AUTH VIEW -->
+      <div id="adminLoginScreen" style="padding:48px 24px; max-width:420px; margin:auto; width:100%;">
+        <div style="text-align:center; margin-bottom:22px;">
+          <i class="fas fa-shield-halved" style="font-size:30px; color:var(--accent-primary); margin-bottom:10px;"></i>
+          <h2 style="font-size:24px; margin-bottom:6px;">Owner Sign In</h2>
+          <p style="font-size:13px; color:var(--text-secondary);">Server-verified access for Studio Production CMS.</p>
+        </div>
+        <form id="adminLoginForm" novalidate>
+          <div class="form-group"><label for="admEmail">Owner Email</label><input type="email" id="admEmail" class="form-input" required autocomplete="username" placeholder="owner@studioproduction.com"></div>
+          <div class="form-group"><label for="admPassword">Password</label><input type="password" id="admPassword" class="form-input" required autocomplete="current-password" placeholder="Enter password"></div>
+          <button type="submit" id="admLoginBtn" class="btn btn-primary" style="width:100%;">Sign In <i class="fas fa-arrow-right"></i></button>
+          <div class="form-status-banner error" id="admLoginError" role="alert"></div>
+        </form>
+      </div>
+
+      <!-- AUTHENTICATED WORKSPACE -->
+      <div class="admin-body" id="adminWorkspace" style="display:none;">
+        <aside class="admin-sidebar" aria-label="Control Panel Sections">
+          <button type="button" class="admin-nav-btn active" data-tab="dash"><i class="fas fa-chart-simple"></i> Dashboard</button>
+          <button type="button" class="admin-nav-btn" data-tab="projects"><i class="fas fa-layer-group"></i> Projects</button>
+          <button type="button" class="admin-nav-btn" data-tab="editor"><i class="fas fa-plus-circle"></i> Add / Edit Project</button>
+          <button type="button" class="admin-nav-btn" data-tab="categories"><i class="fas fa-tags"></i> Categories</button>
+          <button type="button" class="admin-nav-btn" data-tab="media"><i class="fas fa-photo-film"></i> Media Library</button>
+          <button type="button" class="admin-nav-btn" data-tab="content"><i class="fas fa-pen-to-square"></i> Website Content</button>
+          <button type="button" class="admin-nav-btn" data-tab="inbox"><i class="fas fa-inbox"></i> Inquiries</button>
+          <button type="button" class="admin-nav-btn" data-tab="settings"><i class="fas fa-gear"></i> Settings &amp; Security</button>
+        </aside>
+        <div class="admin-main" id="adminPanelOutlet"></div>
+      </div>
+    </div>
   </div>
+
+  <button id="backToTop" aria-label="Back to Top"><i class="fas fa-chevron-up"></i></button>
+  <div id="toastNotification" role="status" aria-live="polite"><i class="fas fa-check-circle" style="color: var(--accent-primary);"></i><span id="toastMsg">Ready</span></div>
 
   <script>
     (function () {
       let currentContactEmail = 'studioproduction077@gmail.com';
-
-      const escapeHtml = (str) =>
-        String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-
+      const escapeHtml = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const safeUrl = (url) => {
         if (!url) return '';
         try {
           const parsed = new URL(String(url).trim(), window.location.origin);
-          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-            return parsed.href;
-          }
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
         } catch (e) {}
         return '';
       };
-
       const safeCtaUrl = (url, fallback) => {
         const s = String(url || '').trim();
         if (!s) return fallback;
         if (s.startsWith('#') || s.startsWith('/')) return s;
         return safeUrl(s) || fallback;
       };
-
+      const formatHeadlineAccent = (text) => {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+        if (words.length <= 2) return `<span class="text-gradient-purple">${escapeHtml(words.join(' '))}</span>`;
+        return `${words.slice(0, -2).map(escapeHtml).join(' ')} <span class="text-gradient-purple">${words.slice(-2).map(escapeHtml).join(' ')}</span>`;
+      };
       const formatDate = (dateStr) => {
         if (!dateStr) return 'Recently Completed';
         const d = new Date(dateStr);
-        if (Number.isNaN(d.getTime())) return escapeHtml(dateStr);
-        return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        return Number.isNaN(d.getTime()) ? escapeHtml(dateStr) : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
       };
 
       let toastTimer = null;
@@ -1881,30 +665,26 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
       };
 
-      /* 1. Ambient Scroll Lighting */
+      /* 1. Ambient Lighting & Theme */
       const glowEl = document.getElementById('studioScrollGlow');
       let currentSection = 'home';
       let currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-
       const updateScrollGlow = () => {
         if (!glowEl) return;
         const isLight = currentTheme === 'light';
-        const alpha1 = isLight ? '0.06' : '0.11';
-        const alpha2 = isLight ? '0.045' : '0.08';
-        const rgb1 = isLight ? '126, 34, 206' : '168, 85, 247';
-        const rgb2 = isLight ? '147, 51, 234' : '126, 34, 206';
+        const a1 = isLight ? '0.06' : '0.11', a2 = isLight ? '0.045' : '0.08';
+        const r1 = isLight ? '126, 34, 206' : '168, 85, 247', r2 = isLight ? '147, 51, 234' : '126, 34, 206';
         const map = {
-          home: `circle 680px at 74% 38%, rgba(${rgb1}, ${alpha1})`,
-          featured: `circle 700px at 26% 35%, rgba(${rgb2}, ${alpha1})`,
-          services: `circle 720px at 78% 40%, rgba(${rgb1}, ${alpha2})`,
-          process: `circle 680px at 75% 40%, rgba(${rgb1}, ${alpha2})`,
-          about: `circle 660px at 25% 45%, rgba(${rgb2}, ${alpha2})`,
-          contact: `circle 740px at 50% 50%, rgba(${rgb1}, ${alpha1})`
+          home: `circle 680px at 74% 38%, rgba(${r1}, ${a1})`,
+          featured: `circle 700px at 26% 35%, rgba(${r2}, ${a1})`,
+          services: `circle 720px at 78% 40%, rgba(${r1}, ${a2})`,
+          process: `circle 680px at 75% 40%, rgba(${r1}, ${a2})`,
+          about: `circle 660px at 25% 45%, rgba(${r2}, ${a2})`,
+          contact: `circle 740px at 50% 50%, rgba(${r1}, ${a1})`
         };
         glowEl.style.background = `radial-gradient(${map[currentSection] || map.home}, transparent 72%)`;
       };
 
-      /* 2. Theme Switcher */
       const root = document.documentElement;
       const themeBtn = document.getElementById('themeToggleBtn');
       const themeIcon = document.getElementById('themeToggleIcon');
@@ -1916,46 +696,31 @@
       const applyTheme = (theme, persist = false) => {
         currentTheme = theme;
         root.setAttribute('data-theme', theme);
-        if (persist) {
-          try { localStorage.setItem('sp_theme', theme); } catch (e) {}
-        }
-        if (metaColor) metaColor.setAttribute('content', theme === 'dark' ? '#080808' : '#FFFFFF');
-
+        if (persist) try { localStorage.setItem('sp_theme', theme); } catch (e) {}
+        metaColor?.setAttribute('content', theme === 'dark' ? '#080808' : '#FFFFFF');
         const iconClass = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
         const label = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
         if (themeIcon) themeIcon.className = iconClass;
-        if (themeBtn) {
-          themeBtn.setAttribute('aria-label', label);
-          themeBtn.setAttribute('title', label);
-        }
+        if (themeBtn) { themeBtn.setAttribute('aria-label', label); themeBtn.setAttribute('title', label); }
         if (mobileThemeIcon) mobileThemeIcon.className = iconClass;
-        if (mobileThemeLabel) {
-          mobileThemeLabel.textContent = theme === 'light' ? 'Theme: Light Mode' : 'Theme: Dark Mode';
-        }
+        if (mobileThemeLabel) mobileThemeLabel.textContent = theme === 'light' ? 'Theme: Light Mode' : 'Theme: Dark Mode';
         updateScrollGlow();
       };
-
       const toggleTheme = () => {
         const next = currentTheme === 'dark' ? 'light' : 'dark';
         applyTheme(next, true);
         showToast(`Switched to ${next === 'light' ? 'Light' : 'Dark'} Mode.`);
       };
-
       applyTheme(currentTheme, false);
       themeBtn?.addEventListener('click', toggleTheme);
       mobileThemeBtn?.addEventListener('click', toggleTheme);
-
       if (window.matchMedia) {
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-          try {
-            if (!localStorage.getItem('sp_theme')) {
-              applyTheme(e.matches ? 'dark' : 'light', false);
-            }
-          } catch (err) {}
+          try { if (!localStorage.getItem('sp_theme')) applyTheme(e.matches ? 'dark' : 'light', false); } catch (err) {}
         });
       }
 
-      /* 3. Navigation, Mobile Drawer, Scroll Progress & Back-to-Top */
+      /* 2. Navigation & Scroll Reveal */
       const nav = document.getElementById('floatingNav');
       const mobileBtn = document.getElementById('mobileMenuBtn');
       const drawer = document.getElementById('mobileDrawer');
@@ -1963,61 +728,42 @@
       const scrollProgress = document.getElementById('scrollProgress');
       const sections = document.querySelectorAll('main section[id]');
       const capsuleLinks = document.querySelectorAll('#capsuleLinks a');
-
       if (mobileBtn && drawer) {
         mobileBtn.addEventListener('click', () => {
           const isOpen = drawer.classList.toggle('open');
           mobileBtn.setAttribute('aria-expanded', String(isOpen));
         });
-        drawer.querySelectorAll('a').forEach((a) => {
-          a.addEventListener('click', () => {
-            drawer.classList.remove('open');
-            mobileBtn.setAttribute('aria-expanded', 'false');
-          });
-        });
+        drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }));
       }
-
       backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
       window.addEventListener('scroll', () => {
         const y = window.scrollY;
         const docH = document.documentElement.scrollHeight - window.innerHeight;
-        if (scrollProgress && docH > 0) {
-          scrollProgress.style.width = `${(y / docH) * 100}%`;
-        }
+        if (scrollProgress && docH > 0) scrollProgress.style.width = `${(y / docH) * 100}%`;
         nav?.classList.toggle('scrolled', y > 32);
         backToTop?.classList.toggle('show', y > 420);
-
         let rawId = 'home';
-        sections.forEach((sec) => {
-          if (y >= sec.offsetTop - 200) rawId = sec.id;
-        });
+        sections.forEach((sec) => { if (y >= sec.offsetTop - 200) rawId = sec.id; });
         currentSection = rawId;
         updateScrollGlow();
-
         const navId = rawId === 'process' ? 'about' : rawId;
-        capsuleLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${navId}`);
-        });
+        capsuleLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${navId}`));
       }, { passive: true });
 
-      /* 4. Section Reveal Observer */
       const revealItems = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         revealItems.forEach((el) => el.classList.add('visible'));
       } else {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } });
         }, { threshold: 0.08 });
-        revealItems.forEach((el) => observer.observe(el));
+        revealItems.forEach((el) => obs.observe(el));
       }
 
-      /* 5. Hero Floating Code Editor Typing Animation */
+      /* 3. Hero Typing Animation */
       const editorTarget = document.getElementById('heroTypedCode');
       if (editorTarget) {
         const codeLines = [
@@ -2032,27 +778,25 @@
           { html: '<span class="syn-kw">await</span> experience.<span class="syn-fn">deployToProduction</span>();' },
           { html: '<span class="syn-cm">/* Status: Ready for Real-World Impact */</span>' }
         ];
-
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
           editorTarget.innerHTML = codeLines.map((l) => l.html).join('\n');
         } else {
-          let lineIdx = 0;
-          const renderNextLine = () => {
-            if (lineIdx >= codeLines.length) {
+          let idx = 0;
+          const tick = () => {
+            if (idx >= codeLines.length) {
               editorTarget.innerHTML = codeLines.map((l) => l.html).join('\n') + '<span class="editor-cursor" aria-hidden="true"></span>';
               return;
             }
-            const visible = codeLines.slice(0, lineIdx + 1).map((l) => l.html).join('\n');
-            editorTarget.innerHTML = visible + '<span class="editor-cursor" aria-hidden="true"></span>';
-            lineIdx += 1;
-            setTimeout(renderNextLine, 145);
+            editorTarget.innerHTML = codeLines.slice(0, idx + 1).map((l) => l.html).join('\n') + '<span class="editor-cursor" aria-hidden="true"></span>';
+            idx += 1;
+            setTimeout(tick, 145);
           };
-          renderNextLine();
+          tick();
         }
       }
 
-      /* 6. Live CMS Content & Featured Projects Loader (/api/public-site) */
+      /* 4. Public Homepage Hydration */
       const renderProjectCard = (project, wide = false) => {
         const slug = encodeURIComponent(project.slug);
         const title = escapeHtml(project.title);
@@ -2060,179 +804,98 @@
         const desc = escapeHtml(project.short_description);
         const dateStr = formatDate(project.completion_date);
         const cover = safeUrl(project.cover_image);
-
         return `
           <article class="project-card ${wide ? 'is-featured-wide' : ''}">
             <div class="project-cover-wrap">
-              ${cover
-                ? `<img src="${cover}" alt="${title}" class="project-cover-img" loading="lazy" decoding="async">`
-                : `<div class="project-cover-fallback" aria-hidden="true"><i class="fas fa-shapes"></i></div>`
-              }
-              <div class="project-badges">
-                <span class="project-cat-badge">${category}</span>
-                ${project.featured ? `<span class="project-featured-badge">Featured</span>` : ''}
-              </div>
+              ${cover ? `<img src="${cover}" alt="${title}" class="project-cover-img" loading="lazy" decoding="async">` : `<div class="project-cover-fallback"><i class="fas fa-shapes"></i></div>`}
+              <div class="project-badges"><span class="project-cat-badge">${category}</span>${project.featured ? '<span class="project-featured-badge">Featured</span>' : ''}</div>
             </div>
             <div class="project-card-body">
               <h3>${title}</h3>
               <p class="project-card-desc">${desc}</p>
               <div class="project-card-footer">
                 <span class="project-date"><i class="far fa-calendar"></i> ${dateStr}</span>
-                <a href="/projects/${slug}" class="project-view-btn">
-                  View Details <i class="fas fa-arrow-right" style="font-size: 10px;"></i>
-                </a>
+                <a href="/projects/${slug}" class="project-view-btn">View Details <i class="fas fa-arrow-right" style="font-size:10px;"></i></a>
               </div>
             </div>
-          </article>
-        `;
+          </article>`;
       };
 
-      const featuredContainer = document.getElementById('featuredProjectsGrid');
-      (async () => {
+      const loadPublicSite = async () => {
+        const featuredContainer = document.getElementById('featuredProjectsGrid');
         try {
           const res = await fetch('/api/public-site?featured=true&limit=3');
-          if (!res.ok) throw new Error('Unable to fetch public site data');
+          if (!res.ok) throw new Error('API unavailable');
           const { content, projects } = await res.json();
-
           if (content) {
-            const setTxt = (id, val) => {
-              const el = document.getElementById(id);
-              if (el && val) el.textContent = val;
-            };
-
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
             setTxt('cmsHeroEyebrow', content.hero_eyebrow);
-            setTxt('cmsHeroHeadline', content.hero_headline);
+            if (content.hero_headline) document.getElementById('cmsHeroHeadline').innerHTML = formatHeadlineAccent(content.hero_headline);
             setTxt('cmsHeroDesc', content.hero_description);
-            setTxt('cmsAboutHeading', content.about_heading);
+            if (content.about_heading) document.getElementById('cmsAboutHeading').innerHTML = formatHeadlineAccent(content.about_heading);
             setTxt('cmsAboutP1', content.about_paragraph_1);
             setTxt('cmsAboutP2', content.about_paragraph_2);
             setTxt('cmsFooterText', content.footer_text);
-
-            if (content.contact_email) {
-              currentContactEmail = content.contact_email;
-              setTxt('cmsContactEmail', content.contact_email);
-            }
-
+            if (content.contact_email) { currentContactEmail = content.contact_email; setTxt('cmsContactEmail', content.contact_email); }
             if (content.whatsapp_number) {
               setTxt('cmsWhatsappText', content.whatsapp_number);
               const digits = String(content.whatsapp_number).replace(/\D+/g, '');
-              const waLink = document.getElementById('cmsWhatsappLink');
-              if (waLink && digits) waLink.setAttribute('href', `https://wa.me/${digits}`);
+              if (digits) document.getElementById('cmsWhatsappLink')?.setAttribute('href', `https://wa.me/${digits}`);
             }
-
             const cta1 = document.getElementById('cmsHeroCta1');
             if (cta1 && content.hero_primary_cta_text) {
-              cta1.innerHTML = `${escapeHtml(content.hero_primary_cta_text)} <i class="fas fa-arrow-down" style="font-size: 11.5px;"></i>`;
+              cta1.innerHTML = `${escapeHtml(content.hero_primary_cta_text)} <i class="fas fa-arrow-down" style="font-size:11.5px;"></i>`;
               cta1.setAttribute('href', safeCtaUrl(content.hero_primary_cta_link, '#featured'));
             }
-
             const cta2 = document.getElementById('cmsHeroCta2');
             if (cta2 && content.hero_secondary_cta_text) {
-              cta2.innerHTML = `${escapeHtml(content.hero_secondary_cta_text)} <i class="fas fa-arrow-up-right-from-square" style="font-size: 11.5px; color: var(--accent-primary);"></i>`;
+              cta2.innerHTML = `${escapeHtml(content.hero_secondary_cta_text)} <i class="fas fa-arrow-up-right-from-square" style="font-size:11.5px; color:var(--accent-primary);"></i>`;
               cta2.setAttribute('href', safeCtaUrl(content.hero_secondary_cta_link, '#contact'));
             }
-
             const srvGrid = document.getElementById('cmsServicesGrid');
             if (srvGrid && Array.isArray(content.services) && content.services.length > 0) {
-              srvGrid.innerHTML = content.services.map((s, idx) => `
+              srvGrid.innerHTML = content.services.map((s, i) => `
                 <article class="service-card reveal visible">
-                  <div>
-                    <div class="service-head">
-                      <span class="service-num">${escapeHtml(s.num || String(idx + 1).padStart(2, '0'))}</span>
-                      <span class="service-orb ${idx % 3 === 1 ? 'alt' : ''}"></span>
-                    </div>
-                    <h3>${escapeHtml(s.title)}</h3>
-                    <p>${escapeHtml(s.description)}</p>
-                  </div>
-                  <ul class="service-list">
-                    ${(s.bullets || []).map((b) => `<li><i class="fas fa-check"></i> ${escapeHtml(b)}</li>`).join('')}
-                  </ul>
-                </article>
-              `).join('');
+                  <div><div class="service-head"><span class="service-num">${escapeHtml(s.num || String(i + 1).padStart(2, '0'))}</span><span class="service-orb ${i % 3 === 1 ? 'alt' : ''}"></span></div><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.description)}</p></div>
+                  <ul class="service-list">${(s.bullets || []).map((b) => `<li><i class="fas fa-check"></i> ${escapeHtml(b)}</li>`).join('')}</ul>
+                </article>`).join('');
             }
-
             const socWrap = document.getElementById('cmsSocialLinks');
             if (socWrap && content.social_links) {
-              const iconMap = {
-                github: 'fab fa-github',
-                linkedin: 'fab fa-linkedin-in',
-                behance: 'fab fa-behance',
-                dribbble: 'fab fa-dribbble',
-                instagram: 'fab fa-instagram',
-                youtube: 'fab fa-youtube',
-                x: 'fab fa-x-twitter'
-              };
-              socWrap.innerHTML = Object.entries(content.social_links)
-                .filter(([, url]) => safeUrl(url))
-                .map(([k, url]) => `<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="${escapeHtml(k)}"><i class="${iconMap[k] || 'fas fa-link'}"></i></a>`)
-                .join('');
+              const icons = { github: 'fab fa-github', linkedin: 'fab fa-linkedin-in', behance: 'fab fa-behance', dribbble: 'fab fa-dribbble', instagram: 'fab fa-instagram', youtube: 'fab fa-youtube', x: 'fab fa-x-twitter' };
+              socWrap.innerHTML = Object.entries(content.social_links).filter(([, u]) => safeUrl(u))
+                .map(([k, u]) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="${escapeHtml(k)}"><i class="${icons[k] || 'fas fa-link'}"></i></a>`).join('');
             }
           }
-
           if (featuredContainer) {
             const list = Array.isArray(projects) ? projects : [];
-            if (list.length === 0) {
-              featuredContainer.innerHTML = `
-                <div class="empty-showcase-state">
-                  <div class="empty-showcase-inner">
-                    <div class="empty-showcase-icon"><i class="fas fa-sparkles"></i></div>
-                    <h3>Portfolio Case Studies Coming Soon</h3>
-                    <p>No published projects are live yet. Completed creative, engineering, and motion case studies published through our studio CMS will appear here.</p>
-                    <div style="margin-top: 22px;">
-                      <a href="/projects" class="btn btn-secondary btn-sm">Browse All Projects</a>
-                    </div>
-                  </div>
-                </div>
-              `;
-            } else {
-              featuredContainer.innerHTML = list
-                .map((project, index) => renderProjectCard(project, index === 0 && list.length % 2 === 1))
-                .join('');
-            }
+            featuredContainer.innerHTML = list.length === 0
+              ? `<div class="empty-showcase-state"><div class="empty-showcase-inner"><div class="empty-showcase-icon"><i class="fas fa-sparkles"></i></div><h3>Portfolio Case Studies Coming Soon</h3><p>No published projects are live yet. Completed case studies published through our studio CMS will appear here.</p><div style="margin-top:22px;"><a href="/projects" class="btn btn-secondary btn-sm">Browse All Projects</a></div></div></div>`
+              : list.map((p, i) => renderProjectCard(p, i === 0 && list.length % 2 === 1)).join('');
           }
-        } catch (e) {
+        } catch {
           if (featuredContainer) {
-            featuredContainer.innerHTML = `
-              <div class="empty-showcase-state">
-                <div class="empty-showcase-inner">
-                  <div class="empty-showcase-icon"><i class="fas fa-layer-group"></i></div>
-                  <h3>Portfolio Case Studies Coming Soon</h3>
-                  <p>Completed projects will appear here once connected to the Studio Production backend.</p>
-                </div>
-              </div>
-            `;
+            featuredContainer.innerHTML = '<div class="empty-showcase-state"><div class="empty-showcase-inner"><div class="empty-showcase-icon"><i class="fas fa-layer-group"></i></div><h3>Portfolio Case Studies Coming Soon</h3><p>Completed projects will appear here once connected to the Studio Production backend.</p></div></div>';
           }
         }
-      })();
+      };
+      loadPublicSite();
 
-      /* 7. Copy Studio Email */
+      /* 5. Copy Email & Public Contact Form */
       const copyBtn = document.getElementById('copyEmailBtn');
       if (copyBtn) {
-        const copyEmail = () => {
-          navigator.clipboard?.writeText(currentContactEmail)
-            .then(() => showToast('Studio email copied to clipboard!'))
-            .catch(() => showToast(`Email: ${currentContactEmail}`));
-        };
+        const copyEmail = () => navigator.clipboard?.writeText(currentContactEmail).then(() => showToast('Studio email copied to clipboard!')).catch(() => showToast(`Email: ${currentContactEmail}`));
         copyBtn.addEventListener('click', copyEmail);
-        copyBtn.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            copyEmail();
-          }
-        });
+        copyBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyEmail(); } });
       }
 
-      /* 8. Contact Form Submission */
       const contactForm = document.getElementById('publicInquiryForm');
       const statusBanner = document.getElementById('contactFormStatus');
       const submitBtn = document.getElementById('contactSubmitBtn');
-
       if (contactForm && statusBanner && submitBtn) {
         contactForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           statusBanner.className = 'form-status-banner';
-          statusBanner.textContent = '';
-
           const payload = {
             name: document.getElementById('inqName').value.trim(),
             email: document.getElementById('inqEmail').value.trim(),
@@ -2240,25 +903,17 @@
             budget: document.getElementById('inqBudget').value.trim(),
             message: document.getElementById('inqMessage').value.trim()
           };
-
           if (payload.name.length < 2 || !payload.email.includes('@') || payload.message.length < 10) {
             statusBanner.className = 'form-status-banner error show';
             statusBanner.innerHTML = '<i class="fas fa-circle-exclamation"></i> <span>Please provide your name, a valid email, and at least 10 characters in your message.</span>';
             return;
           }
-
           submitBtn.disabled = true;
           submitBtn.innerHTML = 'Sending Inquiry... <i class="fas fa-spinner fa-spin"></i>';
-
           try {
-            const res = await fetch('/api/contact', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
+            const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
             const result = await res.json();
             if (!res.ok) throw new Error(result.error || 'Failed to submit inquiry.');
-
             contactForm.reset();
             statusBanner.className = 'form-status-banner success show';
             statusBanner.innerHTML = '<i class="fas fa-check-circle"></i> <span>Thank you. Your inquiry has been securely received by Studio Production.</span>';
@@ -2272,6 +927,461 @@
           }
         });
       }
+
+      /* ======================================================================
+         6. PRIVATE OWNER CONTROL PANEL CONTROLLER (/api/admin-*)
+         ====================================================================== */
+      const overlay = document.getElementById('ownerAdminOverlay');
+      const loginScreen = document.getElementById('adminLoginScreen');
+      const workspace = document.getElementById('adminWorkspace');
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+      const outlet = document.getElementById('adminPanelOutlet');
+      const admState = { auth: false, csrf: '', editingProject: null };
+
+      const admApi = async (url, opts = {}) => {
+        const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+        if (opts.method && opts.method !== 'GET' && admState.csrf) headers['X-CSRF-Token'] = admState.csrf;
+        const res = await fetch(url, { ...opts, headers, credentials: 'same-origin' });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401 && !url.includes('/api/admin-auth')) {
+          admState.auth = false;
+          admState.csrf = '';
+          showAdmLogin();
+          throw new Error('Session expired. Please sign in.');
+        }
+        if (!res.ok) throw new Error(data.error || `Backend API error (${res.status})`);
+        return data;
+      };
+
+      const showAdmLogin = () => {
+        workspace.style.display = 'none';
+        logoutBtn.style.display = 'none';
+        loginScreen.style.display = 'block';
+      };
+
+      const showAdmWorkspace = (tab = 'dash') => {
+        loginScreen.style.display = 'none';
+        workspace.style.display = 'flex';
+        logoutBtn.style.display = 'inline-flex';
+        switchAdmTab(tab);
+      };
+
+      const openAdminPanel = async () => {
+        overlay.classList.add('open');
+        try {
+          const d = await admApi('/api/admin-auth');
+          admState.auth = Boolean(d.authenticated);
+          admState.csrf = d.csrfToken || '';
+          if (admState.auth) showAdmWorkspace('dash');
+          else showAdmLogin();
+        } catch {
+          showAdmLogin();
+        }
+      };
+
+      const closeAdminPanel = () => overlay.classList.remove('open');
+      document.getElementById('adminCloseBtn')?.addEventListener('click', closeAdminPanel);
+      overlay?.addEventListener('click', (e) => { if (e.target === overlay) closeAdminPanel(); });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          openAdminPanel();
+        } else if (e.key === 'Escape' && overlay.classList.contains('open')) {
+          closeAdminPanel();
+        }
+      });
+
+      if (window.location.hash === '#admin' || window.location.pathname.startsWith('/admin')) {
+        openAdminPanel();
+      }
+
+      document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('admLoginError');
+        const btn = document.getElementById('admLoginBtn');
+        errBox.classList.remove('show');
+        btn.disabled = true;
+        try {
+          const d = await admApi('/api/admin-auth', {
+            method: 'POST',
+            body: JSON.stringify({
+              email: document.getElementById('admEmail').value.trim(),
+              password: document.getElementById('admPassword').value
+            })
+          });
+          admState.auth = true;
+          admState.csrf = d.csrfToken;
+          document.getElementById('admPassword').value = '';
+          showToast('Authenticated as Studio Owner.');
+          showAdmWorkspace('dash');
+        } catch (err) {
+          errBox.textContent = err.message.includes('404') || err.message.includes('Unexpected')
+            ? 'Backend API (/api/admin-auth) not connected on static hosting. Deploy with Netlify Functions + Supabase.'
+            : err.message;
+          errBox.classList.add('show');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      logoutBtn?.addEventListener('click', async () => {
+        await admApi('/api/admin-auth', { method: 'DELETE' }).catch(() => {});
+        admState.auth = false;
+        admState.csrf = '';
+        showToast('Signed out.');
+        showAdmLogin();
+      });
+
+      const switchAdmTab = async (tab) => {
+        document.querySelectorAll('.admin-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        outlet.innerHTML = '<div class="admin-card"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+        try {
+          if (tab === 'dash') return await loadAdmDashboard();
+          if (tab === 'projects') return await loadAdmProjects();
+          if (tab === 'editor') return await loadAdmEditor(admState.editingProject);
+          if (tab === 'categories') return await loadAdmCategories();
+          if (tab === 'media') return await loadAdmMedia();
+          if (tab === 'content') return await loadAdmContent();
+          if (tab === 'inbox') return await loadAdmInbox();
+          if (tab === 'settings') return await loadAdmSettings();
+        } catch (err) {
+          outlet.innerHTML = `<div class="admin-card">${escapeHtml(err.message)}</div>`;
+        }
+      };
+
+      document.querySelectorAll('.admin-nav-btn').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.tab === 'editor') admState.editingProject = null;
+        switchAdmTab(b.dataset.tab);
+      }));
+
+      const uploadImg = async (file) => {
+        if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) throw new Error('Allowed: PNG, JPG, WEBP, GIF.');
+        if (file.size > 4 * 1024 * 1024) throw new Error('Max image size is 4 MB.');
+        const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+        const out = await admApi('/api/admin-media', { method: 'POST', body: JSON.stringify({ mode: 'image', filename: file.name, dataUrl }) });
+        return out.media.url;
+      };
+
+      const loadAdmDashboard = async () => {
+        const { stats, recentProjects, recentActivity } = await admApi('/api/admin-dashboard');
+        outlet.innerHTML = `
+          <div class="admin-stats">
+            <div class="admin-stat"><div class="admin-stat-lbl">Total</div><div class="admin-stat-val">${stats.totalProjects}</div></div>
+            <div class="admin-stat"><div class="admin-stat-lbl">Published</div><div class="admin-stat-val">${stats.publishedProjects}</div></div>
+            <div class="admin-stat"><div class="admin-stat-lbl">Drafts</div><div class="admin-stat-val">${stats.draftProjects}</div></div>
+            <div class="admin-stat"><div class="admin-stat-lbl">Featured</div><div class="admin-stat-val">${stats.featuredProjects}</div></div>
+          </div>
+          <div class="admin-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3>Recent Projects</h3>
+              <button type="button" class="btn btn-primary btn-sm" id="qaNewProj">+ Add Project</button>
+            </div>
+            ${recentProjects.length ? `<table class="admin-table"><thead><tr><th>Title</th><th>Status</th><th>Updated</th></tr></thead><tbody>${recentProjects.map((p) => `<tr><td><strong>${escapeHtml(p.title)}</strong></td><td><span class="admin-badge ${p.status === 'published' ? 'pub' : 'drf'}">${escapeHtml(p.status)}</span></td><td>${formatDate(p.updated_at)}</td></tr>`).join('')}</tbody></table>` : '<p style="color:var(--text-secondary); font-size:13px;">No projects yet.</p>'}
+          </div>
+          <div class="admin-card">
+            <h3 style="margin-bottom:12px;">Recent Activity</h3>
+            ${recentActivity.length ? `<table class="admin-table"><thead><tr><th>Action</th><th>Details</th></tr></thead><tbody>${recentActivity.map((a) => `<tr><td><span class="admin-badge drf">${escapeHtml(a.action)}</span></td><td>${escapeHtml(a.details)}</td></tr>`).join('')}</tbody></table>` : '<p style="color:var(--text-secondary); font-size:13px;">No activity yet.</p>'}
+          </div>`;
+        document.getElementById('qaNewProj')?.addEventListener('click', () => { admState.editingProject = null; switchAdmTab('editor'); });
+      };
+
+      const loadAdmProjects = async () => {
+        const { projects } = await admApi('/api/admin-projects');
+        outlet.innerHTML = `
+          <div class="admin-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+              <h3>All Projects (${projects.length})</h3>
+              <button type="button" class="btn btn-primary btn-sm" id="admNewProjBtn">+ Create Project</button>
+            </div>
+            ${projects.length ? `<div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody>${projects.map((p) => `
+              <tr>
+                <td><strong>${escapeHtml(p.title)}</strong><div style="font-size:11px; color:var(--text-muted);">/projects/${escapeHtml(p.slug)}</div></td>
+                <td>${escapeHtml(p.categories?.name || '—')}</td>
+                <td><span class="admin-badge ${p.status === 'published' ? 'pub' : 'drf'}">${escapeHtml(p.status)}</span></td>
+                <td><div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-pedit="${p.id}">Edit</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-ptog="${p.id}" data-next="${p.status === 'published' ? 'draft' : 'published'}">${p.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-pdel="${p.id}">Delete</button>
+                </div></td>
+              </tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--text-secondary);">No projects created yet.</p>'}
+          </div>`;
+        document.getElementById('admNewProjBtn')?.addEventListener('click', () => { admState.editingProject = null; switchAdmTab('editor'); });
+        outlet.querySelectorAll('[data-pedit]').forEach((b) => b.addEventListener('click', () => {
+          admState.editingProject = projects.find((x) => x.id === b.dataset.pedit) || null;
+          switchAdmTab('editor');
+        }));
+        outlet.querySelectorAll('[data-ptog]').forEach((b) => b.addEventListener('click', async () => {
+          await admApi('/api/admin-projects', { method: 'PUT', body: JSON.stringify({ id: b.dataset.ptog, quickToggle: true, status: b.dataset.next }) });
+          toast('Publication status updated.');
+          loadPublicSite();
+          loadAdmProjects();
+        }));
+        outlet.querySelectorAll('[data-pdel]').forEach((b) => b.addEventListener('click', async () => {
+          if (!confirm('Delete this project permanently?')) return;
+          await admApi(`/api/admin-projects?id=${encodeURIComponent(b.dataset.pdel)}`, { method: 'DELETE' });
+          toast('Project deleted.');
+          loadPublicSite();
+          loadAdmProjects();
+        }));
+      };
+
+      const loadAdmEditor = async (p = null) => {
+        const { categories } = await admApi('/api/admin-categories');
+        let coverUrl = p?.cover_image || '';
+        let gallery = Array.isArray(p?.gallery_images) ? [...p.gallery_images] : [];
+        outlet.innerHTML = `
+          <div class="admin-card">
+            <h3 style="margin-bottom:14px;">${p ? `Edit: ${escapeHtml(p.title)}` : 'Create New Project'}</h3>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Title *</label><input type="text" id="aeTitle" class="form-input" value="${escapeHtml(p?.title || '')}"></div>
+              <div class="form-group"><label>Slug</label><input type="text" id="aeSlug" class="form-input" value="${escapeHtml(p?.slug || '')}"></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Category *</label><select id="aeCat" class="form-select">${categories.map((c) => `<option value="${c.id}" ${p?.category_id === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</select></div>
+              <div class="form-group"><label>Completion Date</label><input type="date" id="aeDate" class="form-input" value="${escapeHtml((p?.completion_date || '').slice(0, 10))}"></div>
+            </div>
+            <div class="form-group"><label><input type="checkbox" id="aeFeat" ${p?.featured ? 'checked' : ''} style="accent-color:var(--accent-primary);"> Featured Project</label></div>
+            <div class="form-group"><label>Short Description *</label><textarea id="aeShort" class="form-textarea">${escapeHtml(p?.short_description || '')}</textarea></div>
+            <div class="form-group"><label>Full Description</label><textarea id="aeFull" class="form-textarea">${escapeHtml(p?.full_description || '')}</textarea></div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Cover Image URL / Upload</label><input type="url" id="aeCover" class="form-input" value="${escapeHtml(coverUrl)}"><input type="file" id="aeCoverFile" accept="image/*" style="margin-top:6px;"></div>
+              <div class="form-group"><label>Gallery Upload (${gallery.length} selected)</label><input type="file" id="aeGalFiles" accept="image/*" multiple></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Objectives</label><textarea id="aeObj" class="form-textarea">${escapeHtml(p?.objectives || '')}</textarea></div>
+              <div class="form-group"><label>Challenges</label><textarea id="aeChal" class="form-textarea">${escapeHtml(p?.challenges || '')}</textarea></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Creative Solution</label><textarea id="aeSol" class="form-textarea">${escapeHtml(p?.creative_solution || '')}</textarea></div>
+              <div class="form-group"><label>Final Result</label><textarea id="aeRes" class="form-textarea">${escapeHtml(p?.final_result || '')}</textarea></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Tools (comma-separated)</label><input type="text" id="aeTools" class="form-input" value="${escapeHtml((p?.tools_technologies || []).join(', '))}"></div>
+              <div class="form-group"><label>Video URL</label><input type="url" id="aeVid" class="form-input" value="${escapeHtml(p?.video_url || '')}"></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Live Demo URL</label><input type="url" id="aeLive" class="form-input" value="${escapeHtml(p?.live_demo_url || '')}"></div>
+              <div class="form-group"><label>Download URL</label><input type="url" id="aeDl" class="form-input" value="${escapeHtml(p?.download_url || '')}"></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>SEO Title</label><input type="text" id="aeSeoT" class="form-input" value="${escapeHtml(p?.seo_title || '')}"></div>
+              <div class="form-group"><label>SEO Description</label><input type="text" id="aeSeoD" class="form-input" value="${escapeHtml(p?.seo_description || '')}"></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+              <button type="button" id="aeSaveDraft" class="btn btn-secondary btn-sm">Save Draft</button>
+              <button type="button" id="aePublish" class="btn btn-primary btn-sm">Publish Project</button>
+            </div>
+          </div>`;
+
+        document.getElementById('aeCoverFile').addEventListener('change', async (e) => {
+          if (!e.target.files?.[0]) return;
+          try { coverUrl = await uploadImg(e.target.files[0]); document.getElementById('aeCover').value = coverUrl; showToast('Cover uploaded.'); } catch (err) { showToast(err.message); }
+        });
+        document.getElementById('aeGalFiles').addEventListener('change', async (e) => {
+          try { for (const f of Array.from(e.target.files || [])) gallery.push(await uploadImg(f)); showToast(`${gallery.length} gallery image(s) ready.`); } catch (err) { showToast(err.message); }
+        });
+
+        const save = async (status) => {
+          const payload = {
+            id: p?.id, title: document.getElementById('aeTitle').value.trim(), slug: document.getElementById('aeSlug').value.trim(),
+            category_id: document.getElementById('aeCat').value, completion_date: document.getElementById('aeDate').value || null,
+            featured: document.getElementById('aeFeat').checked, short_description: document.getElementById('aeShort').value.trim(),
+            full_description: document.getElementById('aeFull').value.trim(), cover_image: document.getElementById('aeCover').value.trim(),
+            gallery_images: gallery, objectives: document.getElementById('aeObj').value.trim(), challenges: document.getElementById('aeChal').value.trim(),
+            creative_solution: document.getElementById('aeSol').value.trim(), final_result: document.getElementById('aeRes').value.trim(),
+            tools_technologies: document.getElementById('aeTools').value, video_url: document.getElementById('aeVid').value.trim(),
+            live_demo_url: document.getElementById('aeLive').value.trim(), download_url: document.getElementById('aeDl').value.trim(),
+            seo_title: document.getElementById('aeSeoT').value.trim(), seo_description: document.getElementById('aeSeoD').value.trim(), status
+          };
+          await admApi('/api/admin-projects', { method: p?.id ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+          showToast(status === 'published' ? 'Project published!' : 'Draft saved!');
+          admState.editingProject = null;
+          loadPublicSite();
+          switchAdmTab('projects');
+        };
+        document.getElementById('aeSaveDraft').addEventListener('click', () => save('draft').catch((e) => showToast(e.message)));
+        document.getElementById('aePublish').addEventListener('click', () => save('published').catch((e) => showToast(e.message)));
+      };
+
+      const loadAdmCategories = async () => {
+        const { categories } = await admApi('/api/admin-categories');
+        outlet.innerHTML = `
+          <div class="admin-card">
+            <h3 style="margin-bottom:12px;">Add Category</h3>
+            <form id="acForm" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="acName" class="form-input" style="flex:1;" placeholder="Category name" required>
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+          </div>
+          <div class="admin-card">
+            <table class="admin-table"><thead><tr><th>Name</th><th>Projects</th><th>Visible</th><th>Actions</th></tr></thead><tbody>
+              ${categories.map((c) => `<tr>
+                <td><input type="text" class="form-input" id="acn-${c.id}" value="${escapeHtml(c.name)}"></td>
+                <td>${c.project_count}</td>
+                <td><input type="checkbox" id="acv-${c.id}" ${c.is_visible ? 'checked' : ''} style="accent-color:var(--accent-primary);"></td>
+                <td><div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-acsave="${c.id}">Save</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-acdel="${c.id}">Delete</button>
+                </div></td>
+              </tr>`).join('')}
+            </tbody></table>
+          </div>`;
+        document.getElementById('acForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await admApi('/api/admin-categories', { method: 'POST', body: JSON.stringify({ name: document.getElementById('acName').value.trim() }) });
+          showToast('Category added.');
+          loadAdmCategories();
+        });
+        outlet.querySelectorAll('[data-acsave]').forEach((b) => b.addEventListener('click', async () => {
+          const id = b.dataset.acsave;
+          await admApi('/api/admin-categories', { method: 'PUT', body: JSON.stringify({ id, name: document.getElementById(`acn-${id}`).value.trim(), is_visible: document.getElementById(`acv-${id}`).checked }) });
+          showToast('Category updated.');
+          loadAdmCategories();
+        }));
+        outlet.querySelectorAll('[data-acdel]').forEach((b) => b.addEventListener('click', async () => {
+          try {
+            await admApi(`/api/admin-categories?id=${encodeURIComponent(b.dataset.acdel)}`, { method: 'DELETE' });
+            showToast('Category deleted.');
+            loadAdmCategories();
+          } catch (err) { showToast(err.message); }
+        }));
+      };
+
+      const loadAdmMedia = async () => {
+        const { media } = await admApi('/api/admin-media');
+        outlet.innerHTML = `
+          <div class="admin-card">
+            <h3 style="margin-bottom:10px;">Upload Image (max 4MB)</h3>
+            <input type="file" id="amUpload" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="form-input">
+          </div>
+          <div class="admin-card">
+            <h3 style="margin-bottom:14px;">Media Library (${media.length})</h3>
+            ${media.length ? `<div class="admin-media-grid">${media.map((m) => `
+              <div class="admin-media-item">
+                ${m.media_type === 'image' ? `<img src="${escapeHtml(m.url)}" alt="${escapeHtml(m.filename)}">` : `<div style="padding:28px; text-align:center;">Video</div>`}
+                <div style="padding:10px; font-size:11.5px; display:flex; gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-mcopy="${escapeHtml(m.url)}">Copy</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-mdel="${m.id}">Delete</button>
+                </div>
+              </div>`).join('')}</div>` : '<p style="color:var(--text-secondary);">No media uploaded yet.</p>'}
+          </div>`;
+        document.getElementById('amUpload').addEventListener('change', async (e) => {
+          for (const f of Array.from(e.target.files || [])) await uploadImg(f);
+          showToast('Uploaded.');
+          loadAdmMedia();
+        });
+        outlet.querySelectorAll('[data-mcopy]').forEach((b) => b.addEventListener('click', () => navigator.clipboard?.writeText(b.dataset.mcopy).then(() => showToast('Copied URL!'))));
+        outlet.querySelectorAll('[data-mdel]').forEach((b) => b.addEventListener('click', async () => {
+          await admApi(`/api/admin-media?id=${encodeURIComponent(b.dataset.mdel)}`, { method: 'DELETE' });
+          showToast('Media deleted.');
+          loadAdmMedia();
+        }));
+      };
+
+      const loadAdmContent = async () => {
+        const { content } = await admApi('/api/admin-content');
+        outlet.innerHTML = `
+          <form id="acontentForm" class="admin-card">
+            <h3 style="margin-bottom:14px;">Website Content Editor</h3>
+            <div class="form-group"><label>Hero Eyebrow</label><input type="text" id="ceEye" class="form-input" value="${escapeHtml(content.hero_eyebrow || '')}"></div>
+            <div class="form-group"><label>Homepage Headline</label><input type="text" id="ceHead" class="form-input" value="${escapeHtml(content.hero_headline || '')}"></div>
+            <div class="form-group"><label>Homepage Description</label><textarea id="ceDesc" class="form-textarea">${escapeHtml(content.hero_description || '')}</textarea></div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Primary CTA Text</label><input type="text" id="ceCta1" class="form-input" value="${escapeHtml(content.hero_primary_cta_text || '')}"></div>
+              <div class="form-group"><label>Primary CTA Link</label><input type="text" id="ceLink1" class="form-input" value="${escapeHtml(content.hero_primary_cta_link || '')}"></div>
+            </div>
+            <div class="form-group"><label>About Heading</label><input type="text" id="ceAboutH" class="form-input" value="${escapeHtml(content.about_heading || '')}"></div>
+            <div class="form-group"><label>About Paragraph 1</label><textarea id="ceAbout1" class="form-textarea">${escapeHtml(content.about_paragraph_1 || '')}</textarea></div>
+            <div class="form-group"><label>About Paragraph 2</label><textarea id="ceAbout2" class="form-textarea">${escapeHtml(content.about_paragraph_2 || '')}</textarea></div>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Contact Email</label><input type="email" id="ceEmail" class="form-input" value="${escapeHtml(content.contact_email || '')}"></div>
+              <div class="form-group"><label>WhatsApp Number</label><input type="text" id="ceWa" class="form-input" value="${escapeHtml(content.whatsapp_number || '')}"></div>
+            </div>
+            <div class="form-group"><label>Footer Text</label><input type="text" id="ceFoot" class="form-input" value="${escapeHtml(content.footer_text || '')}"></div>
+            <button type="submit" class="btn btn-primary btn-sm">Save &amp; Publish Content</button>
+          </form>`;
+        document.getElementById('acontentForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await admApi('/api/admin-content', {
+            method: 'PUT',
+            body: JSON.stringify({
+              ...content,
+              hero_eyebrow: document.getElementById('ceEye').value.trim(),
+              hero_headline: document.getElementById('ceHead').value.trim(),
+              hero_description: document.getElementById('ceDesc').value.trim(),
+              hero_primary_cta_text: document.getElementById('ceCta1').value.trim(),
+              hero_primary_cta_link: document.getElementById('ceLink1').value.trim(),
+              about_heading: document.getElementById('ceAboutH').value.trim(),
+              about_paragraph_1: document.getElementById('ceAbout1').value.trim(),
+              about_paragraph_2: document.getElementById('ceAbout2').value.trim(),
+              contact_email: document.getElementById('ceEmail').value.trim(),
+              whatsapp_number: document.getElementById('ceWa').value.trim(),
+              footer_text: document.getElementById('ceFoot').value.trim()
+            })
+          });
+          showToast('Website content updated live.');
+          loadPublicSite();
+        });
+      };
+
+      const loadAdmInbox = async () => {
+        const { inquiries } = await admApi('/api/contact');
+        outlet.innerHTML = `<div class="admin-card"><h3 style="margin-bottom:14px;">Inquiries (${inquiries.length})</h3>${inquiries.length ? `<table class="admin-table"><thead><tr><th>Sender</th><th>Type</th><th>Message</th><th></th></tr></thead><tbody>${inquiries.map((i) => `<tr><td><strong>${escapeHtml(i.name)}</strong><div style="font-size:11px; color:var(--accent-primary);">${escapeHtml(i.email)}</div></td><td>${escapeHtml(i.project_type)}</td><td style="max-width:280px;">${escapeHtml(i.message)}</td><td><button type="button" class="btn btn-secondary btn-sm" data-idel="${i.id}">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p style="color:var(--text-secondary);">No inquiries yet.</p>'}</div>`;
+        outlet.querySelectorAll('[data-idel]').forEach((b) => b.addEventListener('click', async () => {
+          await admApi(`/api/contact?id=${encodeURIComponent(b.dataset.idel)}`, { method: 'DELETE' });
+          showToast('Inquiry deleted.');
+          loadAdmInbox();
+        }));
+      };
+
+      const loadAdmSettings = async () => {
+        const { sessions, logs } = await admApi('/api/admin-settings');
+        outlet.innerHTML = `
+          <div class="admin-card">
+            <h3 style="margin-bottom:12px;">Change Owner Password</h3>
+            <form id="asPassForm" class="form-grid-2">
+              <input type="password" id="asCur" class="form-input" placeholder="Current password" required>
+              <input type="password" id="asNew" class="form-input" placeholder="New password (min 12 chars)" minlength="12" required>
+              <button type="submit" class="btn btn-primary btn-sm">Rotate Password</button>
+            </form>
+          </div>
+          <div class="admin-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+              <h3>Active Sessions (${sessions.length})</h3>
+              <div style="display:flex; gap:8px;">
+                <button type="button" id="asBackup" class="btn btn-secondary btn-sm">Export Backup</button>
+                <button type="button" id="asLogoutAll" class="btn btn-secondary btn-sm">Logout All Sessions</button>
+              </div>
+            </div>
+            <table class="admin-table"><thead><tr><th>IP</th><th>Client</th><th>Last Active</th></tr></thead><tbody>${sessions.map((s) => `<tr><td>${escapeHtml(s.ip_address)}</td><td style="font-size:11.5px;">${escapeHtml(s.user_agent)}</td><td>${formatDate(s.last_seen_at)}</td></tr>`).join('')}</tbody></table>
+          </div>
+          <div class="admin-card">
+            <h3 style="margin-bottom:12px;">Audit Logs</h3>
+            <table class="admin-table"><thead><tr><th>Action</th><th>Details</th></tr></thead><tbody>${logs.slice(0, 15).map((l) => `<tr><td><span class="admin-badge drf">${escapeHtml(l.action)}</span></td><td>${escapeHtml(l.details)}</td></tr>`).join('')}</tbody></table>
+          </div>`;
+        document.getElementById('asPassForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await admApi('/api/admin-settings?action=password', { method: 'POST', body: JSON.stringify({ currentPassword: document.getElementById('asCur').value, newPassword: document.getElementById('asNew').value }) });
+          e.target.reset();
+          showToast('Password updated.');
+        });
+        document.getElementById('asBackup').addEventListener('click', async () => {
+          const data = await admApi('/api/admin-settings?action=backup');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+          a.download = `studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          showToast('Backup exported.');
+        });
+        document.getElementById('asLogoutAll').addEventListener('click', async () => {
+          if (!confirm('Terminate all active sessions?')) return;
+          await admApi('/api/admin-settings?action=logout-all', { method: 'POST', body: '{}' });
+          admState.auth = false;
+          admState.csrf = '';
+          showAdmLogin();
+        });
+      };
     })();
   </script>
 </body>
